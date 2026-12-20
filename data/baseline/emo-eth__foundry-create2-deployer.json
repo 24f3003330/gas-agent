@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Contract.t.sol:ContractTest::testExample()": {
+      "ok": true,
+      "gas": 278
+    }
+  }
+}
