@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/ArbitrageContract.t.sol:ArbitrageContractTest::setUp()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
