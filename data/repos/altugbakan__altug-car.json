@@ -1,0 +1,13 @@
+{
+  "repo_id": "altugbakan__altug-car",
+  "full_name": "altugbakan/altug-car",
+  "url": "https://github.com/altugbakan/altug-car",
+  "stars": "10",
+  "commit": "4ab7c44bf5f6986406db4ca751bc6a2c9a20609d",
+  "commit_date": "2022-08-22T19:53:41Z",
+  "status": "fail",
+  "reason": "only 0 passing tests",
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "include": "no"
+}

@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Monaco.t.sol:MonacoTest::testGames()": {
+      "ok": false,
+      "gas": 2266781
+    }
+  }
+}
