@@ -1,0 +1,378 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/DebtToken.t.sol:DeploymentTest::testSucces_Deployment()": {
+      "ok": true,
+      "gas": 36009
+    },
+    "test/DebtToken.t.sol:DepositWithdrawalTest::testRevert_deposit(uint256,address,address)": {
+      "ok": true,
+      "gas": 14681
+    },
+    "test/DebtToken.t.sol:DepositWithdrawalTest::testRevert_mint(uint256,address,address)": {
+      "ok": true,
+      "gas": 14638
+    },
+    "test/DebtToken.t.sol:DepositWithdrawalTest::testRevert_redeem(uint256,address,address,address)": {
+      "ok": true,
+      "gas": 15284
+    },
+    "test/DebtToken.t.sol:DepositWithdrawalTest::testRevert_withdraw(uint256,address,address,address)": {
+      "ok": true,
+      "gas": 15284
+    },
+    "test/DebtToken.t.sol:TransferTest::testRevert_approve(address,uint256,address)": {
+      "ok": true,
+      "gas": 14689
+    },
+    "test/DebtToken.t.sol:TransferTest::testRevert_permit(address,address,uint256,uint256,uint8,bytes32,bytes32,address)": {
+      "ok": true,
+      "gas": 15986
+    },
+    "test/DebtToken.t.sol:TransferTest::testRevert_transfer(address,uint256,address)": {
+      "ok": true,
+      "gas": 14688
+    },
+    "test/DebtToken.t.sol:TransferTest::testRevert_transferFrom(address,address,uint256,address)": {
+      "ok": true,
+      "gas": 15313
+    },
+    "test/InterestRateModule.t.sol:InterestRateModuleTest::testRevert_setInterestConfig_NonOwner(address,uint8,uint8,uint8,uint8)": {
+      "ok": true,
+      "gas": 37862
+    },
+    "test/InterestRateModule.t.sol:InterestRateModuleTest::testSuccess_calculateInterestRate_OverOptimalUtilisation(uint8,uint8,uint8,uint8)": {
+      "ok": true,
+      "gas": 143545
+    },
+    "test/InterestRateModule.t.sol:InterestRateModuleTest::testSuccess_calculateInterestRate_UnderOptimalUtilisation(uint256,uint8,uint8,uint8)": {
+      "ok": true,
+      "gas": 140783
+    },
+    "test/InterestRateModule.t.sol:InterestRateModuleTest::testSuccess_setInterestConfig(uint8,uint8,uint8,uint8)": {
+      "ok": true,
+      "gas": 127280
+    },
+    "test/InterestRateModule.t.sol:InterestRateModuleTest::testSuccess_updateInterestRate_totalRealisedLiquidityMoreThanZero(uint256,uint256,uint8,uint8,uint8)": {
+      "ok": true,
+      "gas": 188581
+    },
+    "test/InterestRateModule.t.sol:InterestRateModuleTest::testSuccess_updateInterestRate_totalRealisedLiquidityZero(uint256,uint8,uint8,uint8)": {
+      "ok": true,
+      "gas": 186306
+    },
+    "test/LendingPool.t.sol:AccountingTest::testSuccess_liquidityOf(uint256,uint24,uint128,uint128)": {
+      "ok": true,
+      "gas": 663168
+    },
+    "test/LendingPool.t.sol:AccountingTest::testSuccess_totalAssets(uint128,uint256,uint24)": {
+      "ok": true,
+      "gas": 655110
+    },
+    "test/LendingPool.t.sol:DefaultTest::testRevert_liquidateVault_Unauthorised(uint256,address)": {
+      "ok": true,
+      "gas": 89072
+    },
+    "test/LendingPool.t.sol:DefaultTest::testRevert_setLiquidator_Unauthorised(address,address)": {
+      "ok": true,
+      "gas": 36908
+    },
+    "test/LendingPool.t.sol:DefaultTest::testRevert_settleLiquidation_Unauthorised(uint256,uint256,address)": {
+      "ok": true,
+      "gas": 86995
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_liquidateVault(uint128)": {
+      "ok": true,
+      "gas": 575254
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_processDefault_AllTranches(uint256,uint256,uint256)": {
+      "ok": true,
+      "gas": 421702
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_processDefault_OneTranche(uint256,uint256,uint256)": {
+      "ok": true,
+      "gas": 362521
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_processDefault_TwoTranches(uint256,uint256,uint256)": {
+      "ok": true,
+      "gas": 396822
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_setLiquidator(address)": {
+      "ok": true,
+      "gas": 60534
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_settleLiquidation_ProcessDefault(uint256,uint256)": {
+      "ok": true,
+      "gas": 334887
+    },
+    "test/LendingPool.t.sol:DefaultTest::testSuccess_settleLiquidation_ProcessDeficit(uint256,uint256,uint256)": {
+      "ok": true,
+      "gas": 363236
+    },
+    "test/LendingPool.t.sol:DeploymentTest::testSuccess_deployment()": {
+      "ok": true,
+      "gas": 45921
+    },
+    "test/LendingPool.t.sol:DepositAndWithdrawalTest::testRevert_deposit_ByNonTranche(address,uint128,address)": {
+      "ok": true,
+      "gas": 40433
+    },
+    "test/LendingPool.t.sol:DepositAndWithdrawalTest::testRevert_withdraw_InsufficientAssets(uint256,uint256,address)": {
+      "ok": true,
+      "gas": 286845
+    },
+    "test/LendingPool.t.sol:DepositAndWithdrawalTest::testRevert_withdraw_Unauthorised(uint256,address,address)": {
+      "ok": true,
+      "gas": 288029
+    },
+    "test/LendingPool.t.sol:DepositAndWithdrawalTest::testSuccess_deposit_FirstDepositByTranche(uint256)": {
+      "ok": true,
+      "gas": 279252
+    },
+    "test/LendingPool.t.sol:DepositAndWithdrawalTest::testSuccess_deposit_MultipleDepositsByTranches(uint256,uint256)": {
+      "ok": true,
+      "gas": 372030
+    },
+    "test/LendingPool.t.sol:DepositAndWithdrawalTest::testSuccess_withdraw(uint256,uint256,address)": {
+      "ok": true,
+      "gas": 374889
+    },
+    "test/LendingPool.t.sol:InterestsTest::testSucces_syncInterests(uint24,uint128,uint256)": {
+      "ok": true,
+      "gas": 793957
+    },
+    "test/LendingPool.t.sol:InterestsTest::testSuccess_calcUnrealisedDebt_Unchecked(uint24,uint128,uint256)": {
+      "ok": true,
+      "gas": 490472
+    },
+    "test/LendingPool.t.sol:InterestsTest::testSuccess_syncInterestsToLiquidityProviders_Exact()": {
+      "ok": true,
+      "gas": 176199
+    },
+    "test/LendingPool.t.sol:InterestsTest::testSuccess_syncInterestsToLiquidityProviders_Rounded()": {
+      "ok": true,
+      "gas": 176244
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_approveBeneficiary_NonVault(address,uint256,address)": {
+      "ok": true,
+      "gas": 43575
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_approveBeneficiary_Unauthorised(address,uint256,address)": {
+      "ok": true,
+      "gas": 52985
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_borrow_InsufficientApproval(uint256,uint256,address,address)": {
+      "ok": true,
+      "gas": 118531
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_borrow_InsufficientCollateral(uint256,uint256,address)": {
+      "ok": true,
+      "gas": 105104
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_borrow_InsufficientLiquidity(uint256,uint256,uint256,address)": {
+      "ok": true,
+      "gas": 385054
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_borrow_NonVault(uint256,address,address)": {
+      "ok": true,
+      "gas": 43424
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_borrow_Unauthorised(uint256,address,address)": {
+      "ok": true,
+      "gas": 55335
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_repay_InsufficientFunds(uint128,uint256,address)": {
+      "ok": true,
+      "gas": 646254
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testRevert_repay_NonVault(uint256,address)": {
+      "ok": true,
+      "gas": 42515
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_Repay_ExactAmount(uint128,address)": {
+      "ok": true,
+      "gas": 711830
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_approveBeneficiary(address,uint256)": {
+      "ok": true,
+      "gas": 79007
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_borrow_ByLimitedAuthorisedAddress(uint256,uint256,uint256,uint128,address,address)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_borrow_ByMaxAuthorisedAddress(uint256,uint256,uint128,address,address)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_borrow_ByVaultOwner(uint256,uint256,uint128,address)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_repay_AmountExceedingLoan(uint128,uint128,address)": {
+      "ok": true,
+      "gas": 716509
+    },
+    "test/LendingPool.t.sol:LendingLogicTest::testSuccess_repay_AmountInferiorLoan(uint128,uint256,address)": {
+      "ok": true,
+      "gas": 730657
+    },
+    "test/LendingPool.t.sol:ProtocolFeeTest::testRevert_setFeeWeight_InvalidOwner(address)": {
+      "ok": true,
+      "gas": 36532
+    },
+    "test/LendingPool.t.sol:ProtocolFeeTest::testRevert_setTreasury_InvalidOwner(address)": {
+      "ok": true,
+      "gas": 36616
+    },
+    "test/LendingPool.t.sol:ProtocolFeeTest::testSuccess_setFeeWeight()": {
+      "ok": true,
+      "gas": 312444
+    },
+    "test/LendingPool.t.sol:ProtocolFeeTest::testSuccess_setTreasury()": {
+      "ok": true,
+      "gas": 45469
+    },
+    "test/LendingPool.t.sol:TranchesTest::testRevert_addTranche_InvalidOwner(address)": {
+      "ok": true,
+      "gas": 39358
+    },
+    "test/LendingPool.t.sol:TranchesTest::testRevert_addTranche_SingleTrancheTwice()": {
+      "ok": true,
+      "gas": 221949
+    },
+    "test/LendingPool.t.sol:TranchesTest::testRevert_setWeight_InexistingTranche()": {
+      "ok": true,
+      "gas": 38423
+    },
+    "test/LendingPool.t.sol:TranchesTest::testRevert_setWeight_InvalidOwner(address)": {
+      "ok": true,
+      "gas": 37100
+    },
+    "test/LendingPool.t.sol:TranchesTest::testSuccess_addTranche_MultipleTranches()": {
+      "ok": true,
+      "gas": 416485
+    },
+    "test/LendingPool.t.sol:TranchesTest::testSuccess_addTranche_SingleTranche()": {
+      "ok": true,
+      "gas": 238297
+    },
+    "test/LendingPool.t.sol:TranchesTest::testSuccess_popTranche()": {
+      "ok": true,
+      "gas": 413898
+    },
+    "test/LendingPool.t.sol:TranchesTest::testSuccess_setWeight()": {
+      "ok": true,
+      "gas": 265021
+    },
+    "test/LendingPool.t.sol:VaultTest::testRevert_openMarginAccount_NonVault(address)": {
+      "ok": true,
+      "gas": 24805
+    },
+    "test/LendingPool.t.sol:VaultTest::testSuccess_getOpenPosition(uint128)": {
+      "ok": true,
+      "gas": 292900
+    },
+    "test/LendingPool.t.sol:VaultTest::testSuccess_openMarginAccount()": {
+      "ok": true,
+      "gas": 26478
+    },
+    "test/Tranche.t.sol:DeploymentTest::testSucces_Deployment()": {
+      "ok": true,
+      "gas": 35875
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_deposit_Locked(uint128,address)": {
+      "ok": true,
+      "gas": 67879
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_deposit_ZeroShares(address)": {
+      "ok": true,
+      "gas": 40050
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_mintLocked(uint128,address)": {
+      "ok": true,
+      "gas": 67748
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_redeem_InsufficientApproval(uint128,uint128,address,address,address)": {
+      "ok": true,
+      "gas": 349329
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_redeem_InsufficientShares(uint128,uint128,address,address)": {
+      "ok": true,
+      "gas": 294638
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_redeem_Locked(uint128,address,address)": {
+      "ok": true,
+      "gas": 68788
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_redeem_Unauthorised(uint128,address,address,address)": {
+      "ok": true,
+      "gas": 283829
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_withdraw_InsufficientApproval(uint128,uint128,address,address,address)": {
+      "ok": true,
+      "gas": 348495
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_withdraw_InsufficientAssets(uint128,uint128,address,address)": {
+      "ok": true,
+      "gas": 293801
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_withdraw_Locked(uint128,address,address)": {
+      "ok": true,
+      "gas": 68788
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testRevert_withdraw_Unauthorised(uint128,address,address,address)": {
+      "ok": true,
+      "gas": 294799
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_deposit(uint128,address)": {
+      "ok": true,
+      "gas": 302348
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_mint(uint128,address)": {
+      "ok": true,
+      "gas": 302305
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_redeem_ByLimitedAuthorisedAddress(uint128,uint128,uint128,address,address,address)": {
+      "ok": true,
+      "gas": 490018
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_redeem_ByMaxAuthorisedAddress(uint128,uint128,address,address,address)": {
+      "ok": true,
+      "gas": 486033
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_redeem_ByOwner(uint128,uint128,address,address)": {
+      "ok": true,
+      "gas": 425644
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_withdraw_ByLimitedAuthorisedAddress(uint128,uint128,uint128,address,address,address)": {
+      "ok": true,
+      "gas": 489599
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_withdraw_ByMaxAuthorisedAddress(uint128,uint128,address,address,address)": {
+      "ok": true,
+      "gas": 485562
+    },
+    "test/Tranche.t.sol:DepositAndWithdrawalTest::testSuccess_withdraw_ByOwner(uint128,uint128,address,address)": {
+      "ok": true,
+      "gas": 425197
+    },
+    "test/Tranche.t.sol:LockingTest::testRevert_lock_Unauthorised(address)": {
+      "ok": true,
+      "gas": 35907
+    },
+    "test/Tranche.t.sol:LockingTest::testRevert_unlock_Unauthorised(address)": {
+      "ok": true,
+      "gas": 75872
+    },
+    "test/Tranche.t.sol:LockingTest::testSuccess_lock()": {
+      "ok": true,
+      "gas": 40247
+    },
+    "test/Tranche.t.sol:LockingTest::testSuccess_unlock()": {
+      "ok": true,
+      "gas": 82267
+    }
+  }
+}

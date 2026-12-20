@@ -1,0 +1,19 @@
+pragma solidity ^0.8.13;
+import "../lib/solmate/src/auth/Owned.sol";
+import "../lib/solmate/src/mixins/ERC4626.sol";
+import {SafeTransferLib} from "../lib/solmate/src/utils/SafeTransferLib.sol";
+import "./interfaces/ILendingPool.sol";
+
+contract Tranche is ERC4626, Owned {
+    using SafeTransferLib for ERC20;
+    ILendingPool public lendingPool;   // public state variable (getter)
+    bool public locked;   // public state variable (getter)
+    constructor(address _lendingPool, string memory _prefix, string memory _prefixSymbol) ERC4626( ILendingPool(address(_lendingPool)).asset(), string(abi.encodePacked(_prefix, " Arcadia ", ILendingPool(_lendingPool).asset().name())), string(abi.encodePacked(_prefixSymbol, "arc", ILendingPool(_lendingPool).asset().symbol())) ) Owned(msg.sender);
+    function lock() public;
+    function unLock() public onlyOwner;
+    function deposit(uint256 assets, address receiver) public override notLocked returns (uint256 shares);
+    function mint(uint256 shares, address receiver) public override notLocked returns (uint256 assets);
+    function withdraw(uint256 assets, address receiver, address owner_) public override notLocked returns (uint256 shares);
+    function redeem(uint256 shares, address receiver, address owner_) public override notLocked returns (uint256 assets);
+    function totalAssets() public view override returns (uint256 assets);
+}

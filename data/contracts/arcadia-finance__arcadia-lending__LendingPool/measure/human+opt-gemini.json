@@ -1,0 +1,22 @@
+{
+  "cid": "arcadia-finance__arcadia-lending__LendingPool",
+  "repo_id": "arcadia-finance__arcadia-lending",
+  "contract": "LendingPool",
+  "variant": "human+opt-gemini",
+  "source": "human",
+  "optimizer": "gemini",
+  "code_sha": "954ecd41b6d692df",
+  "lines": 244,
+  "measured_at": "2026-12-20 16:29:31",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9182): Function, variable, struct or modifier declaration expected. | --> src/LendingPool.sol:535:1:",
+  "tests_total": 84,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

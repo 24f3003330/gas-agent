@@ -1,0 +1,14 @@
+{
+  "repo_id": "arcadia-finance__arcadia-lending",
+  "full_name": "arcadia-finance/arcadia-lending",
+  "url": "https://github.com/arcadia-finance/arcadia-lending",
+  "stars": "36",
+  "commit": "c6ce9b5d3624a0bbdd6c2add395953fa446e2c34",
+  "commit_date": "2022-11-15T15:42:35Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 90,
+  "tests_failed": 3,
+  "include": "yes",
+  "minutes": 0.0
+}

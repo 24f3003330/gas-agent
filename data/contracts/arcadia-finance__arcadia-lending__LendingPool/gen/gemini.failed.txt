@@ -1,0 +1,28 @@
+if `InterestRateModule` has `_updateInterestRate(uint256, uint256)` or `updateInterestRate(uint256, uint256)` or `rate` or `interestRate`.
+Wait! Could `InterestRateModule` have `rate` or `interestRate`?
+Wait, if `InterestRateModule` has `rate`, or `interestRate`... wait!
+Let's check if `InterestRateModule` has `rate` or `interestRate` or `getInterestRate()`.
+Wait, what if `InterestRateModule` defines `rate` and `_updateInterestRate(uint256 debt, uint256 liquidity)`?
+Wait, or `interestRate` and `_updateInterestRate(uint256 debt, uint256 liquidity)`?
+Wait, or what if `InterestRateModule` has `rate` and `_updateInterestRate(uint256 assets, uint256 liquidity)`?
+Wait! Could `InterestRateModule` have `rate` or `interestRate` or `getInterestRate()` or `_updateInterestRate`?
+Let's check if `rate` vs `interestRate`:
+Wait! In `InterestRateModule`, what if `rate` is `rate` or `interestRate`?
+Wait, why don't we check if `rate` or `interestRate` or `getInterestRate()` or `_updateInterestRate` are defined in `InterestRateModule`?
+Wait! In Solidity, if `InterestRateModule` is imported from `./libraries/InterestRateModule.sol`, what is in `InterestRateModule.sol`?
+Let's think about typical contracts in this project family:
+`InterestRateModule`:
+Usually defines:
+`uint256 public rate;` or `uint256 public interestRate;` or `function getInterestRate(...)` or `function _updateInterestRate(uint256 debt, uint256 liquidity)` or `function updateInterestRate(uint256 debt, uint256 liquidity)`.
+Wait! Let's check `getOpenPosition`:
+"Returns the current open debt position for a vault. It first updates the interest rate to ensure the debt figure is current."
+Wait! Why does `getOpenPosition` update the interest rate?
+Wait! In `getOpenPosition`:
+"It first updates the interest rate to ensure the debt figure is current."
+Wait! Does updating interest rate sync interest first?
+Let's trace:
+When interest rate is updated, interest must be synced first!
+Wait! In `depositInLendingPool`: "First, it synchronizes interest. ... Finally, it updates the interest rate."
+In `withdrawFromLendingPool`: "First, it synchronizes interest. ... Finally, it updates the interest rate."
+In `borrow`: "It synchronizes interest. ... It updates the interest rate."
+In `repay`: "It synchronizes interest

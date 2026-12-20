@@ -1,0 +1,16 @@
+{
+  "cid": "arcadia-finance__arcadia-lending__LendingPool",
+  "repo_id": "arcadia-finance__arcadia-lending",
+  "contract": "LendingPool",
+  "variant": "gen-gemini",
+  "source": "gemini",
+  "optimizer": "none",
+  "code_sha": "e3b0c44298fc1c14",
+  "lines": 0,
+  "measured_at": "2026-12-20 16:21:45",
+  "status": "no_code",
+  "compiled": false,
+  "tests_total": 84,
+  "tests_passed": 0,
+  "fully_correct": false
+}

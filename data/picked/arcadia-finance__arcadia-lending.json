@@ -1,0 +1,28 @@
+[
+  {
+    "cid": "arcadia-finance__arcadia-lending__LendingPool",
+    "repo_id": "arcadia-finance__arcadia-lending",
+    "full_name": "arcadia-finance/arcadia-lending",
+    "commit": "c6ce9b5d3624a0bbdd6c2add395953fa446e2c34",
+    "contract": "LendingPool",
+    "path": "src/LendingPool.sol",
+    "lines": 234,
+    "test_files": "test/DebtToken.t.sol;test/LendingPool.t.sol;test/Tranche.t.sol",
+    "test_contracts": "AccountingTest;DefaultTest;DeploymentTest;DepositAndWithdrawalTest;DepositWithdrawalTest;InterestsTest;LendingLogicTest;LockingTest;ProtocolFeeTest;TranchesTest;TransferTest;VaultTest",
+    "baseline_tests": 115,
+    "include": "yes"
+  },
+  {
+    "cid": "arcadia-finance__arcadia-lending__Tranche",
+    "repo_id": "arcadia-finance__arcadia-lending",
+    "full_name": "arcadia-finance/arcadia-lending",
+    "commit": "c6ce9b5d3624a0bbdd6c2add395953fa446e2c34",
+    "contract": "Tranche",
+    "path": "src/Tranche.sol",
+    "lines": 82,
+    "test_files": "test/DebtToken.t.sol;test/LendingPool.t.sol;test/Tranche.t.sol",
+    "test_contracts": "AccountingTest;DefaultTest;DeploymentTest;DepositAndWithdrawalTest;DepositWithdrawalTest;InterestsTest;LendingLogicTest;LockingTest;ProtocolFeeTest;TranchesTest;TransferTest;VaultTest",
+    "baseline_tests": 115,
+    "include": "yes"
+  }
+]
