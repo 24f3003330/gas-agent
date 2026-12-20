@@ -1,0 +1,24 @@
+pragma solidity ^0.8.13;
+import {MerkleProof} from "openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol";
+import {ERC721} from "solmate/tokens/ERC721.sol";
+import {ERC20MintBurn} from "./ERC20MintBurn.sol";
+
+contract Pool {
+    struct Subpool { bytes32 merkleRoot; uint256 nftReserves; uint256 ethReserves; ERC20MintBurn lpToken; bool init; }
+    struct SubpoolToken { uint256 tokenId; bytes32[] proof; }
+    struct LpAdd { SubpoolToken[] tokens; uint256 subpoolId; uint256 ethAmount; }
+    struct Swap { SubpoolToken[] tokens; uint256 subpoolId; bool isBuy; }
+    struct LpRemove { SubpoolToken[] tokens; uint256 subpoolId; }
+    uint256 public subpoolCount;   // public state variable (getter)
+    address public token;   // public state variable (getter)
+    mapping(uint256 => Subpool) public _subpools;   // public state variable (getter)
+    constructor(address _token, bytes32[] memory _merkleRoots);
+    function subpools(uint256 id) public view returns (Subpool memory);
+    function add(LpAdd[] memory lpAdds) public payable;
+    function swap(Swap[] memory swaps) public payable;
+    function remove(LpRemove[] memory lpRemoves) public;
+    function price(uint256 subpoolId) public view returns (uint256);
+    function getBuyInput(uint256 subpoolId, uint256 amount) public view returns (uint256);
+    function getSellOutput(uint256 subpoolId, uint256 amount) public view returns (uint256);
+    function validateSubpoolToken(SubpoolToken memory _token, bytes32 _merkleRoot) public pure returns (bool);
+}

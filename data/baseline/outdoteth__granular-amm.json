@@ -1,0 +1,74 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Add.t.sol:AddTest::testItAddsAfterInit()": {
+      "ok": true,
+      "gas": 743686
+    },
+    "test/Add.t.sol:AddTest::testItCannotAddLiquidityIfNotEnoughEthIsSent()": {
+      "ok": true,
+      "gas": 311517
+    },
+    "test/Add.t.sol:AddTest::testItCannotUseTokenInSubpoolIfProofIsInvalid()": {
+      "ok": true,
+      "gas": 265331
+    },
+    "test/Add.t.sol:AddTest::testItIncrementsReserves()": {
+      "ok": true,
+      "gas": 442592
+    },
+    "test/Add.t.sol:AddTest::testItMarksSubpoolAsInited()": {
+      "ok": true,
+      "gas": 373478
+    },
+    "test/Add.t.sol:AddTest::testItMintsLpTokensToLper()": {
+      "ok": true,
+      "gas": 454381
+    },
+    "test/Add.t.sol:AddTest::testItTransfersERC721IntoContract()": {
+      "ok": true,
+      "gas": 309474
+    },
+    "test/Factory.t.sol:FactoryTest::testItCreatesPool()": {
+      "ok": true,
+      "gas": 9446542
+    },
+    "test/Remove.t.sol:RemoveTest::testItBurnsLpTokens()": {
+      "ok": true,
+      "gas": 285137
+    },
+    "test/Remove.t.sol:RemoveTest::testItDecrementsReserves()": {
+      "ok": true,
+      "gas": 272132
+    },
+    "test/Remove.t.sol:RemoveTest::testItSendsEthAmountAndNftsToLp()": {
+      "ok": true,
+      "gas": 238245
+    },
+    "test/Swap.t.sol:SwapTest::testItRequiresEthInputIfBuying()": {
+      "ok": true,
+      "gas": 205752
+    },
+    "test/Swap.t.sol:SwapTest::testItSendsEthOutputIfSelling()": {
+      "ok": true,
+      "gas": 457304
+    },
+    "test/Swap.t.sol:SwapTest::testItTransfersNftsOutOfPoolIfBuying()": {
+      "ok": true,
+      "gas": 228962
+    },
+    "test/Swap.t.sol:SwapTest::testItTransfersNftsToPoolIfSelling()": {
+      "ok": true,
+      "gas": 478770
+    },
+    "test/Swap.t.sol:SwapTest::testItUpdatesReservesIfBuying()": {
+      "ok": true,
+      "gas": 263109
+    },
+    "test/Swap.t.sol:SwapTest::testItUpdatesReservesIfSelling()": {
+      "ok": true,
+      "gas": 506088
+    }
+  }
+}

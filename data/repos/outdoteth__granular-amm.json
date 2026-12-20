@@ -1,0 +1,14 @@
+{
+  "repo_id": "outdoteth__granular-amm",
+  "full_name": "outdoteth/granular-amm",
+  "url": "https://github.com/outdoteth/granular-amm",
+  "stars": "11",
+  "commit": "8229bd1cf191377f49ef83210f838fcaee6f3844",
+  "commit_date": "2022-08-28T16:30:26Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 17,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.7
+}

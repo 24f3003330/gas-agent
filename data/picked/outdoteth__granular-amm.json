@@ -1,0 +1,15 @@
+[
+  {
+    "cid": "outdoteth__granular-amm__Pool",
+    "repo_id": "outdoteth__granular-amm",
+    "full_name": "outdoteth/granular-amm",
+    "commit": "8229bd1cf191377f49ef83210f838fcaee6f3844",
+    "contract": "Pool",
+    "path": "src/Pool.sol",
+    "lines": 131,
+    "test_files": "test/Add.t.sol;test/Remove.t.sol;test/Factory.t.sol;test/Swap.t.sol",
+    "test_contracts": "AddTest;FactoryTest;RemoveTest;SwapTest",
+    "baseline_tests": 17,
+    "include": "yes"
+  }
+]
