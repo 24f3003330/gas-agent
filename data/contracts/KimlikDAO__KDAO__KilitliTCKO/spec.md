@@ -1,17 +1,17 @@
 1. Purpose of the Contract
-The `KilitliTCKO` contract serves as a non-transferable, locked wrapper for the `TCKO` token, representing tokens that are not yet available for circulation. It holds `TCKO` tokens on behalf of users and automatically converts them back into standard `TCKO` tokens when specific distribution milestones are reached. The contract is designed to be self-destructing once all locked tokens have been unlocked, ensuring no residual value remains in the contract.
+The contract serves as a non-transferable wrapper for locked TCKO tokens, representing a specific distribution stage where tokens are held in escrow until a predefined maturity condition is met. It allows the primary TCKO contract to mint locked tokens to users, which automatically convert into standard TCKO tokens once the global distribution stage reaches a specific threshold. The contract is designed to be self-destructing after all tokens have been unlocked, ensuring no residual value remains in the contract address.
 
-2. State Variables
-The contract maintains the following state:
+2. State
+The contract maintains the following state variables:
 - `totalSupply`: A 256-bit unsigned integer representing the total amount of locked tokens currently held by the contract.
-- `balances`: A mapping from an account address to an array of two 128-bit unsigned integers. The first element (index 0) tracks the balance of tokens locked for the "Even" distribution stage, and the second element (index 1) tracks the balance of tokens locked for the "Odd" (Presale2) distribution stage.
-- `accounts0`: An array of addresses representing all accounts that have received tokens in the "Even" distribution stage. This list is used to iterate over accounts during bulk unlocking.
-- `accounts1`: An array of addresses representing all accounts that have received tokens in the "Odd" (Presale2) distribution stage. This list is used to iterate over accounts during bulk unlocking.
+- `balances`: A mapping from user addresses to an array of two 128-bit unsigned integers. The first element (index 0) tracks the balance of tokens locked for the "Even" distribution stage, and the second element (index 1) tracks the balance of tokens locked for the "Odd" distribution stage (specifically Presale2).
+- `accounts0`: A dynamic array of addresses representing users who hold a non-zero balance in the "Even" (index 0) bucket.
+- `accounts1`: A dynamic array of addresses representing users who hold a non-zero balance in the "Odd" (index 1) bucket.
 
-3. Functions
+3. Functions and Constructor
 
 **Constructor**
-There is no explicit constructor defined in the provided code. The contract is deployed with default zero values for all state variables.
+There is no explicit constructor defined in the code. The contract is deployed with default zero values for all state variables.
 
 **`name()`**
 - **Description**: Returns the human-readable name of the token.
@@ -19,7 +19,7 @@ There is no explicit constructor defined in the provided code. The contract is d
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: The string "KimlikDAO Kilitli Tokeni".
+- **Returns**: The string "KimlikDAO Kilitli Tokeni".
 
 **`symbol()`**
 - **Description**: Returns the ticker symbol of the token.
@@ -27,7 +27,7 @@ There is no explicit constructor defined in the provided code. The contract is d
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: The string "TCKO-k".
+- **Returns**: The string "TCKO-k".
 
 **`decimals()`**
 - **Description**: Returns the number of decimal places for the token.
@@ -35,135 +35,140 @@ There is no explicit constructor defined in the provided code. The contract is d
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: The integer 6.
+- **Returns**: The integer 6.
 
 **`balanceOf(address account)`**
-- **Description**: Returns the total locked balance for a specific account.
+- **Description**: Returns the total locked balance for a specific account, summing both the "Even" and "Odd" buckets.
 - **Access**: Public, view.
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: The sum of the account's balance at index 0 and index 1. The addition is performed in an unchecked context, meaning it will not revert on overflow, though logically the sum should not exceed the maximum uint256 value given the 128-bit storage limits.
+- **Returns**: The sum of `balances[account][0]` and `balances[account][1]`.
+- **Edge Cases**: Uses unchecked arithmetic for the addition, assuming the sum will not overflow a 256-bit integer (which is guaranteed by the 128-bit storage limits).
 
 **`transfer(address to, uint256 amount)`**
-- **Description**: Attempts to transfer locked tokens. Since the token is non-transferable, this function only acts as a trigger for unlocking if the recipient is the contract itself.
+- **Description**: Attempts to transfer locked tokens. Since locked tokens are not transferable between users, this function only supports a specific "unlock" action.
 - **Access**: Public.
-- **Reverts**: None.
-- **State Changes**: If `to` is the contract address, it calls the internal `unlock` function for the caller (`msg.sender`).
-- **Events**: Emits `Transfer` if the internal `unlock` function succeeds.
-- **Return**: Returns `true` if the recipient is the contract address (indicating an unlock attempt was made, regardless of whether tokens were actually unlocked). Returns `false` for any other recipient.
-- **Edge Cases**: If `to` is the contract address but the caller has no unlockable tokens, the function returns `true` but no state change occurs regarding balances (though the `unlock` function is still executed).
+- **Reverts**: None (it returns a boolean instead of reverting).
+- **State Changes**: If `to` is the contract address, it triggers the `unlock` logic for the caller (`msg.sender`).
+- **Events**: Emits `Transfer` if the unlock is successful.
+- **Returns**: Returns `true` if the unlock was successful (i.e., `to` was the contract address and the caller had a matured balance). Returns `false` in all other cases (including if `to` is not the contract address, or if the caller has no matured balance).
+- **Edge Cases**: The `amount` parameter is ignored. The function does not check if the caller has sufficient balance before attempting the unlock; the `unlock` function handles the zero-balance case by returning false.
 
 **`transferFrom(address from, address to, uint256 amount)`**
-- **Description**: Standard ERC20 transfer from function.
-- **Access**: Public, pure.
+- **Description**: Placeholder for ERC20 interface compatibility.
+- **Access**: Public.
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: Always returns `false`.
+- **Returns**: Always returns `false`.
 
 **`allowance(address owner, address spender)`**
-- **Description**: Standard ERC20 allowance function.
-- **Access**: Public, pure.
+- **Description**: Placeholder for ERC20 interface compatibility.
+- **Access**: Public, view.
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: Always returns 0.
+- **Returns**: Always returns 0.
 
 **`approve(address spender, uint256 amount)`**
-- **Description**: Standard ERC20 approve function.
-- **Access**: Public, pure.
+- **Description**: Placeholder for ERC20 interface compatibility.
+- **Access**: Public.
 - **Reverts**: None.
 - **State Changes**: None.
 - **Events**: None.
-- **Return**: Always returns `false`.
+- **Returns**: Always returns `false`.
 
 **`mint(address account, uint256 amount, DistroStage stage)`**
-- **Description**: Mints new locked tokens to an account. This function is intended to be called by the `TCKO` contract to lock tokens.
+- **Description**: Mints new locked tokens to a specific account. The `stage` parameter determines which bucket (Even or Odd) the tokens are assigned to.
 - **Access**: External.
 - **Reverts**: Reverts if `msg.sender` is not equal to the constant `TCKO_ADDR`.
 - **State Changes**:
-    - Determines the bucket (0 or 1) based on the least significant bit of the `stage` parameter. If `stage` is even (LSB is 0), it uses bucket 0; if odd (LSB is 1), it uses bucket 1.
-    - Appends the `account` to the corresponding array (`accounts0` or `accounts1`). Note: The account is appended every time this function is called, even if the account already exists in the array.
-    - Increments the balance for the account in the selected bucket by `amount`. The addition is unchecked.
-    - Increments `totalSupply` by `amount`. The addition is unchecked.
+    - If the integer value of `stage` is even: Appends `account` to `accounts0` and adds `amount` to `balances[account][0]`.
+    - If the integer value of `stage` is odd: Appends `account` to `accounts1` and adds `amount` to `balances[account][1]`.
+    - Increments `totalSupply` by `amount`.
 - **Events**: Emits `Transfer` with arguments `(address(this), account, amount)`.
-- **Return**: None.
-- **Edge Cases**: If `amount` is 0, the account is still appended to the array, and the balance is incremented by 0.
+- **Returns**: None.
+- **Edge Cases**: Uses unchecked arithmetic for the balance addition and total supply increment. The `amount` is cast to `uint128` for storage, implying that individual bucket balances must not exceed the maximum value of a 128-bit integer.
 
 **`unlock(address account)`**
-- **Description**: Unlocks tokens for a specific account if the current distribution stage allows it.
+- **Description**: Unlocks matured tokens for a specific account and transfers them to the primary TCKO contract.
 - **Access**: Public.
-- **Reverts**: None.
+- **Reverts**: None (returns a boolean).
 - **State Changes**:
-    - Retrieves the current `DistroStage` from the `TCKO` contract.
-    - If the stage is `DAOSaleEnd` or later, but not `FinalMint`, it unlocks the balance in bucket 0.
-    - If the stage is `Presale2Unlock` or later, it unlocks the balance in bucket 1.
-    - For each unlocked bucket, it sets the balance to 0, accumulates the unlocked amount, decrements `totalSupply` by the total unlocked amount, and transfers the equivalent amount of `TCKO` tokens from this contract to the `account`.
-- **Events**: Emits `Transfer` with arguments `(account, address(this), locked)` if any tokens are unlocked.
-- **Return**: Returns `true` if any tokens were unlocked, `false` otherwise.
-- **Edge Cases**: If the stage does not meet the criteria for either bucket, no state changes occur, and it returns `false`.
+    - Checks the current `distroStage` from the TCKO contract.
+    - If the stage is `DAOSaleEnd` or higher, but not `FinalMint`: Clears `balances[account][0]` and adds the cleared amount to a local `locked` variable.
+    - If the stage is `Presale2Unlock` or higher: Clears `balances[account][1]` and adds the cleared amount to the local `locked` variable.
+    - If `locked` is greater than 0: Decrements `totalSupply` by `locked` and calls `transfer` on the TCKO contract to send `locked` tokens to `account`.
+- **Events**: Emits `Transfer` with arguments `(account, address(this), locked)` if `locked` is greater than 0.
+- **Returns**: Returns `true` if any tokens were unlocked, otherwise `false`.
+- **Edge Cases**: Uses unchecked arithmetic for subtraction from `totalSupply`. The function relies on the external TCKO contract to handle the actual token transfer.
 
 **`unlockAllEven()`**
-- **Description**: Unlocks all tokens in bucket 0 (Even stage) for all accounts in `accounts0`.
+- **Description**: Unlocks all matured "Even" bucket tokens for all users in the `accounts0` list.
 - **Access**: External.
-- **Reverts**: Reverts with the string "TCKO-k: Not matured" if the current `DistroStage` is less than `DAOSaleEnd` or equal to `FinalMint`.
+- **Reverts**: Reverts with the string "TCKO-k: Not matured" if the current `distroStage` is less than `DAOSaleEnd` or equal to `FinalMint`.
 - **State Changes**:
     - Iterates through the `accounts0` array.
-    - For each account, if the balance in bucket 0 is greater than 0, it sets the balance to 0, accumulates the amount, and transfers the equivalent `TCKO` tokens to the account.
-    - After the loop, decrements `totalSupply` by the total amount unlocked.
-- **Events**: Emits `Transfer` with arguments `(account, address(this), locked)` for each account that has a non-zero balance.
-- **Return**: None.
-- **Edge Cases**: If an account appears multiple times in `accounts0`, the balance is checked and cleared on the first occurrence. Subsequent occurrences will find a zero balance and skip the transfer.
+    - For each account, if `balances[account][0]` is greater than 0, it clears the balance, accumulates the total unlocked amount, and transfers the tokens to the user via the TCKO contract.
+    - Decrements `totalSupply` by the total accumulated unlocked amount.
+- **Events**: Emits `Transfer` with arguments `(account, address(this), locked)` for each user who had a non-zero balance.
+- **Returns**: None.
+- **Edge Cases**: Uses unchecked arithmetic for the loop counter and total supply subtraction. The function is designed to be called by the `DEV_KASASI` (implied by the comment, though not explicitly restricted in code, but the comment says "triggered by DEV_KASASI"). *Correction*: The code does not restrict `msg.sender` for this function, but the comment implies it is intended for the DAO. However, strictly based on the code, anyone can call it if the stage condition is met.
 
 **`unlockAllOdd()`**
-- **Description**: Unlocks all tokens in bucket 1 (Odd/Presale2 stage) for all accounts in `accounts1`.
+- **Description**: Unlocks all matured "Odd" bucket tokens for all users in the `accounts1` list.
 - **Access**: External.
-- **Reverts**: Reverts with the string "TCKO-k: Not matured" if the current `DistroStage` is less than `Presale2Unlock`.
+- **Reverts**: Reverts with the string "TCKO-k: Not matured" if the current `distroStage` is less than `Presale2Unlock`.
 - **State Changes**:
     - Iterates through the `accounts1` array.
-    - For each account, if the balance in bucket 1 is greater than 0, it sets the balance to 0, accumulates the amount, and transfers the equivalent `TCKO` tokens to the account.
-    - After the loop, decrements `totalSupply` by the total amount unlocked.
-- **Events**: Emits `Transfer` with arguments `(account, address(this), locked)` for each account that has a non-zero balance.
-- **Return**: None.
-- **Edge Cases**: Similar to `unlockAllEven`, duplicate accounts in the array are handled by checking the current balance, which will be zero after the first unlock.
+    - For each account, if `balances[account][1]` is greater than 0, it clears the balance, accumulates the total unlocked amount, and transfers the tokens to the user via the TCKO contract.
+    - Decrements `totalSupply` by the total accumulated unlocked amount.
+- **Events**: Emits `Transfer` with arguments `(account, address(this), locked)` for each user who had a non-zero balance.
+- **Returns**: None.
+- **Edge Cases**: Uses unchecked arithmetic for the loop counter and total supply subtraction.
 
 **`selfDestruct()`**
 - **Description**: Destroys the contract and sends any remaining ETH to the `DAO_KASASI` address.
 - **Access**: External.
 - **Reverts**:
-    - Reverts if `msg.sender` is not equal to the constant `DEV_KASASI`.
-    - Reverts if the current `DistroStage` is not equal to `FinalUnlock`.
+    - Reverts if `msg.sender` is not equal to `DEV_KASASI`.
+    - Reverts if the current `distroStage` is not equal to `FinalUnlock`.
     - Reverts if `totalSupply` is not equal to 0.
-- **State Changes**: The contract is destroyed.
+- **State Changes**: Destroys the contract.
 - **Events**: None.
-- **Return**: None.
-- **Edge Cases**: This function should only be called after all tokens have been unlocked.
+- **Returns**: None.
+- **Edge Cases**: This function is irreversible.
 
 **`rescueToken(IERC20 token)`**
 - **Description**: Transfers any ERC20 tokens accidentally sent to this contract to the `DAO_KASASI` address.
 - **Access**: External.
 - **Reverts**:
-    - Reverts if `msg.sender` is not equal to the constant `DEV_KASASI`.
-    - Reverts if the `token` address is equal to `TCKO_ADDR`.
-- **State Changes**: Transfers the entire balance of the specified `token` from this contract to `DAO_KASASI`.
-- **Events**: None (emitted by the external token contract).
-- **Return**: None.
-- **Edge Cases**: If the contract holds no balance of the specified token, the transfer will send 0 tokens.
+    - Reverts if `msg.sender` is not equal to `DEV_KASASI`.
+    - Reverts if the `token` address is equal to `TCKO_ADDR` (to prevent interfering with the main token invariant).
+- **State Changes**: Calls `transfer` on the specified `token` contract to move the entire balance of that token held by this contract to `DAO_KASASI`.
+- **Events**: None (events are emitted by the external token contract).
+- **Returns**: None.
+- **Edge Cases**: The function assumes the `token` contract implements the standard ERC20 `transfer` and `balanceOf` functions.
 
 4. Math Details
-- **Rounding**: No rounding is performed. All amounts are handled as integers.
-- **Overflow**: All arithmetic operations involving balance updates and `totalSupply` adjustments are performed in unchecked contexts. This means the contract relies on the logic that balances will not exceed the maximum value of `uint128` for individual buckets and `uint256` for the total supply. The `balanceOf` function also uses unchecked addition, assuming the sum of two `uint128` values will not overflow `uint256`.
-- **Fees**: No fees are taken by the contract.
-- **Decimals**: The token uses 6 decimal places.
+- **Rounding**: No rounding is performed; all operations are exact integer additions and subtractions.
+- **Overflow**: The contract uses `unchecked` blocks for all arithmetic operations involving balances and total supply. This assumes that the values will not overflow or underflow. Specifically:
+    - `balances` are stored as `uint128`, so individual bucket balances cannot exceed $2^{128}-1$.
+    - `totalSupply` is `uint256`, so the total supply cannot exceed $2^{256}-1$.
+    - The `mint` function casts `amount` to `uint128`, so the `amount` parameter must be less than $2^{128}$.
+- **Fees**: No fees are taken by this contract.
+- **Decimals**: The token uses 6 decimals, consistent with the underlying TCKO token.
 
 5. Interactions with Other Contracts
-- **`TCKO` Contract (`TCKO_ADDR`)**:
-    - The `KilitliTCKO` contract expects to hold `TCKO` tokens.
-    - It calls `distroStage()` on the `TCKO` contract to determine the current distribution stage.
-    - It calls `transfer(account, locked)` on the `TCKO` contract to send unlocked tokens to users.
-    - The `TCKO` contract is expected to call `mint` on `KilitliTCKO` to lock tokens.
-- **`DEV_KASASI` Address**:
-    - This address is authorized to call `selfDestruct` and `rescueToken`.
-- **`DAO_KASASI` Address**:
-    - This address receives the ETH from `selfDestruct` and any rescued ERC20 tokens from `rescueToken`.
+- **TCKO Contract (`TCKO_ADDR`)**:
+    - The `mint` function is restricted to be called only by the TCKO contract.
+    - The `unlock`, `unlockAllEven`, and `unlockAllOdd` functions call `distroStage()` on the TCKO contract to determine if tokens are matured.
+    - These unlock functions also call `transfer` on the TCKO contract to send the unlocked tokens to the users.
+- **DEV_KASASI**:
+    - The `selfDestruct` and `rescueToken` functions are restricted to be called only by the `DEV_KASASI` address.
+- **DAO_KASASI**:
+    - The `selfDestruct` function sends any remaining ETH to `DAO_KASASI`.
+    - The `rescueToken` function transfers rescued ERC20 tokens to `DAO_KASASI`.
+- **External ERC20 Tokens**:
+    - The `rescueToken` function interacts with arbitrary ERC20 tokens to transfer their balances to `DAO_KASASI`.
