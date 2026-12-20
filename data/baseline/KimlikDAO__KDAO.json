@@ -1,0 +1,130 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testAllSnapshotsRepeatedly()": {
+      "ok": true,
+      "gas": 437263
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshot0()": {
+      "ok": true,
+      "gas": 167290
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshot0WrapsAround()": {
+      "ok": true,
+      "gas": 332089
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshot1()": {
+      "ok": true,
+      "gas": 167147
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshot1WrapsAround()": {
+      "ok": true,
+      "gas": 321347
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshot2()": {
+      "ok": true,
+      "gas": 167147
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshot2WrapsAround()": {
+      "ok": true,
+      "gas": 321329
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testSnapshotValuesArePreserved()": {
+      "ok": true,
+      "gas": 90450626
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testTransferFromFunction()": {
+      "ok": true,
+      "gas": 105211
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testTransferFunction()": {
+      "ok": true,
+      "gas": 54871
+    },
+    "test/TCKOSnapshotTest.sol:TCKOSnapshotTest::testUsingSnapshotMultipleTimes()": {
+      "ok": true,
+      "gas": 10594644
+    },
+    "test/TCKOTest.sol:TCKOTest::testAuthorizedPartiesCanSpendOnOwnersBehalf()": {
+      "ok": true,
+      "gas": 141556
+    },
+    "test/TCKOTest.sol:TCKOTest::testDAOAuthentication()": {
+      "ok": true,
+      "gas": 104374
+    },
+    "test/TCKOTest.sol:TCKOTest::testPermit()": {
+      "ok": true,
+      "gas": 160550
+    },
+    "test/TCKOTest.sol:TCKOTest::testPreserveTotalPlusBurnedEqualsMinted()": {
+      "ok": true,
+      "gas": 3181652
+    },
+    "test/TCKOTest.sol:TCKOTest::testPreservesIndividualBalances()": {
+      "ok": true,
+      "gas": 760869
+    },
+    "test/TCKOTest.sol:TCKOTest::testPreventOverspending()": {
+      "ok": true,
+      "gas": 142662
+    },
+    "test/TCKOTest.sol:TCKOTest::testShouldCompleteAllRounds()": {
+      "ok": true,
+      "gas": 6021102
+    },
+    "test/TCKOTest.sol:TCKOTest::testShouldNotUnlockBeforeMaturity()": {
+      "ok": true,
+      "gas": 6098581
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot0Fuzz(uint8,uint8,uint256)": {
+      "ok": true,
+      "gas": 131572
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot0Preserved()": {
+      "ok": true,
+      "gas": 658442
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot0PreservedOnSelfTransfer()": {
+      "ok": true,
+      "gas": 231691
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot1Fuzz(uint8,uint8,uint256)": {
+      "ok": true,
+      "gas": 131488
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot1Preserved()": {
+      "ok": true,
+      "gas": 658083
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot1PreservedOnSelfTransfer()": {
+      "ok": true,
+      "gas": 231619
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot2Fuzz(uint8,uint8,uint256)": {
+      "ok": true,
+      "gas": 131525
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot2Preserved()": {
+      "ok": true,
+      "gas": 658046
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshot2PreservedOnSelfTransfer()": {
+      "ok": true,
+      "gas": 231606
+    },
+    "test/TCKOTest.sol:TCKOTest::testSnapshotAuthentication()": {
+      "ok": true,
+      "gas": 171753
+    },
+    "test/TCKOTest.sol:TCKOTest::testTransferGas()": {
+      "ok": true,
+      "gas": 40850
+    },
+    "test/TCKOTest.sol:TCKOTest::testUsersCanAdjustAllowance()": {
+      "ok": true,
+      "gas": 222341
+    }
+  }
+}

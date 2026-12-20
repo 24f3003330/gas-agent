@@ -1,0 +1,22 @@
+pragma solidity 0.8.17;
+import "interfaces/Addresses.sol";
+import "interfaces/DistroStage.sol";
+import "interfaces/IERC20.sol";
+
+contract KilitliTCKO is IERC20 {
+    uint256 public override totalSupply;   // public state variable (getter)
+    function name() external pure override returns (string memory);
+    function symbol() external pure override returns (string memory);
+    function decimals() external pure override returns (uint8);
+    function balanceOf(address account) external view override returns (uint256);
+    function transfer(address to, uint256) external override returns (bool);
+    function transferFrom( address, address, uint256 ) external pure override returns (bool);
+    function allowance(address, address) external pure override returns (uint256);
+    function approve(address, uint256) external pure override returns (bool);
+    function mint( address account, uint256 amount, DistroStage stage ) external;
+    function unlock(address account) public returns (bool);
+    function unlockAllEven() external;
+    function unlockAllOdd() external;
+    function selfDestruct() external;
+    function rescueToken(IERC20 token) external;
+}

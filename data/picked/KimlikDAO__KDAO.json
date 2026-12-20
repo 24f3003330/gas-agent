@@ -1,0 +1,28 @@
+[
+  {
+    "cid": "KimlikDAO__KDAO__TCKO",
+    "repo_id": "KimlikDAO__KDAO",
+    "full_name": "KimlikDAO/KDAO",
+    "commit": "b4782a021a5547a8c7df4af3fc14d7fdd7a09af4",
+    "contract": "TCKO",
+    "path": "contracts/TCKO.sol",
+    "lines": 325,
+    "test_files": "test/TCKOSnapshotTest.sol;test/TCKOTest.sol",
+    "test_contracts": "TCKOSnapshotTest;TCKOTest",
+    "baseline_tests": 31,
+    "include": "yes"
+  },
+  {
+    "cid": "KimlikDAO__KDAO__KilitliTCKO",
+    "repo_id": "KimlikDAO__KDAO",
+    "full_name": "KimlikDAO/KDAO",
+    "commit": "b4782a021a5547a8c7df4af3fc14d7fdd7a09af4",
+    "contract": "KilitliTCKO",
+    "path": "contracts/KilitliTCKO.sol",
+    "lines": 150,
+    "test_files": "test/TCKOSnapshotTest.sol;test/TCKOTest.sol",
+    "test_contracts": "TCKOSnapshotTest;TCKOTest",
+    "baseline_tests": 31,
+    "include": "yes"
+  }
+]
