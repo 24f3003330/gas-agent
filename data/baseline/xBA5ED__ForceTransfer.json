@@ -1,0 +1,18 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Contract.t.sol:ContractTest::testTransfer()": {
+      "ok": true,
+      "gas": 125000
+    },
+    "test/Contract.t.sol:ContractTest::testTransferFuzz(address,address,uint256)": {
+      "ok": false,
+      "gas": 125665
+    },
+    "test/Contract.t.sol:ContractTest::testTransferMultiple()": {
+      "ok": true,
+      "gas": 215367
+    }
+  }
+}
