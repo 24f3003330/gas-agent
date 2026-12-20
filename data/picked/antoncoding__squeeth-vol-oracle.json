@@ -1,0 +1,15 @@
+[
+  {
+    "cid": "antoncoding__squeeth-vol-oracle__EthVolOracle",
+    "repo_id": "antoncoding__squeeth-vol-oracle",
+    "full_name": "antoncoding/squeeth-vol-oracle",
+    "commit": "20bd5128387e6a272fe29326339a98057e9749ef",
+    "contract": "EthVolOracle",
+    "path": "src/EthVolOracle.sol",
+    "lines": 96,
+    "test_files": "test/EthVolOracleTest.t.sol",
+    "test_contracts": "EthVolOracleTest",
+    "baseline_tests": 4,
+    "include": "yes"
+  }
+]

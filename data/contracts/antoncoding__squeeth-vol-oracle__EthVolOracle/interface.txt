@@ -1,0 +1,21 @@
+pragma solidity ^0.7.6;
+import {ISqueethController} from "./interfaces/ISqueethController.sol";
+import {IUniswapV3Pool} from "./interfaces/IUniswapV3Pool.sol";
+import {IERC20} from "./interfaces/IERC20.sol";
+import {OracleLibrary} from "./libraries/OracleLibrary.sol";
+import {FixedPointMathLib} from "./libraries/FixedPointMathLib.sol";
+
+contract EthVolOracle {
+    using FixedPointMathLib for uint256;
+    ISqueethController public immutable squeethController;   // public state variable (getter)
+    address public immutable squeethPool;   // public state variable (getter)
+    address public immutable wethPool;   // public state variable (getter)
+    address public immutable weth;   // public state variable (getter)
+    address public immutable squeeth;   // public state variable (getter)
+    address public immutable usdc;   // public state variable (getter)
+    constructor(address _squeethController);
+    function getEthTwaIV(uint32 secondsAgo) external view returns (uint256 impliedVol);
+    function getImpliedFunding(uint32 secondsAgo) public view returns (uint256 impliedFunding);
+    function fetchSqueethTwap(uint32 secondsAgo) external view returns (uint256);
+    function fetchEthTwap(uint32 secondsAgo) external view returns (uint256);
+}

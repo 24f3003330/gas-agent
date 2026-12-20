@@ -1,0 +1,32 @@
+{
+  "cid": "antoncoding__squeeth-vol-oracle__EthVolOracle",
+  "repo_id": "antoncoding__squeeth-vol-oracle",
+  "contract": "EthVolOracle",
+  "variant": "human+opt-gemini",
+  "source": "human",
+  "optimizer": "gemini",
+  "code_sha": "53c66468d9b954ef",
+  "lines": 88,
+  "measured_at": "2026-12-20 18:15:25",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchSqueethTwap()": 25425,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchEthTwap()": 19924,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testGetImpliedVol()": 46581,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testImpliedFunding()": 46162
+  },
+  "deploy_gas": 1049976,
+  "deploy_size": 5439,
+  "functions": {
+    "fetchEthTwap(uint32)": 14654,
+    "fetchSqueethTwap(uint32)": 20133,
+    "getEthTwaIV(uint32)": 41311,
+    "getImpliedFunding(uint32)": 40891
+  },
+  "seconds": 1.1
+}

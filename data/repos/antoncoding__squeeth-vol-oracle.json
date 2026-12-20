@@ -1,0 +1,14 @@
+{
+  "repo_id": "antoncoding__squeeth-vol-oracle",
+  "full_name": "antoncoding/squeeth-vol-oracle",
+  "url": "https://github.com/antoncoding/squeeth-vol-oracle",
+  "stars": "25",
+  "commit": "20bd5128387e6a272fe29326339a98057e9749ef",
+  "commit_date": "2022-10-24T02:22:31Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.4
+}

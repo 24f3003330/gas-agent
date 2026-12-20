@@ -1,0 +1,22 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchEthTwap()": {
+      "ok": true,
+      "gas": 19984
+    },
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchSqueethTwap()": {
+      "ok": true,
+      "gas": 25495
+    },
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testGetImpliedVol()": {
+      "ok": true,
+      "gas": 46711
+    },
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testImpliedFunding()": {
+      "ok": true,
+      "gas": 46292
+    }
+  }
+}

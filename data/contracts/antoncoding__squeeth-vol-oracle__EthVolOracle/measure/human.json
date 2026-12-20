@@ -1,0 +1,38 @@
+{
+  "cid": "antoncoding__squeeth-vol-oracle__EthVolOracle",
+  "repo_id": "antoncoding__squeeth-vol-oracle",
+  "contract": "EthVolOracle",
+  "variant": "human",
+  "source": "human",
+  "optimizer": "none",
+  "code_sha": "caf28640a532302e",
+  "lines": 96,
+  "measured_at": "2026-12-20 18:14:08",
+  "scope": [
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchEthTwap()",
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchSqueethTwap()",
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testGetImpliedVol()",
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testImpliedFunding()"
+  ],
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchSqueethTwap()": 25495,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchEthTwap()": 19984,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testGetImpliedVol()": 46711,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testImpliedFunding()": 46292
+  },
+  "deploy_gas": 1053645,
+  "deploy_size": 5456,
+  "functions": {
+    "fetchEthTwap(uint32)": 14714,
+    "fetchSqueethTwap(uint32)": 20203,
+    "getEthTwaIV(uint32)": 41441,
+    "getImpliedFunding(uint32)": 41021
+  },
+  "seconds": 0.6
+}
