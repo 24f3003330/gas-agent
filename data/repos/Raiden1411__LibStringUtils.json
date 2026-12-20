@@ -1,0 +1,13 @@
+{
+  "repo_id": "Raiden1411__LibStringUtils",
+  "full_name": "Raiden1411/LibStringUtils",
+  "url": "https://github.com/Raiden1411/LibStringUtils",
+  "stars": "20",
+  "commit": "f10bae3da6948a3449ed84988d943fda947ceb07",
+  "commit_date": "2022-09-21T14:55:24Z",
+  "status": "fail",
+  "reason": "only 0 passing tests",
+  "tests_passed": 0,
+  "tests_failed": 6,
+  "include": "no"
+}

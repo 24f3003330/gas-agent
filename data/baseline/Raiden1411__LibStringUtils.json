@@ -1,0 +1,30 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/LibStringUtils.t.sol:LibStringUtilsTest::testFailAt()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LibStringUtils.t.sol:LibStringUtilsTest::testFailCodePointAt()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LibStringUtils.t.sol:LibStringUtilsTest::testFailConcatenateLong32()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LibStringUtils.t.sol:LibStringUtilsTest::testFailSubstring32()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LibStringUtils.t.sol:LibStringUtilsTest::testFailSubstring32TooLong()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LibStringUtils.t.sol:LibStringUtilsTest::testFailSubstringTooLong()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
