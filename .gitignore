@@ -1,0 +1,8 @@
+.env
+work/
+cache/
+reports/
+data_dryrun/
+reports_dryrun/
+__pycache__/
+.venv/

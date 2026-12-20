@@ -1,0 +1,135 @@
+# Configuration for the gas comparison agent.
+# Every stage reads this file. Change values here, not in the code.
+
+[paths]
+data_dir  = "data"    # results you keep (CSV files, contracts, specs, charts)
+work_dir  = "work"    # cloned repos (can grow to several GB, safe to delete)
+cache_dir = "cache"   # cached LLM answers and API usage counters
+
+# ---------------------------------------------------------------- Stage 1
+[github]
+# Only human code from before the AI coding era is used.
+# Default cutoff: ChatGPT's public release (2022-11-30). For each repo the agent uses the
+# LAST COMMIT BEFORE THE CUTOFF, so later (possibly AI-assisted) changes are ignored.
+# Stricter option: "2022-06-21" (GitHub Copilot general availability) gives fewer Foundry repos.
+ai_cutoff = "2022-11-30"
+created_from = "2021-06-01"          # search repos created from this date (Foundry appeared in late 2021)
+min_stars = 3                        # Foundry was new in 2022, so pre-cutoff Foundry repos are few; keep this low
+max_repo_size_kb = 40000             # skip giant monorepos
+exclude_name_words = ["template", "boilerplate", "starter", "forge-std", "scaffold"]
+target_candidates = 100000           # stop after this many usable candidates (default: check every repo found)
+sample_seed = 42                     # fixed shuffle seed, so the sample is reproducible
+
+[queue]
+stale_hours = 72                     # a claim with no progress for this long can be taken by someone else
+
+[filter]
+target_repos = 120                   # only for the single-person "filter" command; "run" uses the queue
+min_passing_tests = 3                # a repo needs at least this many passing tests
+build_timeout = 900                  # seconds
+test_timeout = 900
+run_npm_install = false              # true = try "npm install" for repos that need node_modules
+
+[foundry]
+forge = "forge"                      # or a full path, e.g. "C:/Users/you/.foundry/bin/forge.exe"
+fuzz_seed = "0x1"                    # fixed seed, so fuzz gas numbers are repeatable
+fuzz_runs = 64                       # fewer than the default 256 to save time
+invariant_runs = 16
+gas_report = true                    # also run "forge test --gas-report" per version
+
+# ---------------------------------------------------------------- Stage 2
+[pick]
+per_repo = 4                         # up to this many tested contracts per repo
+min_lines = 40                       # skip trivial contracts
+max_lines = 600                      # long files do not fit free-tier context windows
+
+# ---------------------------------------------------------------- Stages 3-5
+[llm]
+temperature = 0.2                    # sent where the model accepts it (Claude and newer OpenAI models don't)
+max_tokens = 16000
+max_retries = 6
+# The spec writer is deliberately NOT one of the compared models, so no model gets a spec
+# written in its own words. Groq's Llama is free.
+spec_writer = "groq"
+# The three compared models. ChatGPT and Claude run through their free chat websites by
+# copy-paste (python agent.py paste chatgpt_web / claude_web). To use the paid APIs instead,
+# change "chatgpt_web" to "chatgpt" and "claude_web" to "claude" (see GUIDE.md).
+generators  = ["chatgpt_web", "gemini", "claude_web"]
+optimizers  = ["chatgpt_web", "gemini", "claude_web"]
+# How AI-written code gets optimized:
+#   "self" = each model optimizes its own code
+#   "all"  = every optimizer optimizes every model's code (3x more calls)
+optimize_ai = "self"
+# Human code is always optimized by every optimizer.
+
+# ---- Providers. rpm = requests per minute, rpd = requests per day (0 = no cap).
+# Model names change often. If a provider says "model not found", change "model" here.
+
+# ChatGPT through the OpenAI API. NOT free: pay-as-you-go, about $1 for the whole study
+# with gpt-6-luna (more with bigger models, see GUIDE.md). https://platform.openai.com/api-keys
+[providers.chatgpt]
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+model = "gpt-6-luna"
+max_tokens_field = "max_completion_tokens"
+send_temperature = false
+rpm = 30
+rpd = 0
+
+# Gemini through Google AI Studio. Free tier. https://aistudio.google.com/apikey
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+model = "gemini-2.5-flash"
+rpm = 8
+rpd = 240
+
+# Claude through the Anthropic API (official SDK). NOT free: pay-as-you-go, under $1 for the
+# whole study with claude-haiku-5-5 (more with bigger models, see GUIDE.md).
+# https://platform.claude.com  (API keys page)
+[providers.claude]
+kind = "anthropic"
+api_key_env = "ANTHROPIC_API_KEY"
+model = "claude-haiku-5-5"
+rpm = 30
+rpd = 0
+
+# Free alternatives: copy-paste through the chat websites (no API key, no cost, but you
+# paste every prompt by hand with: python agent.py paste chatgpt_web).
+[providers.chatgpt_web]
+kind = "manual"
+base_url = "https://chatgpt.com"
+model = "chatgpt.com (free account)"
+
+[providers.claude_web]
+kind = "manual"
+base_url = "https://claude.ai"
+model = "claude.ai (free account)"
+
+# Groq: free. Writes the specs (Llama), and can run OpenAI's open-weight model gpt-oss
+# as a free stand-in for ChatGPT (it is an OpenAI model, but not ChatGPT itself).
+[providers.groq]
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+model = "llama-3.3-70b-versatile"
+rpm = 25
+rpd = 950
+
+[providers.gptoss]
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+model = "openai/gpt-oss-120b"
+rpm = 25
+rpd = 950
+
+# Local models through Ollama are free and have no limits (needs a decent GPU/CPU).
+[providers.ollama]
+base_url = "http://localhost:11434/v1"
+api_key_env = ""
+model = "qwen2.5-coder:7b"
+rpm = 0
+rpd = 0
+
+# "echo" is a fake model for a dry run: it returns the human code unchanged.
+[providers.echo]
+kind = "echo"
