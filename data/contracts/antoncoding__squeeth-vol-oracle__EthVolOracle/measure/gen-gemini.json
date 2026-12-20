@@ -1,0 +1,22 @@
+{
+  "cid": "antoncoding__squeeth-vol-oracle__EthVolOracle",
+  "repo_id": "antoncoding__squeeth-vol-oracle",
+  "contract": "EthVolOracle",
+  "variant": "gen-gemini",
+  "source": "gemini",
+  "optimizer": "none",
+  "code_sha": "54d7508927327a11",
+  "lines": 71,
+  "measured_at": "2026-12-20 18:26:05",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9553): Invalid type for argument in function call. Invalid implicit conversion from int256 to uint256 requested. | src/EthVolOracle.sol:38:57: TypeError: Invalid type for argument in function call. Invalid implicit conversion from int256 to uint256 requested.",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.5
+}
