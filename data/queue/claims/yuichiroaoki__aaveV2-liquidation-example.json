@@ -2,8 +2,8 @@
   "repo_id": "yuichiroaoki__aaveV2-liquidation-example",
   "full_name": "yuichiroaoki/aaveV2-liquidation-example",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T13:51:52Z",
-  "updated_at": "2026-12-20T13:51:52Z",
-  "note": ""
+  "updated_at": "2026-12-20T13:54:47Z",
+  "note": "build failed: Error (6275): Source \"lib/openzeppelin-contracts/utils/math/SafeMath.sol\" not found: File not found. Searched the following locations: \"/Users/nivedita/Desktop/gas-agent/work/repos/yuich"
 }

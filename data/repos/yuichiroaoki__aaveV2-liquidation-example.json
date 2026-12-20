@@ -1,0 +1,13 @@
+{
+  "repo_id": "yuichiroaoki__aaveV2-liquidation-example",
+  "full_name": "yuichiroaoki/aaveV2-liquidation-example",
+  "url": "https://github.com/yuichiroaoki/aaveV2-liquidation-example",
+  "stars": "35",
+  "commit": "ca4efd1a7d4f8b0c8628db4a9afd6e6e4b24f6e5",
+  "commit_date": "2022-10-23T10:50:35Z",
+  "status": "fail",
+  "reason": "build failed: Error (6275): Source \"lib/openzeppelin-contracts/utils/math/SafeMath.sol\" not found: File not found. Searched the following locations: \"/Users/nivedita/Desktop/gas-agent/work/repos/yuichiroaoki__aaveV2-liquidation-example\". | ParserError: Source \"lib/openzeppelin-contracts/utils/math/SafeMath.sol\" n",
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "include": "no"
+}
