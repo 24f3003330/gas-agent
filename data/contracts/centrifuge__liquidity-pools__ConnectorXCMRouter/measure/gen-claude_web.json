@@ -1,0 +1,22 @@
+{
+  "cid": "centrifuge__liquidity-pools__ConnectorXCMRouter",
+  "repo_id": "centrifuge__liquidity-pools",
+  "contract": "ConnectorXCMRouter",
+  "variant": "gen-claude_web",
+  "source": "claude_web",
+  "optimizer": "none",
+  "code_sha": "98ebf903bca34ea0",
+  "lines": 98,
+  "measured_at": "2026-12-20 18:16:25",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error: Encountered invalid compiler version in src/routers/xcm/Router.sol: No compiler version exists that matches the version requirement: ^0.8.13 | Encountered invalid compiler version in src/routers/xcm/Router.sol: No compiler version exists that matches the version requirement: ^0.8.13",
+  "tests_total": 19,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.0
+}
