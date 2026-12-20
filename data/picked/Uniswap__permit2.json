@@ -1,0 +1,28 @@
+[
+  {
+    "cid": "Uniswap__permit2__AllowanceTransfer",
+    "repo_id": "Uniswap__permit2",
+    "full_name": "Uniswap/permit2",
+    "commit": "0ded3a98b83ccce4cf4eda7f7d4c974b1d6f09f9",
+    "contract": "AllowanceTransfer",
+    "path": "src/AllowanceTransfer.sol",
+    "lines": 97,
+    "test_files": "test/AllowanceTransferTest.t.sol",
+    "test_contracts": "AllowanceTransferTest",
+    "baseline_tests": 28,
+    "include": "yes"
+  },
+  {
+    "cid": "Uniswap__permit2__SignatureTransfer",
+    "repo_id": "Uniswap__permit2",
+    "full_name": "Uniswap/permit2",
+    "commit": "0ded3a98b83ccce4cf4eda7f7d4c974b1d6f09f9",
+    "contract": "SignatureTransfer",
+    "path": "src/SignatureTransfer.sol",
+    "lines": 106,
+    "test_files": "test/SignatureTransfer.t.sol",
+    "test_contracts": "SignatureTransferTest",
+    "baseline_tests": 25,
+    "include": "yes"
+  }
+]

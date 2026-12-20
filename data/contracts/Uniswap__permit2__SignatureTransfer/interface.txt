@@ -1,0 +1,21 @@
+pragma solidity 0.8.17;
+import {ISignatureTransfer} from "./interfaces/ISignatureTransfer.sol";
+import {SignatureExpired, InvalidNonce} from "./PermitErrors.sol";
+import {ERC20} from "solmate/tokens/ERC20.sol";
+import {SafeTransferLib} from "solmate/utils/SafeTransferLib.sol";
+import {SignatureVerification} from "./libraries/SignatureVerification.sol";
+import {PermitHash} from "./libraries/PermitHash.sol";
+import {EIP712} from "./EIP712.sol";
+
+contract SignatureTransfer is ISignatureTransfer, EIP712 {
+    using SignatureVerification for bytes;
+    using SafeTransferLib for ERC20;
+    using PermitHash for PermitTransferFrom;
+    using PermitHash for PermitBatchTransferFrom;
+    mapping(address => mapping(uint256 => uint256)) public nonceBitmap;   // public state variable (getter)
+    function permitTransferFrom( PermitTransferFrom memory permit, SignatureTransferDetails calldata transferDetails, address owner, bytes calldata signature ) external;
+    function permitWitnessTransferFrom( PermitTransferFrom memory permit, SignatureTransferDetails calldata transferDetails, address owner, bytes32 witness, string calldata witnessTypeString, bytes calldata signature ) external;
+    function permitTransferFrom( PermitBatchTransferFrom memory permit, SignatureTransferDetails[] calldata transferDetails, address owner, bytes calldata signature ) external;
+    function permitWitnessTransferFrom( PermitBatchTransferFrom memory permit, SignatureTransferDetails[] calldata transferDetails, address owner, bytes32 witness, string calldata witnessTypeString, bytes calldata signature ) external;
+    function invalidateUnorderedNonces(uint256 wordPos, uint256 mask) external;
+}

@@ -1,0 +1,418 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/AllowanceTransferInvariants.t.sol:AllowanceTransferInvariants::invariant_balanceEqualsSpent()": {
+      "ok": true,
+      "gas": null
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testApprove()": {
+      "ok": true,
+      "gas": 75701
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testBatchTransferFrom()": {
+      "ok": true,
+      "gas": 268132
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testBatchTransferFromDifferentOwners()": {
+      "ok": true,
+      "gas": 410880
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testBatchTransferFromMultiToken()": {
+      "ok": true,
+      "gas": 401250
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testBatchTransferFromWithGasSnapshot()": {
+      "ok": true,
+      "gas": 268682
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testExcessiveInvalidation()": {
+      "ok": true,
+      "gas": 112284
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testInvalidateMultipleNonces()": {
+      "ok": true,
+      "gas": 192819
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testInvalidateNonces()": {
+      "ok": true,
+      "gas": 124327
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testInvalidateNoncesInvalid()": {
+      "ok": true,
+      "gas": 38189
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testLockdown()": {
+      "ok": true,
+      "gas": 253856
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testLockdownEvent()": {
+      "ok": true,
+      "gas": 225662
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testMaxAllowance()": {
+      "ok": true,
+      "gas": 236509
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testMaxAllowanceDirtyWrite()": {
+      "ok": true,
+      "gas": 219110
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testPartialAllowance()": {
+      "ok": true,
+      "gas": 204703
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testReuseOrderedNonceInvalid()": {
+      "ok": true,
+      "gas": 147511
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowance()": {
+      "ok": true,
+      "gas": 119791
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceBatch()": {
+      "ok": true,
+      "gas": 179596
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceBatchDifferentNonces()": {
+      "ok": true,
+      "gas": 217079
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceBatchDirtyWrite()": {
+      "ok": true,
+      "gas": 145156
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceBatchEvent()": {
+      "ok": true,
+      "gas": 161880
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceCompactSig()": {
+      "ok": true,
+      "gas": 119611
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceDeadlinePassed()": {
+      "ok": true,
+      "gas": 80198
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceDirtyWrite()": {
+      "ok": true,
+      "gas": 102407
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceIncorrectSigLength()": {
+      "ok": true,
+      "gas": 53377
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceInvalidSignature()": {
+      "ok": true,
+      "gas": 88039
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceTransfer()": {
+      "ok": true,
+      "gas": 198797
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testSetAllowanceTransferDirtyNonceDirtyTransfer()": {
+      "ok": true,
+      "gas": 199604
+    },
+    "test/AllowanceTransferTest.t.sol:AllowanceTransferTest::testTransferFromWithGasSnapshot()": {
+      "ok": true,
+      "gas": 231140
+    },
+    "test/AllowanceUnitTest.sol:AllowanceUnitTest::testPackAndUnpack(uint160,uint48,uint48)": {
+      "ok": true,
+      "gas": 75764
+    },
+    "test/AllowanceUnitTest.sol:AllowanceUnitTest::testUpdateAllRandomly(uint160,uint48,uint48)": {
+      "ok": true,
+      "gas": 64571
+    },
+    "test/AllowanceUnitTest.sol:AllowanceUnitTest::testUpdateAmountExpirationRandomly(uint160,uint48)": {
+      "ok": true,
+      "gas": 73933
+    },
+    "test/CompactSignature.t.sol:CompactSignature::testCompactSignature27()": {
+      "ok": true,
+      "gas": 253
+    },
+    "test/CompactSignature.t.sol:CompactSignature::testCompactSignature28()": {
+      "ok": true,
+      "gas": 141
+    },
+    "test/EIP712.t.sol:EIP712Test::testDomainSeparator()": {
+      "ok": true,
+      "gas": 5804
+    },
+    "test/EIP712.t.sol:EIP712Test::testDomainSeparatorAfterFork()": {
+      "ok": true,
+      "gas": 19787
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testHighNonces()": {
+      "ok": true,
+      "gas": 136898
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testInvalidateFullWord()": {
+      "ok": true,
+      "gas": 211877
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testInvalidateNoncesRandomly(uint248,uint256)": {
+      "ok": true,
+      "gas": 54598
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testInvalidateNonzeroWord()": {
+      "ok": true,
+      "gas": 256013
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testInvalidateTwoNoncesRandomly(uint248,uint256,uint256)": {
+      "ok": true,
+      "gas": 125835
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testLowNonces()": {
+      "ok": true,
+      "gas": 220784
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testNonceWordBoundary()": {
+      "ok": true,
+      "gas": 153907
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testUseTwoRandomNonces(uint256,uint256)": {
+      "ok": true,
+      "gas": 95120
+    },
+    "test/NonceBitmap.t.sol:NonceBitmapTest::testUsingNonceTwiceFails(uint256)": {
+      "ok": true,
+      "gas": 81029
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testOZSafePermit()": {
+      "ok": true,
+      "gas": 58531
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testOZSafePermitPlusOZSafeTransferFrom()": {
+      "ok": true,
+      "gas": 200025
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testOZSafeTransferFrom()": {
+      "ok": true,
+      "gas": 60659
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2()": {
+      "ok": true,
+      "gas": 52825
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2DSLessToken()": {
+      "ok": true,
+      "gas": 6818
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2DSMore32Token()": {
+      "ok": true,
+      "gas": 6905
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2DSMoreToken()": {
+      "ok": true,
+      "gas": 6808
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2Full()": {
+      "ok": true,
+      "gas": 100789
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2InvalidAmount()": {
+      "ok": true,
+      "gas": 48409
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2LargerDS()": {
+      "ok": true,
+      "gas": 86180
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2LargerDSRevert()": {
+      "ok": true,
+      "gas": 56002
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2NonPermitToken()": {
+      "ok": true,
+      "gas": 65010
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2PlusTransferFrom2()": {
+      "ok": true,
+      "gas": 191226
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2PlusTransferFrom2WithNonPermit()": {
+      "ok": true,
+      "gas": 245200
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2SmallerDS()": {
+      "ok": true,
+      "gas": 138245
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testPermit2SmallerDSNoRevert()": {
+      "ok": true,
+      "gas": 89318
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testStandardPermit()": {
+      "ok": true,
+      "gas": 49840
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testStandardTransferFrom()": {
+      "ok": true,
+      "gas": 59861
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testTransferFrom2()": {
+      "ok": true,
+      "gas": 60298
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testTransferFrom2Full()": {
+      "ok": true,
+      "gas": 99650
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testTransferFrom2InvalidAmount()": {
+      "ok": true,
+      "gas": 34758
+    },
+    "test/Permit2Lib.t.sol:Permit2LibTest::testTransferFrom2NonPermitToken()": {
+      "ok": true,
+      "gas": 99496
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testCorrectWitnessTypehashes()": {
+      "ok": true,
+      "gas": 3075
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testGasMultiplePermitBatchTransferFrom()": {
+      "ok": true,
+      "gas": 376879
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testGasSinglePermitBatchTransferFrom()": {
+      "ok": true,
+      "gas": 242972
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testGasSinglePermitTransferFrom()": {
+      "ok": true,
+      "gas": 180342
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testInvalidateUnorderedNonces()": {
+      "ok": true,
+      "gas": 128975
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchMultiPermitSingleTransfer()": {
+      "ok": true,
+      "gas": 212540
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferFrom()": {
+      "ok": true,
+      "gas": 253430
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferFromSingleRecipient()": {
+      "ok": true,
+      "gas": 279751
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferFromTypedWitness()": {
+      "ok": true,
+      "gas": 336494
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferFromTypedWitnessInvalidType()": {
+      "ok": true,
+      "gas": 110939
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferFromTypedWitnessInvalidTypeHash()": {
+      "ok": true,
+      "gas": 114004
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferFromTypedWitnessInvalidWitness()": {
+      "ok": true,
+      "gas": 113828
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferInvalidAmountsLengthMismatch()": {
+      "ok": true,
+      "gas": 66859
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferMultiAddr()": {
+      "ok": true,
+      "gas": 250566
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitBatchTransferSingleRecipientManyTokens()": {
+      "ok": true,
+      "gas": 276350
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFrom()": {
+      "ok": true,
+      "gas": 147004
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromCompactSig()": {
+      "ok": true,
+      "gas": 180279
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromIncorrectSigLength()": {
+      "ok": true,
+      "gas": 75319
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromInvalidNonce()": {
+      "ok": true,
+      "gas": 145483
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromRandomNonceAndAmount(uint256,uint128)": {
+      "ok": true,
+      "gas": 176194
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromToSpender()": {
+      "ok": true,
+      "gas": 147322
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromTypedWitness()": {
+      "ok": true,
+      "gas": 184495
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromTypedWitnessInvalidType()": {
+      "ok": true,
+      "gas": 80986
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferFromTypedWitnessInvalidTypehash()": {
+      "ok": true,
+      "gas": 83518
+    },
+    "test/SignatureTransfer.t.sol:SignatureTransferTest::testPermitTransferSpendLessThanFull(uint256,uint128)": {
+      "ok": true,
+      "gas": 176371
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitBatch()": {
+      "ok": true,
+      "gas": 40493
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitBatchTransferFrom()": {
+      "ok": true,
+      "gas": 49854
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitBatchTransferFromWithWitness()": {
+      "ok": true,
+      "gas": 56587
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitBatchTransferFromWithWitnessIncorrectPermitData()": {
+      "ok": true,
+      "gas": 59244
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitBatchTransferFromWithWitnessIncorrectTypehashStub()": {
+      "ok": true,
+      "gas": 59729
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitSingle()": {
+      "ok": true,
+      "gas": 28117
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitTransferFrom()": {
+      "ok": true,
+      "gas": 36520
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitTransferFromWithWitness()": {
+      "ok": true,
+      "gas": 43369
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitTransferFromWithWitnessIncorrectPermitData()": {
+      "ok": true,
+      "gas": 45930
+    },
+    "test/TypehashGeneration.t.sol:TypehashGeneration::testPermitTransferFromWithWitnessIncorrectTypehashStub()": {
+      "ok": true,
+      "gas": 46333
+    },
+    "test/mocks/MockPermit2Lib.sol:MockPermit2Lib::testPermit2Code(address)": {
+      "ok": true,
+      "gas": 2911
+    }
+  }
+}
