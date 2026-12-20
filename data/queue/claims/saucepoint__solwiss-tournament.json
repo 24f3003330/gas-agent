@@ -2,8 +2,8 @@
   "repo_id": "saucepoint__solwiss-tournament",
   "full_name": "saucepoint/solwiss-tournament",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "done",
   "claimed_at": "2026-12-20T10:43:51Z",
-  "updated_at": "2026-12-20T12:55:00Z",
-  "note": "waiting for: optimize (chatgpt_web) x1, optimize (claude_web) x1"
+  "updated_at": "2026-12-20T13:13:49Z",
+  "note": "1 contracts"
 }
