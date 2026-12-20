@@ -2,8 +2,8 @@
   "repo_id": "huff-language__huff-breakage",
   "full_name": "huff-language/huff-breakage",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T13:21:23Z",
-  "updated_at": "2026-12-20T13:21:23Z",
-  "note": ""
+  "updated_at": "2026-12-20T13:42:39Z",
+  "note": "only 0 passing tests"
 }

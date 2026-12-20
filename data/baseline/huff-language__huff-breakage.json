@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/MissingConstructor.t.sol:MissingConstructorTest::setUp()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
