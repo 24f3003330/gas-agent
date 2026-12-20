@@ -1,0 +1,22 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/ForkMainnet.t.sol:ForkMainnetTests::setUp()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/HelloFork.t.sol:HelloForkTest::testFork()": {
+      "ok": true,
+      "gas": 7937
+    },
+    "test/Integration.t.sol:IntegrationTests::testDeposit()": {
+      "ok": false,
+      "gas": 231078
+    },
+    "test/Integration.t.sol:IntegrationTests::testNonZeroFee(uint256)": {
+      "ok": true,
+      "gas": 494
+    }
+  }
+}
