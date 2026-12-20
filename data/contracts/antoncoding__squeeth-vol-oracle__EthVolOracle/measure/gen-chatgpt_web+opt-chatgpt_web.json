@@ -1,0 +1,32 @@
+{
+  "cid": "antoncoding__squeeth-vol-oracle__EthVolOracle",
+  "repo_id": "antoncoding__squeeth-vol-oracle",
+  "contract": "EthVolOracle",
+  "variant": "gen-chatgpt_web+opt-chatgpt_web",
+  "source": "chatgpt_web",
+  "optimizer": "chatgpt_web",
+  "code_sha": "224e08a70b27c5b5",
+  "lines": 121,
+  "measured_at": "2026-12-20 18:47:07",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchSqueethTwap()": 25476,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testFetchEthTwap()": 19979,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testGetImpliedVol()": 46773,
+    "test/EthVolOracleTest.t.sol:EthVolOracleTest::testImpliedFunding()": 46329
+  },
+  "deploy_gas": 1044792,
+  "deploy_size": 5415,
+  "functions": {
+    "fetchEthTwap(uint32)": 14709,
+    "fetchSqueethTwap(uint32)": 20184,
+    "getEthTwaIV(uint32)": 41503,
+    "getImpliedFunding(uint32)": 41058
+  },
+  "seconds": 1.2
+}
