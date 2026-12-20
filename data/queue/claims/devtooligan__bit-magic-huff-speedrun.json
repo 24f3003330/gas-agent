@@ -2,8 +2,8 @@
   "repo_id": "devtooligan__bit-magic-huff-speedrun",
   "full_name": "devtooligan/bit-magic-huff-speedrun",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T13:17:05Z",
-  "updated_at": "2026-12-20T13:17:05Z",
-  "note": ""
+  "updated_at": "2026-12-20T13:22:27Z",
+  "note": "only 0 passing tests"
 }

@@ -1,0 +1,13 @@
+{
+  "repo_id": "devtooligan__bit-magic-huff-speedrun",
+  "full_name": "devtooligan/bit-magic-huff-speedrun",
+  "url": "https://github.com/devtooligan/bit-magic-huff-speedrun",
+  "stars": "21",
+  "commit": "1818e3d316f45a96ae6fe727bbdabe8dfb280c6c",
+  "commit_date": "2022-10-07T03:11:06Z",
+  "status": "fail",
+  "reason": "only 0 passing tests",
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "include": "no"
+}

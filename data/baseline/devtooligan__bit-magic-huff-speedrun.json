@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/BitMagic.t.sol:BitMagicTest::setUp()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
