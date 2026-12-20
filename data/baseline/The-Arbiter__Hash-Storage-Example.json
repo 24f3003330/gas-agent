@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/HashStore.t.sol:HashStoreTest::testHashStoreAndCompare()": {
+      "ok": true,
+      "gas": 283855115
+    }
+  }
+}
