@@ -1,0 +1,22 @@
+{
+  "cid": "antoncoding__squeeth-vol-oracle__EthVolOracle",
+  "repo_id": "antoncoding__squeeth-vol-oracle",
+  "contract": "EthVolOracle",
+  "variant": "gen-claude_web",
+  "source": "claude_web",
+  "optimizer": "none",
+  "code_sha": "ae348d65f9f41808",
+  "lines": 56,
+  "measured_at": "2026-12-20 18:43:52",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (4486): Type rational_const 146000000000000000000 / 7 is not implicitly convertible to expected type uint256. Try converting to type ufixed256x57 or use an explicit conversion. | src/EthVolOracle.sol:43:9: TypeError: Type rational_const 146000000000000000000 / 7 is not implicitly convertible t",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.4
+}
