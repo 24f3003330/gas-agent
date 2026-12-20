@@ -1,0 +1,114 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/RageRouter.t.sol:RageRouterTest::testCannotRagequitEarly()": {
+      "ok": true,
+      "gas": 169754
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCannotRedeemEarlyNonBurnable()": {
+      "ok": true,
+      "gas": 169789
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCannotRedeemMultiAssetOutOfOrder()": {
+      "ok": false,
+      "gas": 247212
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCannotRedeemMultiAssetOutOfOrderNonBurnable()": {
+      "ok": false,
+      "gas": 272510
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCannotRedeemPastDeadline()": {
+      "ok": true,
+      "gas": 131795
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCannotRedeemWithInvalidSig()": {
+      "ok": true,
+      "gas": 625094
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCompleteRedemption()": {
+      "ok": true,
+      "gas": 330320
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testCompleteRedemptionNonBurnable()": {
+      "ok": true,
+      "gas": 380708
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testDeploy()": {
+      "ok": true,
+      "gas": 2822970
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testGradualRedemption()": {
+      "ok": true,
+      "gas": 600804
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testGradualRedemptionNonBurnable()": {
+      "ok": true,
+      "gas": 688043
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC1155()": {
+      "ok": true,
+      "gas": 214147
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC1155AsAsset()": {
+      "ok": true,
+      "gas": 314818
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC1155NonBurnable()": {
+      "ok": true,
+      "gas": 249072
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC20()": {
+      "ok": true,
+      "gas": 212652
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC20NonBurnable()": {
+      "ok": true,
+      "gas": 246408
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC20andERC1155AsAssets()": {
+      "ok": true,
+      "gas": 279851
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC721()": {
+      "ok": true,
+      "gas": 217786
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemERC721NonBurnable()": {
+      "ok": true,
+      "gas": 253644
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemMultiERC1155()": {
+      "ok": false,
+      "gas": 207900
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemMultiERC1155NonBurnable()": {
+      "ok": false,
+      "gas": 234546
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemMultiERC20()": {
+      "ok": false,
+      "gas": 206766
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemMultiERC20NonBurnable()": {
+      "ok": false,
+      "gas": 231966
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemMultiERC721()": {
+      "ok": false,
+      "gas": 221589
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemMultiERC721NonBurnable()": {
+      "ok": false,
+      "gas": 243934
+    },
+    "test/RageRouter.t.sol:RageRouterTest::testRedeemWithSig()": {
+      "ok": true,
+      "gas": 392849
+    },
+    "test/ReentrancyGuard.t.sol:ReentrancyGuardTest::testFailUnprotectedCall()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}

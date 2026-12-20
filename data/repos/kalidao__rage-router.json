@@ -1,0 +1,14 @@
+{
+  "repo_id": "kalidao__rage-router",
+  "full_name": "kalidao/rage-router",
+  "url": "https://github.com/kalidao/rage-router",
+  "stars": "20",
+  "commit": "aada812416dc8912d81850baf7be72d03f723c5b",
+  "commit_date": "2022-11-14T00:30:45Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 18,
+  "tests_failed": 9,
+  "include": "yes",
+  "minutes": 1.1
+}

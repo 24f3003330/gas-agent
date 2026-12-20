@@ -1,0 +1,26 @@
+pragma solidity ^0.8.4;
+import {ERC1155STF} from "./utils/ERC1155STF.sol";
+import {TokenBurn} from "./utils/TokenBurn.sol";
+import {TokenSupply} from "./utils/TokenSupply.sol";
+import {mulDivDown} from "@solbase/src/utils/FixedPointMath.sol";
+import {safeTransferFrom} from "@solbase/src/utils/SafeTransfer.sol";
+import {SelfPermit} from "@solbase/src/utils/SelfPermit.sol";
+import {Multicallable} from "@solbase/src/utils/Multicallable.sol";
+import {ReentrancyGuard} from "@solbase/src/utils/ReentrancyGuard.sol";
+
+contract RageRouter is SelfPermit, Multicallable, ReentrancyGuard {
+    event RagequitSet( address indexed treasury, address indexed burner, address indexed token, Standard std, uint256 id, int88 trigger );
+    event Ragequit( address indexed redeemer, address indexed treasury, address indexed token, uint256 id, Withdrawal[] withdrawals, uint256 quitAmount );
+    error Triggered();
+    error InvalidAssetOrder();
+    error NotOwner();
+    error InvalidSig();
+    mapping(address => mapping(address => mapping(uint256 => Redemption))) public redemptions;   // public state variable (getter)
+    mapping(address => uint256) public nonces;   // public state variable (getter)
+    function DOMAIN_SEPARATOR() public view virtual returns (bytes32);
+    constructor() payable;
+    function setRagequit( address burner, address token, Standard std, uint256 id, int88 trigger ) public payable virtual;
+    function setRagequit( address treasury, address burner, address token, Standard std, uint256 id, int88 trigger, uint8 v, bytes32 r, bytes32 s ) public payable virtual nonReentrant;
+    function ragequit( address treasury, address token, uint256 id, Withdrawal[] calldata withdrawals, uint256 quitAmount ) public payable virtual nonReentrant;
+    function ragequit( address redeemer, address treasury, address token, uint256 id, Withdrawal[] calldata withdrawals, uint256 quitAmount, uint8 v, bytes32 r, bytes32 s ) public payable virtual nonReentrant;
+}

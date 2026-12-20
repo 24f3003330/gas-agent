@@ -1,0 +1,15 @@
+[
+  {
+    "cid": "kalidao__rage-router__RageRouter",
+    "repo_id": "kalidao__rage-router",
+    "full_name": "kalidao/rage-router",
+    "commit": "aada812416dc8912d81850baf7be72d03f723c5b",
+    "contract": "RageRouter",
+    "path": "src/RageRouter.sol",
+    "lines": 408,
+    "test_files": "test/RageRouter.t.sol",
+    "test_contracts": "RageRouterTest",
+    "baseline_tests": 18,
+    "include": "yes"
+  }
+]
