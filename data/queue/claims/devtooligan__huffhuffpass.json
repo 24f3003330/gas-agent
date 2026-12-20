@@ -2,8 +2,8 @@
   "repo_id": "devtooligan__huffhuffpass",
   "full_name": "devtooligan/huffhuffpass",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T10:43:51Z",
-  "updated_at": "2026-12-20T10:43:51Z",
-  "note": ""
+  "updated_at": "2026-12-20T11:00:03Z",
+  "note": "only 0 passing tests"
 }

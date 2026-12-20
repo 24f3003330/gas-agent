@@ -1,0 +1,10 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/erc20.t.sol:ERC20Test::setUp()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
