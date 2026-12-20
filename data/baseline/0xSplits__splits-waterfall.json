@@ -1,0 +1,170 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_emitOnReceiveETH()": {
+      "ok": true,
+      "gas": 37729
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_emitOnRecoverNonWaterfallFundsToRecipient()": {
+      "ok": true,
+      "gas": 597748
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_emitOnWaterfallToBothRecipients()": {
+      "ok": true,
+      "gas": 336420
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_emitOnWaterfallToFirstRecipient()": {
+      "ok": true,
+      "gas": 494226
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_emitOnWaterfallToNoRecipients()": {
+      "ok": true,
+      "gas": 46343
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_getTranches()": {
+      "ok": true,
+      "gas": 23349
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_getTranches(uint8,uint256,uint256)": {
+      "ok": true,
+      "gas": 416790
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_receiveERC20()": {
+      "ok": true,
+      "gas": 123116
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_receiveETH()": {
+      "ok": true,
+      "gas": 67843
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_receiveTransfer()": {
+      "ok": true,
+      "gas": 28442
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_recoverNonWaterfallFundsToRecipient()": {
+      "ok": true,
+      "gas": 891340
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_recoverNonWaterfallFundsToRecipient(address,uint8,uint256,uint256,uint8,uint96,uint256)": {
+      "ok": false,
+      "gas": 946366
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallDepositsToRecipients(uint8,uint256,uint256,uint8,uint48,uint96)": {
+      "ok": true,
+      "gas": 4885667
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallIsPayable()": {
+      "ok": true,
+      "gas": 135037
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallMultipleDepositsToFirstRecipient()": {
+      "ok": true,
+      "gas": 465538
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallMultipleDepositsToSecondRecipient()": {
+      "ok": true,
+      "gas": 495675
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallPullDepositsToRecipients(uint8,uint256,uint256,uint8,uint48,uint96)": {
+      "ok": true,
+      "gas": 6873546
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallPullNoMultiWithdraw()": {
+      "ok": true,
+      "gas": 1258794
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallPushAndPull()": {
+      "ok": true,
+      "gas": 1727669
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallToBothRecipients()": {
+      "ok": true,
+      "gas": 343738
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallToFirstRecipient()": {
+      "ok": true,
+      "gas": 379845
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallToNoRecipients()": {
+      "ok": true,
+      "gas": 92713
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallToPullFlow()": {
+      "ok": true,
+      "gas": 875990
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCan_waterfallToResidualRecipient()": {
+      "ok": true,
+      "gas": 516237
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCannot_distributeTooMuch()": {
+      "ok": true,
+      "gas": 476183
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCannot_recoverNonWaterfallFundsToNonRecipient()": {
+      "ok": true,
+      "gas": 454972
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCannot_recoverWaterfallFunds()": {
+      "ok": true,
+      "gas": 454389
+    },
+    "test/WaterfallModule.t.sol:WaterfallModuleTest::testCannot_reenterWaterfall()": {
+      "ok": true,
+      "gas": 381468
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCan_createWaterfallModules()": {
+      "ok": true,
+      "gas": 441423
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCan_createWaterfallModules(address,uint8)": {
+      "ok": true,
+      "gas": 1484348
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCan_emitOnCreate()": {
+      "ok": true,
+      "gas": 465288
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCan_emitOnCreate(address,uint8)": {
+      "ok": true,
+      "gas": 1533010
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithMismatchedLengths()": {
+      "ok": true,
+      "gas": 108253
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithMismatchedLengths(uint8,uint8)": {
+      "ok": true,
+      "gas": 1289425
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithThresholdOutOfOrder()": {
+      "ok": true,
+      "gas": 212917
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithThresholdOutOfOrder(uint8,uint8)": {
+      "ok": true,
+      "gas": 1054835
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithTooFewRecipients()": {
+      "ok": true,
+      "gas": 67924
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithTooLargeThreshold()": {
+      "ok": true,
+      "gas": 134692
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithTooLargeThreshold(uint8,uint8,uint160)": {
+      "ok": true,
+      "gas": 602041
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithZeroThreshold()": {
+      "ok": true,
+      "gas": 72699
+    },
+    "test/WaterfallModuleFactory.t.sol:WaterfallModuleFactoryTest::testCannot_createWithZeroThreshold(uint8)": {
+      "ok": true,
+      "gas": 615223
+    }
+  }
+}

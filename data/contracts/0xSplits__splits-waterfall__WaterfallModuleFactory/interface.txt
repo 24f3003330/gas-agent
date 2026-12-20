@@ -1,0 +1,16 @@
+pragma solidity ^0.8.17;
+import {WaterfallModule} from "./WaterfallModule.sol";
+import {LibClone} from "solady/utils/LibClone.sol";
+
+contract WaterfallModuleFactory {
+    error InvalidWaterfall__TooFewRecipients();
+    error InvalidWaterfall__RecipientsAndThresholdsLengthMismatch();
+    error InvalidWaterfall__ZeroThreshold();
+    error InvalidWaterfall__ThresholdTooLarge(uint256 index);
+    error InvalidWaterfall__ThresholdsOutOfOrder(uint256 index);
+    using LibClone for address;
+    event CreateWaterfallModule( address indexed waterfallModule, address token, address nonWaterfallRecipient, address[] recipients, uint256[] thresholds );
+    WaterfallModule public immutable wmImpl;   // public state variable (getter)
+    constructor();
+    function createWaterfallModule( address token, address nonWaterfallRecipient, address[] calldata recipients, uint256[] calldata thresholds ) external returns (WaterfallModule wm);
+}

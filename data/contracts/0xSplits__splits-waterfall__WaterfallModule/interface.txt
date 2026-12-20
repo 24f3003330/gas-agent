@@ -1,0 +1,26 @@
+pragma solidity ^0.8.17;
+import {Clone} from "solady/utils/Clone.sol";
+import {ERC20} from "solmate/tokens/ERC20.sol";
+import {SafeTransferLib} from "solady/utils/SafeTransferLib.sol";
+
+contract WaterfallModule is Clone {
+    using SafeTransferLib for address;
+    error InvalidTokenRecovery_WaterfallToken();
+    error InvalidTokenRecovery_InvalidRecipient();
+    error InvalidDistribution_TooLarge();
+    event ReceiveETH(uint256 amount);
+    event WaterfallFunds( address[] recipients, uint256[] payouts, uint256 pullFlowFlag );
+    event RecoverNonWaterfallFunds( address nonWaterfallToken, address recipient, uint256 amount );
+    event Withdrawal(address account, uint256 amount);
+    function token() public pure returns (address);
+    function nonWaterfallRecipient() public pure returns (address);
+    uint128 public distributedFunds;   // public state variable (getter)
+    uint128 public fundsPendingWithdrawal;   // public state variable (getter)
+    constructor();
+    function waterfallFunds() external payable;
+    function waterfallFundsPull() external payable;
+    function recoverNonWaterfallFunds( address nonWaterfallToken, address recipient ) external payable;
+    function withdraw(address account) external;
+    function getTranches() public pure returns (address[] memory recipients, uint256[] memory thresholds);
+    function getPullBalance(address account) external view returns (uint256);
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "cid": "0xSplits__splits-waterfall__WaterfallModule",
+    "repo_id": "0xSplits__splits-waterfall",
+    "full_name": "0xSplits/splits-waterfall",
+    "commit": "f6f681be765d0f9526b50c3dd6f730fe29c22718",
+    "contract": "WaterfallModule",
+    "path": "src/WaterfallModule.sol",
+    "lines": 216,
+    "test_files": "test/WaterfallReentrancy.sol;test/WaterfallModule.t.sol;test/WaterfallModuleFactory.t.sol",
+    "test_contracts": "WaterfallModuleFactoryTest;WaterfallModuleTest",
+    "baseline_tests": 40,
+    "include": "yes"
+  },
+  {
+    "cid": "0xSplits__splits-waterfall__WaterfallModuleFactory",
+    "repo_id": "0xSplits__splits-waterfall",
+    "full_name": "0xSplits/splits-waterfall",
+    "commit": "f6f681be765d0f9526b50c3dd6f730fe29c22718",
+    "contract": "WaterfallModuleFactory",
+    "path": "src/WaterfallModuleFactory.sol",
+    "lines": 75,
+    "test_files": "test/WaterfallModule.t.sol;test/WaterfallModuleFactory.t.sol",
+    "test_contracts": "WaterfallModuleFactoryTest;WaterfallModuleTest",
+    "baseline_tests": 40,
+    "include": "yes"
+  }
+]
