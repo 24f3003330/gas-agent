@@ -1,0 +1,13 @@
+{
+  "repo_id": "InverterNetwork__contracts",
+  "full_name": "InverterNetwork/contracts",
+  "url": "https://github.com/InverterNetwork/contracts",
+  "stars": "131",
+  "commit": "67ee8d61ad12b2204ecd069834e645e657e86776",
+  "commit_date": "2022-11-29T15:35:26Z",
+  "status": "fail",
+  "reason": "pinned commit not found: fatal: unable to read tree (67ee8d61ad12b2204ecd069834e645e657e86776)",
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "include": "no"
+}

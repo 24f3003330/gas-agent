@@ -2,8 +2,8 @@
   "repo_id": "InverterNetwork__contracts",
   "full_name": "InverterNetwork/contracts",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T13:21:23Z",
-  "updated_at": "2026-12-20T13:21:23Z",
-  "note": ""
+  "updated_at": "2026-12-20T13:42:08Z",
+  "note": "pinned commit not found: fatal: unable to read tree (67ee8d61ad12b2204ecd069834e645e657e86776)"
 }
