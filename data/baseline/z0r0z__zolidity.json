@@ -1,0 +1,126 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/ReentrancyGuard.t.sol:ReentrancyGuardTest::testFailUnprotectedCall()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/Refunded.t.sol:RefundedTest::testDeploy()": {
+      "ok": true,
+      "gas": 220696
+    },
+    "test/Refunded.t.sol:RefundedTest::testRefunded()": {
+      "ok": true,
+      "gas": 73456
+    },
+    "test/Refunded.t.sol:RefundedTest::testUnrefunded()": {
+      "ok": true,
+      "gas": 68328
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailApproveWithReturnsFalse()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailApproveWithReturnsTooLittle()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailApproveWithReverting()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzApproveWithGarbage(address,uint256,bytes)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzApproveWithReturnsFalse(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzApproveWithReturnsTooLittle(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzApproveWithReturnsTwo(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzApproveWithReverting(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferETHToContractWithoutFallback(uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferFromWithGarbage(address,address,uint256,bytes)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferFromWithReturnsFalse(address,address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferFromWithReturnsTooLittle(address,address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferFromWithReturnsTwo(address,address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferFromWithReverting(address,address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferWithGarbage(address,uint256,bytes)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferWithReturnsFalse(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferWithReturnsTooLittle(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferWithReturnsTwo(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailFuzzTransferWithReverting(address,uint256)": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferETHToContractWithoutFallback()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferFromWithReturnsFalse()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferFromWithReturnsTooLittle()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferFromWithReverting()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferWithReturnsFalse()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferWithReturnsTooLittle()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/SafeTransfer.t.sol:SafeTransferTest::testFailTransferWithReverting()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
