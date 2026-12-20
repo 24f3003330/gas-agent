@@ -2,8 +2,8 @@
   "repo_id": "ProjectOpenSea__seaport",
   "full_name": "ProjectOpenSea/seaport",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T12:08:43Z",
-  "updated_at": "2026-12-20T12:08:43Z",
-  "note": ""
+  "updated_at": "2026-12-20T12:46:08Z",
+  "note": "needs npm packages (set run_npm_install = true to try)"
 }

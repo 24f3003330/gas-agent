@@ -1,0 +1,13 @@
+{
+  "repo_id": "ProjectOpenSea__seaport",
+  "full_name": "ProjectOpenSea/seaport",
+  "url": "https://github.com/ProjectOpenSea/seaport",
+  "stars": "2269",
+  "commit": "7a0f2066e5dd663e9513061a5aa489c500e6e37c",
+  "commit_date": "2022-11-29T23:47:24Z",
+  "status": "fail",
+  "reason": "needs npm packages (set run_npm_install = true to try)",
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "include": "no"
+}
