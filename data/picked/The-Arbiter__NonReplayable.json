@@ -1,0 +1,15 @@
+[
+  {
+    "cid": "The-Arbiter__NonReplayable__NoReplay",
+    "repo_id": "The-Arbiter__NonReplayable",
+    "full_name": "The-Arbiter/NonReplayable",
+    "commit": "41f9abf6669551598339638972b9adc9fb5503d3",
+    "contract": "NoReplay",
+    "path": "src/NoReplay.sol",
+    "lines": 100,
+    "test_files": "test/NoReplay.t.sol",
+    "test_contracts": "NoReplayTest",
+    "baseline_tests": 4,
+    "include": "yes"
+  }
+]

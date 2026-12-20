@@ -1,0 +1,20 @@
+pragma solidity ^0.8.15;
+import { ERC20 } from "solmate/tokens/ERC20.sol";
+import { ERC721 } from "solmate/tokens/ERC721.sol";
+import { ERC1155 } from "solmate/tokens/ERC1155.sol";
+
+contract NoReplay {
+    error IncorrectNetwork();
+    error SameRecipient();
+    error ContractExpired();
+    function isEthMainnet() public view returns (bool result);
+    function sendEtherOnPoW(address recipient) public payable onlyPoW contractNotExpired returns (bool);
+    function sendEtherOnPoS(address recipient) public payable onlyPoS contractNotExpired returns (bool);
+    function sendERC20OnPoW(address token, address recipient, uint256 amount) public payable onlyPoW contractNotExpired returns (bool);
+    function sendERC20OnPoS(address token, address recipient, uint256 amount) public payable onlyPoS contractNotExpired returns (bool);
+    function sendERC721OnPoW(address token, address recipient, uint256 tokenId) public onlyPoW contractNotExpired returns (bool);
+    function sendERC721OnPoS(address token, address recipient, uint256 tokenId) public onlyPoS contractNotExpired returns (bool);
+    function sendERC1155OnPoW(address token, address recipient, uint256 tokenId, uint256 amount, bytes calldata data) public onlyPoW contractNotExpired returns (bool);
+    function sendERC1155OnPoS(address token, address recipient, uint256 tokenId, uint256 amount, bytes calldata data) public onlyPoS contractNotExpired returns (bool);
+    constructor();
+}

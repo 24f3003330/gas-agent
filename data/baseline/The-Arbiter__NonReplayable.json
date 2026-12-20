@@ -1,0 +1,42 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/NoReplay.t.sol:NoReplayTest::testCheckRecipient(address,uint256,uint64)": {
+      "ok": true,
+      "gas": 45369
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testERC1155ForwardingPoS(address,address,uint256,uint64)": {
+      "ok": false,
+      "gas": 247407
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testERC1155ForwardingPoW(address,address,uint256,uint64)": {
+      "ok": false,
+      "gas": 247464
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testERC20ForwardingPoS(address,address,uint256,uint64)": {
+      "ok": true,
+      "gas": 240055
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testERC20ForwardingPoW(address,address,uint256,uint64)": {
+      "ok": true,
+      "gas": 240081
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testERC721ForwardingPoW(address,address,uint256,uint64)": {
+      "ok": false,
+      "gas": 271484
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testEtherForwardingPoS(address,address,uint256,uint64)": {
+      "ok": false,
+      "gas": 115313
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testEtherForwardingPoW(address,address,uint256,uint64)": {
+      "ok": false,
+      "gas": 115176
+    },
+    "test/NoReplay.t.sol:NoReplayTest::testExpiryTime(address,uint256,uint64)": {
+      "ok": true,
+      "gas": 45873
+    }
+  }
+}

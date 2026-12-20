@@ -1,0 +1,40 @@
+{
+  "cid": "The-Arbiter__NonReplayable__NoReplay",
+  "repo_id": "The-Arbiter__NonReplayable",
+  "contract": "NoReplay",
+  "variant": "human",
+  "source": "human",
+  "optimizer": "none",
+  "code_sha": "323938989150fa9a",
+  "lines": 100,
+  "measured_at": "2026-12-20 19:25:23",
+  "scope": [
+    "test/NoReplay.t.sol:NoReplayTest::testCheckRecipient(address,uint256,uint64)",
+    "test/NoReplay.t.sol:NoReplayTest::testERC20ForwardingPoS(address,address,uint256,uint64)",
+    "test/NoReplay.t.sol:NoReplayTest::testERC20ForwardingPoW(address,address,uint256,uint64)",
+    "test/NoReplay.t.sol:NoReplayTest::testExpiryTime(address,uint256,uint64)"
+  ],
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/NoReplay.t.sol:NoReplayTest::testERC20ForwardingPoS(address,address,uint256,uint64)": 240055,
+    "test/NoReplay.t.sol:NoReplayTest::testCheckRecipient(address,uint256,uint64)": 45369,
+    "test/NoReplay.t.sol:NoReplayTest::testExpiryTime(address,uint256,uint64)": 45873,
+    "test/NoReplay.t.sol:NoReplayTest::testERC20ForwardingPoW(address,address,uint256,uint64)": 240081
+  },
+  "deploy_gas": 543549,
+  "deploy_size": 2210,
+  "functions": {
+    "sendERC1155OnPoS(address,address,uint256,uint256,bytes)": 65281,
+    "sendERC1155OnPoW(address,address,uint256,uint256,bytes)": 65305,
+    "sendERC20OnPoS(address,address,uint256)": 30090,
+    "sendERC20OnPoW(address,address,uint256)": 30092,
+    "sendEtherOnPoS(address)": 33584,
+    "sendEtherOnPoW(address)": 24006
+  },
+  "seconds": 0.5
+}
