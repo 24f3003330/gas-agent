@@ -1,0 +1,42 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Bitmap.t.sol:BitmapTest::testAnd()": {
+      "ok": true,
+      "gas": 682
+    },
+    "test/Bitmap.t.sol:BitmapTest::testClear()": {
+      "ok": true,
+      "gas": 436
+    },
+    "test/Bitmap.t.sol:BitmapTest::testClearOnlyOne()": {
+      "ok": true,
+      "gas": 542
+    },
+    "test/Bitmap.t.sol:BitmapTest::testEq()": {
+      "ok": true,
+      "gas": 760
+    },
+    "test/Bitmap.t.sol:BitmapTest::testGet()": {
+      "ok": true,
+      "gas": 565
+    },
+    "test/Bitmap.t.sol:BitmapTest::testIsZero()": {
+      "ok": true,
+      "gas": 529
+    },
+    "test/Bitmap.t.sol:BitmapTest::testOr()": {
+      "ok": true,
+      "gas": 719
+    },
+    "test/Bitmap.t.sol:BitmapTest::testSet()": {
+      "ok": true,
+      "gas": 394
+    },
+    "test/Bitmap.t.sol:BitmapTest::testXor()": {
+      "ok": true,
+      "gas": 660
+    }
+  }
+}
