@@ -4,6 +4,6 @@
   "worker": "sodapop4848",
   "status": "claimed",
   "claimed_at": "2026-12-20T10:43:51Z",
-  "updated_at": "2026-12-20T10:59:34Z",
-  "note": "waiting for: generate (chatgpt_web) x2, generate (claude_web) x2, optimize (chatgpt_web) x2, measure (gen-chatgpt_web) x2, optimize (claude_web) x2, measure (gen-claude_web) x2"
+  "updated_at": "2026-12-20T12:46:18Z",
+  "note": "waiting for: optimize (chatgpt_web) x1, optimize (claude_web) x1"
 }

@@ -1,0 +1,22 @@
+{
+  "cid": "arcadia-finance__arcadia-lending__LendingPool",
+  "repo_id": "arcadia-finance__arcadia-lending",
+  "contract": "LendingPool",
+  "variant": "gen-chatgpt_web",
+  "source": "chatgpt_web",
+  "optimizer": "none",
+  "code_sha": "7392719472ed5df7",
+  "lines": 414,
+  "measured_at": "2026-12-20 18:16:10",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. | --> test/LendingPool.t.sol:21:9:",
+  "tests_total": 84,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

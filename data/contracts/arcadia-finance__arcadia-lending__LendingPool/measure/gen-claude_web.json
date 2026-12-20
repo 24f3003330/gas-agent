@@ -1,0 +1,22 @@
+{
+  "cid": "arcadia-finance__arcadia-lending__LendingPool",
+  "repo_id": "arcadia-finance__arcadia-lending",
+  "contract": "LendingPool",
+  "variant": "gen-claude_web",
+  "source": "claude_web",
+  "optimizer": "none",
+  "code_sha": "af4ebdafef9ef59f",
+  "lines": 376,
+  "measured_at": "2026-12-20 18:16:10",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. Did you mean \"_updateInterestRate\"? | --> src/LendingPool.sol:473:9:",
+  "tests_total": 84,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.1
+}
