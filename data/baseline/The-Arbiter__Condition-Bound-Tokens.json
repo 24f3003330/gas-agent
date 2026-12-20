@@ -1,0 +1,14 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/ConditionBoundToken.t.sol:ConditionBoundTokenTest::testConditionBoundFunctionality(address,address)": {
+      "ok": false,
+      "gas": 361543
+    },
+    "test/ConditionBoundToken.t.sol:ConditionBoundTokenTest::testMintTokens(address)": {
+      "ok": false,
+      "gas": 119172
+    }
+  }
+}

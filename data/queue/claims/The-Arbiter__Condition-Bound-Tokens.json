@@ -2,8 +2,8 @@
   "repo_id": "The-Arbiter__Condition-Bound-Tokens",
   "full_name": "The-Arbiter/Condition-Bound-Tokens",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T10:43:51Z",
-  "updated_at": "2026-12-20T10:43:51Z",
-  "note": ""
+  "updated_at": "2026-12-20T11:45:37Z",
+  "note": "only 0 passing tests"
 }
