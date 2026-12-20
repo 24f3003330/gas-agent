@@ -1,0 +1,13 @@
+{
+  "repo_id": "fredlacs__vanity-factory",
+  "full_name": "fredlacs/vanity-factory",
+  "url": "https://github.com/fredlacs/vanity-factory",
+  "stars": "3",
+  "commit": "4b4ab6f236ece6aa55e20a6b172bb9e607a00060",
+  "commit_date": "2022-10-09T12:55:46Z",
+  "status": "fail",
+  "reason": "build failed: Error (6275): Source \"lib/openzeppelin-contracts/utils/Create2.sol\" not found: File not found. Searched the following locations: \"/Users/nivedita/Desktop/gas-agent/work/repos/fredlacs__vanity-factory\". | ParserError: Source \"lib/openzeppelin-contracts/utils/Create2.sol\" not found: File not found. Se",
+  "tests_passed": 0,
+  "tests_failed": 0,
+  "include": "no"
+}

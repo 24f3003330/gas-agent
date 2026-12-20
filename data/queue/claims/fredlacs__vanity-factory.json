@@ -2,8 +2,8 @@
   "repo_id": "fredlacs__vanity-factory",
   "full_name": "fredlacs/vanity-factory",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-20T10:43:51Z",
-  "updated_at": "2026-12-20T10:43:51Z",
-  "note": ""
+  "updated_at": "2026-12-20T11:46:10Z",
+  "note": "build failed: Error (6275): Source \"lib/openzeppelin-contracts/utils/Create2.sol\" not found: File not found. Searched the following locations: \"/Users/nivedita/Desktop/gas-agent/work/repos/fredlacs__v"
 }
