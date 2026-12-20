@@ -1,0 +1,15 @@
+[
+  {
+    "cid": "saucepoint__solwiss-tournament__SwissTournamentManager",
+    "repo_id": "saucepoint__solwiss-tournament",
+    "full_name": "saucepoint/solwiss-tournament",
+    "commit": "1f3404ee336584fa315595c6444c932c4c527126",
+    "contract": "SwissTournamentManager",
+    "path": "src/SwissTournamentManager.sol",
+    "lines": 46,
+    "test_files": "test/SwissTournament.t.sol;test/lib.sol;test/SwissTournamentManagerFactory.t.sol;test/mocks/MockGame.sol",
+    "test_contracts": "SwissTournamentFactoryTest;SwissTournamentTest",
+    "baseline_tests": 6,
+    "include": "yes"
+  }
+]

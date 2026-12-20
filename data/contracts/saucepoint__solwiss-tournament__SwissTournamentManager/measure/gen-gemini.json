@@ -1,0 +1,22 @@
+{
+  "cid": "saucepoint__solwiss-tournament__SwissTournamentManager",
+  "repo_id": "saucepoint__solwiss-tournament",
+  "contract": "SwissTournamentManager",
+  "variant": "gen-gemini",
+  "source": "gemini",
+  "optimizer": "none",
+  "code_sha": "c639c914787a1770",
+  "lines": 60,
+  "measured_at": "2026-12-20 16:15:10",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7792): Function has override specified but does not override anything. | --> src/SwissTournamentManager.sol:43:16:",
+  "tests_total": 6,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

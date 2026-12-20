@@ -1,0 +1,14 @@
+{
+  "repo_id": "saucepoint__solwiss-tournament",
+  "full_name": "saucepoint/solwiss-tournament",
+  "url": "https://github.com/saucepoint/solwiss-tournament",
+  "stars": "24",
+  "commit": "1f3404ee336584fa315595c6444c932c4c527126",
+  "commit_date": "2022-09-11T00:38:05Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 6,
+  "tests_failed": 2,
+  "include": "yes",
+  "minutes": 0.0
+}

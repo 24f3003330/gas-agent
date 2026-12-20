@@ -1,0 +1,38 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/SwissTournament.t.sol:SwissTournamentTest::testAdvancement()": {
+      "ok": true,
+      "gas": 295993
+    },
+    "test/SwissTournament.t.sol:SwissTournamentTest::testGenerateCombinations()": {
+      "ok": false,
+      "gas": 3858
+    },
+    "test/SwissTournament.t.sol:SwissTournamentTest::testSimTournamentEntirely()": {
+      "ok": true,
+      "gas": 4847800
+    },
+    "test/SwissTournament.t.sol:SwissTournamentTest::testTournamentGroupLog()": {
+      "ok": false,
+      "gas": 13424428
+    },
+    "test/SwissTournament.t.sol:SwissTournamentTest::testTournamentInitialGroup()": {
+      "ok": true,
+      "gas": 146958
+    },
+    "test/SwissTournamentManagerFactory.t.sol:SwissTournamentFactoryTest::testCreate()": {
+      "ok": true,
+      "gas": 7857018
+    },
+    "test/SwissTournamentManagerFactory.t.sol:SwissTournamentFactoryTest::testSignaturePermission()": {
+      "ok": true,
+      "gas": 2940356
+    },
+    "test/SwissTournamentManagerFactory.t.sol:SwissTournamentFactoryTest::testSignaturePermissionFail()": {
+      "ok": true,
+      "gas": 2675136
+    }
+  }
+}

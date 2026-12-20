@@ -1,0 +1,14 @@
+pragma solidity ^0.8.13;
+import "./SwissTournament.sol";
+import "./interfaces/IMatchResolver.sol";
+
+contract SwissTournamentManager is SwissTournament {
+    mapping(address => bool) public isAdmin;   // public state variable (getter)
+    mapping(bytes32 => bool) public signatureUsed;   // public state variable (getter)
+    address public adminSigner;   // public state variable (getter)
+    constructor(address admin, address _matchResolver, uint128 _winThreshold, uint128 _eliminationThreshold, uint64[] memory playerIds) SwissTournament(_winThreshold, _eliminationThreshold, playerIds);
+    function playNextMatch(bytes32 r, bytes32 s, uint8 v, bytes32 _hash) public allowable(r, s, v, _hash);
+    function addTournamentAdmin(address _newAdmin) public onlyAdmin();
+    function removeTournamentAdmin(address _admin) public onlyAdmin();
+    function setAdminSigner(address _adminSigner) public onlyAdmin();
+}
