@@ -1,0 +1,28 @@
+[
+  {
+    "cid": "centrifuge__liquidity-pools__CentrifugeConnector",
+    "repo_id": "centrifuge__liquidity-pools",
+    "full_name": "centrifuge/liquidity-pools",
+    "commit": "4b00603262b2d1ccd60c2492000ad9cd441be50a",
+    "contract": "CentrifugeConnector",
+    "path": "src/Connector.sol",
+    "lines": 109,
+    "test_files": "test/Connector.t.sol",
+    "test_contracts": "ConnectorTest",
+    "baseline_tests": 19,
+    "include": "yes"
+  },
+  {
+    "cid": "centrifuge__liquidity-pools__ConnectorXCMRouter",
+    "repo_id": "centrifuge__liquidity-pools",
+    "full_name": "centrifuge/liquidity-pools",
+    "commit": "4b00603262b2d1ccd60c2492000ad9cd441be50a",
+    "contract": "ConnectorXCMRouter",
+    "path": "src/routers/xcm/Router.sol",
+    "lines": 45,
+    "test_files": "test/Connector.t.sol;test/mock/MockHomeConnector.sol",
+    "test_contracts": "ConnectorTest",
+    "baseline_tests": 19,
+    "include": "yes"
+  }
+]

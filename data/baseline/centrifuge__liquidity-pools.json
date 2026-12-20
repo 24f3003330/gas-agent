@@ -1,0 +1,130 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Connector.t.sol:ConnectorTest::testAddingMultipleTranchesWorks(uint64,bytes16[],string,string)": {
+      "ok": true,
+      "gas": 4566342
+    },
+    "test/Connector.t.sol:ConnectorTest::testAddingPoolAsNonRouterFails(uint64)": {
+      "ok": true,
+      "gas": 27444
+    },
+    "test/Connector.t.sol:ConnectorTest::testAddingPoolWorks(uint64)": {
+      "ok": true,
+      "gas": 79223
+    },
+    "test/Connector.t.sol:ConnectorTest::testAddingSingleTrancheWorks(uint64,bytes16,string,string)": {
+      "ok": true,
+      "gas": 1631877
+    },
+    "test/Connector.t.sol:ConnectorTest::testAddingTranchesAsNonRouterFails(uint64,bytes16,string,string)": {
+      "ok": true,
+      "gas": 105786
+    },
+    "test/Connector.t.sol:ConnectorTest::testAddingTranchesForNonExistentPoolFails(uint64,bytes16,string,string)": {
+      "ok": true,
+      "gas": 65748
+    },
+    "test/Connector.t.sol:ConnectorTest::testTransferToAsNonRouterFails(uint64)": {
+      "ok": true,
+      "gas": 431
+    },
+    "test/Connector.t.sol:ConnectorTest::testTransferToForNonExistentPoolFails(uint64)": {
+      "ok": true,
+      "gas": 387
+    },
+    "test/Connector.t.sol:ConnectorTest::testTransferToForNonExistentTrancheFails(uint64)": {
+      "ok": true,
+      "gas": 321
+    },
+    "test/Connector.t.sol:ConnectorTest::testTransferToWorks(uint64)": {
+      "ok": true,
+      "gas": 409
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingMemberAsNonRouterFails(uint64,bytes16,address,uint128)": {
+      "ok": true,
+      "gas": 425340
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingMemberBeforeMinimumDelayFails(uint64,bytes16,address,uint256)": {
+      "ok": true,
+      "gas": 1998618
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingMemberForNonExistentPoolFails(uint64,bytes16,address,uint256)": {
+      "ok": true,
+      "gas": 65882
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingMemberForNonExistentTrancheFails(uint64,bytes16,address,uint256)": {
+      "ok": true,
+      "gas": 132783
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingMemberWorks(uint64,bytes16,address,uint128)": {
+      "ok": true,
+      "gas": 2035076
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingTokenPriceAsNonRouterFails(uint64,bytes16,uint256)": {
+      "ok": true,
+      "gas": 1584521
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingTokenPriceForNonExistentPoolFails(uint64,bytes16,uint256)": {
+      "ok": true,
+      "gas": 61986
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingTokenPriceForNonExistentTrancheFails(uint64,bytes16,uint256)": {
+      "ok": true,
+      "gas": 128950
+    },
+    "test/Connector.t.sol:ConnectorTest::testUpdatingTokenPriceWorks(uint64,bytes16,uint256)": {
+      "ok": true,
+      "gas": 1624823
+    },
+    "test/Messages.t.sol:MessagesTest::testAddPoolDecoding()": {
+      "ok": true,
+      "gas": 23440
+    },
+    "test/Messages.t.sol:MessagesTest::testAddPoolEncoding()": {
+      "ok": true,
+      "gas": 27061
+    },
+    "test/Messages.t.sol:MessagesTest::testAddPoolEquivalence(uint64)": {
+      "ok": true,
+      "gas": 1581
+    },
+    "test/Messages.t.sol:MessagesTest::testAddTrancheDecoding()": {
+      "ok": true,
+      "gas": 80693
+    },
+    "test/Messages.t.sol:MessagesTest::testAddTrancheEncoding()": {
+      "ok": true,
+      "gas": 88137
+    },
+    "test/Messages.t.sol:MessagesTest::testAddTrancheEquivalence(uint64,bytes16,string,string)": {
+      "ok": true,
+      "gas": 49902
+    },
+    "test/Messages.t.sol:MessagesTest::testUpdateMemberDecoding()": {
+      "ok": true,
+      "gas": 64917
+    },
+    "test/Messages.t.sol:MessagesTest::testUpdateMemberEncoding()": {
+      "ok": true,
+      "gas": 78510
+    },
+    "test/Messages.t.sol:MessagesTest::testUpdateMemberEquivalence(uint64,bytes16,address,uint256)": {
+      "ok": true,
+      "gas": 3511
+    },
+    "test/Messages.t.sol:MessagesTest::testUpdateTokenPriceDecoding()": {
+      "ok": true,
+      "gas": 48616
+    },
+    "test/Messages.t.sol:MessagesTest::testUpdateTokenPriceEncoding()": {
+      "ok": true,
+      "gas": 58564
+    },
+    "test/Messages.t.sol:MessagesTest::testUpdateTokenPriceEquivalence(uint64,bytes16,uint256)": {
+      "ok": true,
+      "gas": 2844
+    }
+  }
+}

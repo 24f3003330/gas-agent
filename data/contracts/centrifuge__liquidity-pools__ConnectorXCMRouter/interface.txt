@@ -1,0 +1,13 @@
+pragma solidity ^0.7.6;
+pragma abicoder v2;
+import {TypedMemView} from "memview-sol/TypedMemView.sol";
+import {ConnectorMessages} from "../../Messages.sol";
+
+contract ConnectorXCMRouter {
+    using TypedMemView for bytes;
+    using TypedMemView for bytes29;
+    using ConnectorMessages for bytes29;
+    ConnectorLike public immutable connector;   // public state variable (getter)
+    constructor(address connector_, address centrifugeChainOrigin_);
+    function handle( bytes memory _message ) external onlyCentrifugeChainOrigin;
+}

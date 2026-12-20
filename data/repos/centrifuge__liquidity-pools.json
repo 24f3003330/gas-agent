@@ -1,0 +1,14 @@
+{
+  "repo_id": "centrifuge__liquidity-pools",
+  "full_name": "centrifuge/liquidity-pools",
+  "url": "https://github.com/centrifuge/liquidity-pools",
+  "stars": "29",
+  "commit": "4b00603262b2d1ccd60c2492000ad9cd441be50a",
+  "commit_date": "2022-11-18T09:11:18Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 31,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.0
+}

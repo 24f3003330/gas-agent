@@ -1,0 +1,31 @@
+pragma solidity ^0.7.6;
+pragma abicoder v2;
+import { RestrictedTokenFactoryLike, MemberlistFactoryLike } from "./token/factory.sol";
+import { RestrictedTokenLike } from "./token/restricted.sol";
+import { MemberlistLike } from "./token/memberlist.sol";
+import "forge-std/Test.sol";
+
+contract CentrifugeConnector is Test {
+    RouterLike public router;   // public state variable (getter)
+    RestrictedTokenFactoryLike public immutable tokenFactory;   // public state variable (getter)
+    MemberlistFactoryLike public immutable memberlistFactory;   // public state variable (getter)
+    struct Pool { uint64 poolId; uint256 createdAt; }
+    struct Tranche { address token; uint256 latestPrice; uint256 lastPriceUpdate; }
+    mapping(uint64 => Pool) public pools;   // public state variable (getter)
+    mapping(uint64 => mapping(bytes16 => Tranche)) public tranches;   // public state variable (getter)
+    mapping(address => uint256) public wards;   // public state variable (getter)
+    event Rely(address indexed user);
+    event Deny(address indexed user);
+    event File(bytes32 indexed what, address data);
+    event PoolAdded(uint256 indexed poolId);
+    event TrancheAdded(uint256 indexed poolId, bytes16 indexed trancheId, address indexed token);
+    constructor(address tokenFactory_, address memberlistFactory_);
+    function rely(address usr) external auth;
+    function deny(address usr) external auth;
+    function file(bytes32 what, address data) external auth;
+    function addPool(uint64 poolId) public onlyRouter;
+    function addTranche(uint64 poolId, bytes16 trancheId, string memory tokenName, string memory tokenSymbol) public onlyRouter;
+    function updateTokenPrice( uint64 poolId, bytes16 trancheId, uint256 price ) public onlyRouter;
+    function updateMember( uint64 poolId, bytes16 trancheId, address user, uint256 validUntil ) public onlyRouter;
+    function transferTo( uint64 poolId, bytes16 trancheId, address user, uint256 amount ) public onlyRouter;
+}
