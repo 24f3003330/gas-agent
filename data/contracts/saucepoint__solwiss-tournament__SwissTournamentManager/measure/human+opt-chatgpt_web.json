@@ -1,0 +1,43 @@
+{
+  "cid": "saucepoint__solwiss-tournament__SwissTournamentManager",
+  "repo_id": "saucepoint__solwiss-tournament",
+  "contract": "SwissTournamentManager",
+  "variant": "human+opt-chatgpt_web",
+  "source": "human",
+  "optimizer": "chatgpt_web",
+  "code_sha": "930d86540a8de693",
+  "lines": 69,
+  "measured_at": "2026-12-20 18:13:24",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 6,
+  "tests_passed": 6,
+  "fully_correct": true,
+  "test_gas": {
+    "test/SwissTournament.t.sol:SwissTournamentTest::testAdvancement()": 295993,
+    "test/SwissTournament.t.sol:SwissTournamentTest::testTournamentInitialGroup()": 146958,
+    "test/SwissTournamentManagerFactory.t.sol:SwissTournamentFactoryTest::testSignaturePermissionFail()": 2623686,
+    "test/SwissTournamentManagerFactory.t.sol:SwissTournamentFactoryTest::testCreate()": 7805544,
+    "test/SwissTournament.t.sol:SwissTournamentTest::testSimTournamentEntirely()": 4847800,
+    "test/SwissTournamentManagerFactory.t.sol:SwissTournamentFactoryTest::testSignaturePermission()": 2888906
+  },
+  "deploy_gas": 2622567,
+  "deploy_size": 13871,
+  "functions": {
+    "adminSigner()": 2618,
+    "eliminated(uint256)": 2130,
+    "eliminationThreshold()": 489,
+    "getMatch(uint128,uint128,uint256)": 4622,
+    "getNextMatch()": 7757,
+    "getOutcomes(uint256)": 3448,
+    "groupMatchLength(uint128,uint128)": 3057,
+    "isAdmin(address)": 2878,
+    "matchBookHead()": 2448,
+    "matchBookTail()": 2515,
+    "playNextMatch(bytes32,bytes32,uint8,bytes32)": 142293,
+    "setAdminSigner(address)": 46422,
+    "winnerThreshold()": 602
+  },
+  "seconds": 0.5
+}
