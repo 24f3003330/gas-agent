@@ -1,0 +1,13 @@
+{
+  "repo_id": "Maddiaa0__huff-vrgda",
+  "full_name": "Maddiaa0/huff-vrgda",
+  "url": "https://github.com/Maddiaa0/huff-vrgda",
+  "stars": "41",
+  "commit": "ebd9138fdf5c7efe86d4cbe72abecfbbbb187541",
+  "commit_date": "2022-09-01T21:48:16Z",
+  "status": "fail",
+  "reason": "only 0 passing tests",
+  "tests_passed": 0,
+  "tests_failed": 2,
+  "include": "no"
+}

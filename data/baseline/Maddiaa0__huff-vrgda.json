@@ -1,0 +1,14 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/LinearVRDGA.t.sol:LinearVRGDATest::setUp()": {
+      "ok": false,
+      "gas": 0
+    },
+    "test/LogisticVRGDA.sol:LogisticVRGDATest::setUp()": {
+      "ok": false,
+      "gas": 0
+    }
+  }
+}
