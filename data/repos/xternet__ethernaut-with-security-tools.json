@@ -1,0 +1,14 @@
+{
+  "repo_id": "xternet__ethernaut-with-security-tools",
+  "full_name": "xternet/ethernaut-with-security-tools",
+  "url": "https://github.com/xternet/ethernaut-with-security-tools",
+  "stars": "11",
+  "commit": "a4b4b7fc80ef9307b85211db6930104b17ee4336",
+  "commit_date": "2022-09-22T21:02:16Z",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.0
+}

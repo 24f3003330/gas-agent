@@ -1,0 +1,22 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/1_Fallback.t.sol:FallbackTest::testExploit()": {
+      "ok": true,
+      "gas": 175799
+    },
+    "test/2_Fallout.t.sol:FalloutTest::testExploit()": {
+      "ok": true,
+      "gas": 126729
+    },
+    "test/3_CoinFlip.t.sol:CoinFlipTest::testExploit()": {
+      "ok": true,
+      "gas": 857533
+    },
+    "test/4_Telephone.t.sol:TelephoneTest::testExploit()": {
+      "ok": true,
+      "gas": 399925
+    }
+  }
+}
