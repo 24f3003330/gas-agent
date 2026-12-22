@@ -1,0 +1,32 @@
+[
+  {
+    "cid": "with-backed__NFTEDA__NFTEDA",
+    "repo_id": "with-backed__NFTEDA",
+    "full_name": "with-backed/NFTEDA",
+    "commit": "259f914965e8c31ce825b4faae44e491ee6c141e",
+    "contract": "NFTEDA",
+    "path": "src/NFTEDA.sol",
+    "lines": 72,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "NFTEDAStarterIncentiveTest;SimpleNFTEDATest",
+    "baseline_tests": 25,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "with-backed__NFTEDA__NFTEDAStarterIncentive",
+    "repo_id": "with-backed__NFTEDA",
+    "full_name": "with-backed/NFTEDA",
+    "commit": "259f914965e8c31ce825b4faae44e491ee6c141e",
+    "contract": "NFTEDAStarterIncentive",
+    "path": "src/extensions/NFTEDAStarterIncentive.sol",
+    "lines": 42,
+    "kind": "contract",
+    "internals": "yes",
+    "test_contracts": "NFTEDAStarterIncentiveTest",
+    "baseline_tests": 14,
+    "include": "yes",
+    "list": 3
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "spec": {
+    "answer_from": "API",
+    "model": "qwen/qwen3.8-27b",
+    "time": "2026-12-22 22:46:09"
+  },
+  "gen-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 22:47:01"
+  },
+  "gen-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-22 22:47:06"
+  },
+  "gen-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 22:47:26"
+  },
+  "gen-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 22:47:41"
+  },
+  "gen-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 22:47:52"
+  },
+  "human+opt-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 22:49:38"
+  },
+  "gen-chatgpt_app+opt-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 22:49:54"
+  },
+  "human+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-22 22:49:58"
+  },
+  "human+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 22:50:19"
+  },
+  "gen-claude_sonnet+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 22:50:40"
+  },
+  "human+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 22:50:53"
+  },
+  "gen-claude_haiku+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 22:51:05"
+  },
+  "human+opt-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 22:51:09"
+  },
+  "gen-gemini_lite+opt-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 22:51:16"
+  }
+}

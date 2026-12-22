@@ -1,0 +1,110 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testAuctionCurrentPrice()": {
+      "ok": true,
+      "gas": 37154
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testAuctionCurrentPriceRevertsIfAuctionDoesNotExist()": {
+      "ok": true,
+      "gas": 29724
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTAllowsStarterLowerPrice()": {
+      "ok": true,
+      "gas": 190372
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTClearsStartTime()": {
+      "ok": true,
+      "gas": 103967
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTClearsState()": {
+      "ok": true,
+      "gas": 104296
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTEmitsEndAuction()": {
+      "ok": true,
+      "gas": 104967
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTOnlyPaysAuctionCurrentPrice()": {
+      "ok": true,
+      "gas": 120192
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTRevertsIfMaxPriceTooLow()": {
+      "ok": true,
+      "gas": 39826
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTRevertsIfTransferFails()": {
+      "ok": true,
+      "gas": 84997
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testPurchaseNFTTransferCorrectly()": {
+      "ok": true,
+      "gas": 99027
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testStartAuctionEmitsCorrect()": {
+      "ok": true,
+      "gas": 60052
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testStartAuctionRevertsIfAlreadyStarted()": {
+      "ok": true,
+      "gas": 26574
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testStartAuctionSavesStartTime()": {
+      "ok": true,
+      "gas": 56967
+    },
+    "test/extensions/NFTEDAStarterIncentive.t.sol:NFTEDAStarterIncentiveTest::testStartAuctionSavesStarter()": {
+      "ok": true,
+      "gas": 57367
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testAuctionCurrentPrice()": {
+      "ok": true,
+      "gas": 36492
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testAuctionCurrentPriceRevertsIfAuctionDoesNotExist()": {
+      "ok": true,
+      "gas": 29678
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testPurchaseNFTClearsStartTime()": {
+      "ok": true,
+      "gas": 103667
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testPurchaseNFTEmitsEndAuction()": {
+      "ok": true,
+      "gas": 104728
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testPurchaseNFTOnlyPaysAuctionCurrentPrice()": {
+      "ok": true,
+      "gas": 119579
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testPurchaseNFTRevertsIfMaxPriceTooLow()": {
+      "ok": true,
+      "gas": 39099
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testPurchaseNFTRevertsIfTransferFails()": {
+      "ok": true,
+      "gas": 84715
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testPurchaseNFTTransferCorrectly()": {
+      "ok": true,
+      "gas": 98596
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testStartAuctionEmitsCorrect()": {
+      "ok": true,
+      "gas": 59902
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testStartAuctionRevertsIfAlreadyStarted()": {
+      "ok": true,
+      "gas": 26558
+    },
+    "test/extensions/SimpleNFTEDA.t.sol:SimpleNFTEDATest::testStartAuctionSavesStartTime()": {
+      "ok": true,
+      "gas": 56778
+    },
+    "test/libraries/EDAPrice.t.sol:NFTPriceTest::testCurrentPrice()": {
+      "ok": true,
+      "gas": 13681
+    }
+  }
+}

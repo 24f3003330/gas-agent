@@ -1,0 +1,23 @@
+{
+  "cid": "with-backed__NFTEDA__NFTEDA",
+  "repo_id": "with-backed__NFTEDA",
+  "contract": "NFTEDA",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "9af057684b6235b4",
+  "lines": 114,
+  "measured_at": "2026-12-22 22:48:45",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9097): Identifier already declared. | --> src/NFTEDA.sol:163:5:",
+  "tests_total": 25,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.5
+}

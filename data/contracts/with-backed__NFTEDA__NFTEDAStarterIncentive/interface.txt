@@ -1,0 +1,17 @@
+pragma solidity >=0.8.0;
+import {FixedPointMathLib} from "solmate/utils/FixedPointMathLib.sol";
+import {INFTEDA} from "src/interfaces/INFTEDA.sol";
+import {NFTEDA} from "src/NFTEDA.sol";
+
+contract NFTEDAStarterIncentive is NFTEDA {
+    struct AuctionState { uint96 startTime; address starter; }
+    uint256 public auctionCreatorDiscountPercentWad;   // public state variable (getter)
+    uint256 internal _pricePercentAfterDiscount;
+    mapping(uint256 => AuctionState) public auctionState;   // public state variable (getter)
+    constructor(uint256 _auctionCreatorDiscountPercentWad);
+    function auctionStartTime(uint256 id) public view virtual override returns (uint256);
+    function _setAuctionStartTime(uint256 id) internal virtual override;
+    function _clearAuctionState(uint256 id) internal virtual override;
+    function _auctionCurrentPrice(uint256 id, uint256 startTime, INFTEDA.Auction memory auction) internal view virtual override returns (uint256);
+    function _setCreatorDiscount(uint256 _auctionCreatorDiscountPercentWad) internal virtual;
+}
