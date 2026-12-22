@@ -1,0 +1,26 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersMustOnlyBeSetOnce()": {
+      "ok": true,
+      "gas": 12885
+    },
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersOnlyCallableByOwner()": {
+      "ok": true,
+      "gas": 413684
+    },
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2RequireL2ParametersToBeSet()": {
+      "ok": true,
+      "gas": 415039
+    },
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsNotRegistered()": {
+      "ok": true,
+      "gas": 17664
+    },
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsRegistered()": {
+      "ok": true,
+      "gas": 25571
+    }
+  }
+}

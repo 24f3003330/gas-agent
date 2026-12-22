@@ -1,0 +1,32 @@
+{
+  "cid": "AbdelStark__poh-starknet-bridge-l1__ProofOfHumanityStarkNetBridge",
+  "repo_id": "AbdelStark__poh-starknet-bridge-l1",
+  "contract": "ProofOfHumanityStarkNetBridge",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "5680a8b5b2ce7c62",
+  "lines": 66,
+  "measured_at": "2026-12-22 20:23:58",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsRegistered()": 25574,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersOnlyCallableByOwner()": 441163,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersMustOnlyBeSetOnce()": 12907,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsNotRegistered()": 17669,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2RequireL2ParametersToBeSet()": 442518
+  },
+  "deploy_gas": 488299,
+  "deploy_size": 2020,
+  "functions": {
+    "configureL2Parameters(uint256,uint256)": 68441,
+    "registerToL2(uint256)": 30839
+  },
+  "seconds": 5.3
+}

@@ -1,0 +1,32 @@
+{
+  "cid": "AbdelStark__poh-starknet-bridge-l1__ProofOfHumanityStarkNetBridge",
+  "repo_id": "AbdelStark__poh-starknet-bridge-l1",
+  "contract": "ProofOfHumanityStarkNetBridge",
+  "variant": "gen-gemini_lite+opt-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "888c6d4e4f99d089",
+  "lines": 55,
+  "measured_at": "2026-12-22 20:31:16",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsRegistered()": 21362,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersOnlyCallableByOwner()": 416809,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersMustOnlyBeSetOnce()": 12910,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsNotRegistered()": 15572,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2RequireL2ParametersToBeSet()": 418164
+  },
+  "deploy_gas": 464095,
+  "deploy_size": 2128,
+  "functions": {
+    "configureL2Parameters(uint256,uint256)": 68447,
+    "registerToL2(uint256)": 28742
+  },
+  "seconds": 5.5
+}

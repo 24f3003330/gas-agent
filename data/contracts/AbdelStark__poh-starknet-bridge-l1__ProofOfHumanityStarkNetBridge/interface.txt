@@ -1,0 +1,14 @@
+pragma solidity ^0.8.15;
+import "openzeppelin-contracts/contracts/utils/Context.sol";
+import "openzeppelin-contracts/contracts/access/Ownable.sol";
+import "src/interfaces/IProofOfHumanityProxy.sol";
+import "src/interfaces/IStarkNetMessaging.sol";
+
+contract ProofOfHumanityStarkNetBridge is Context, Ownable {
+    event L2RegistrationTriggered( address indexed _submissionID, uint256 _l2RecipientAddress, uint256 _timestamp );
+    error NotRegistered(address submissionID);
+    error L2ParametersNotSet();
+    constructor(address pohProxy_, address starkNetMessaging_);
+    function configureL2Parameters( uint256 l2ProofOfHumanityRegistryContract_, uint256 registerSelector_ ) public onlyOwner;
+    function registerToL2(uint256 l2RecipientAddress) public onlyIfL2ParametersSet;
+}
