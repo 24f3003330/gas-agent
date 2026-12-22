@@ -1,0 +1,23 @@
+{
+  "cid": "sherlock-audit__2022-11-bullvbear__BvbProtocol",
+  "repo_id": "sherlock-audit__2022-11-bullvbear",
+  "contract": "BvbProtocol",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "5a047257b57ecb68",
+  "lines": 349,
+  "measured_at": "2026-12-22 22:39:54",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error: Compiler error (C:\\Users\\circleci\\project\\libsolidity\\codegen\\LValue.cpp:56):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables. | CompilerError: Stack too deep. Try compilin",
+  "tests_total": 103,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 2.8
+}

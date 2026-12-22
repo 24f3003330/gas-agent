@@ -1,0 +1,15 @@
+{
+  "repo_id": "sherlock-audit__2022-11-bullvbear",
+  "full_name": "sherlock-audit/2022-11-bullvbear",
+  "url": "https://github.com/sherlock-audit/2022-11-bullvbear",
+  "stars": "0",
+  "commit": "2502233869f02124a1a71c0c52a008937bfcd1b8",
+  "commit_date": "2022-11-14",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 103,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.2,
+  "forge": "0.3.0"
+}

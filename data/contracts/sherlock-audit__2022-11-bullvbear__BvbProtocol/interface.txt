@@ -1,0 +1,73 @@
+pragma solidity >=0.8.4;
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
+import {ERC721TokenReceiver} from "solmate/tokens/ERC721.sol";
+import {WETH} from "solmate/tokens/WETH.sol";
+
+contract BvbProtocol is EIP712("BullvBear", "1"), Ownable, ReentrancyGuard, ERC721TokenReceiver {
+    using SafeERC20 for IERC20;
+    struct Order { uint premium; uint collateral; uint validity; uint expiry; uint nonce; uint16 fee; address maker; address asset; address collection; bool isBull; }
+    struct SellOrder { bytes32 orderHash; uint price; uint start; uint end; uint nonce; address maker; address asset; address[] whitelist; bool isBull; }
+    bytes32 public constant ORDER_TYPE_HASH = keccak256( "Order(uint premium,uint collateral,uint validity,uint expiry,uint nonce,uint16 fee,address maker,address asset,address collection,bool isBull)" );
+    bytes32 public constant SELL_ORDER_TYPE_HASH = keccak256( "SellOrder(bytes32 orderHash,uint price,uint start,uint end,uint nonce,address maker,address asset,address[] whitelist,bool isBull)" );
+    address payable public immutable weth;   // public state variable (getter)
+    uint16 public fee;   // public state variable (getter)
+    mapping(address => uint) public withdrawableFees;   // public state variable (getter)
+    mapping(address => bool) public allowedAsset;   // public state variable (getter)
+    mapping(address => bool) public allowedCollection;   // public state variable (getter)
+    mapping(uint => Order) public matchedOrders;   // public state variable (getter)
+    mapping(bytes32 => SellOrder) public boughtSellOrders;   // public state variable (getter)
+    mapping(uint => address) public bulls;   // public state variable (getter)
+    mapping(uint => address) public bears;   // public state variable (getter)
+    mapping(uint => bool) public settledContracts;   // public state variable (getter)
+    mapping(uint => bool) public reclaimedContracts;   // public state variable (getter)
+    mapping(bytes32 => bool) public canceledOrders;   // public state variable (getter)
+    mapping(bytes32 => bool) public canceledSellOrders;   // public state variable (getter)
+    mapping(address => mapping(uint => address)) public withdrawableCollectionTokenId;   // public state variable (getter)
+    mapping(address => uint) public minimumValidNonce;   // public state variable (getter)
+    mapping(address => uint) public minimumValidNonceSell;   // public state variable (getter)
+    event AllowCollection(address collection, bool allowed);
+    event AllowAsset(address asset, bool allowed);
+    event UpdatedFee(uint16 fee);
+    event WithdrawnFees(address asset, uint amount);
+    event UpdatedMinimumValidNonce(address indexed user, uint minimumValidNonce);
+    event UpdatedMinimumValidNonceSell(address indexed user, uint minimumValidNonceSell);
+    event MatchedOrder(bytes32 orderHash, address indexed bull, address indexed bear, Order order);
+    event SettledContract(bytes32 orderHash, uint tokenId, Order order);
+    event ReclaimedContract(bytes32 orderHash, Order order);
+    event WithdrawnToken(bytes32 orderHash, uint tokenId, address recipient);
+    event SoldPosition(bytes32 sellOrderHash, SellOrder sellOrder, bytes32 orderHash, Order order, address indexed buyer);
+    event TransferedPosition(bytes32 orderHash, bool isBull, address recipient);
+    event CanceledOrder(bytes32 orderHash, Order order);
+    event CanceledSellOrder(bytes32 sellOrderHash, SellOrder sellOrder);
+    constructor(uint16 _fee, address _weth);
+    function matchOrder(Order calldata order, bytes calldata signature) public payable nonReentrant returns (uint);
+    function settleContract(Order calldata order, uint tokenId) public nonReentrant;
+    function reclaimContract(Order calldata order) public nonReentrant;
+    function withdrawToken(bytes32 orderHash, uint tokenId) public;
+    function buyPosition(SellOrder calldata sellOrder, bytes calldata signature) public payable nonReentrant returns (uint);
+    function transferPosition(bytes32 orderHash, bool isBull, address recipient) public;
+    function batchMatchOrders(Order[] calldata orders, bytes[] calldata signatures) external returns (uint[] memory);
+    function batchSettleContracts(Order[] calldata orders, uint[] calldata tokenIds) external;
+    function batchReclaimContracts(Order[] calldata orders) external;
+    function cancelOrder(Order memory order) external;
+    function cancelSellOrder(SellOrder memory sellOrder) external;
+    function setMinimumValidNonce(uint _minimumValidNonce) external;
+    function setMinimumValidNonceSell(uint _minimumValidNonceSell) external;
+    function hashOrder(Order memory order) public view returns (bytes32);
+    function hashSellOrder(SellOrder memory sellOrder) public view returns (bytes32);
+    function isValidSignature(address signer, bytes32 orderHash, bytes calldata signature) public pure returns (bool);
+    function domainSeparatorV4() public view returns (bytes32);
+    function isWhitelisted(address[] memory whitelist, address buyer) public pure returns (bool);
+    function checkIsValidOrder(Order calldata order, bytes32 orderHash, bytes calldata signature) public view;
+    function checkIsValidSellOrder(SellOrder calldata sellOrder, bytes32 sellOrderHash, Order memory order, bytes32 orderHash, bytes calldata signature) public view;
+    function setAllowedCollection(address collection, bool allowed) public onlyOwner;
+    function setAllowedAsset(address asset, bool allowed) public onlyOwner;
+    function setFee(uint16 _fee) public onlyOwner;
+    function withdrawFees(address asset, address recipient) external onlyOwner;
+}

@@ -1,0 +1,418 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/integration/Integration.t.sol:TestIntegration::testMatchingAndContractReclaim((uint256,uint256,uint256,uint256,uint256,uint16,address,address,address,bool))": {
+      "ok": true,
+      "gas": 648795
+    },
+    "test/integration/Integration.t.sol:TestIntegration::testMatchingAndContractSettlement((uint256,uint256,uint256,uint256,uint256,uint16,address,address,address,bool))": {
+      "ok": true,
+      "gas": 736207
+    },
+    "test/unit/BatchMatchOrders.t.sol:TestBatchMatchOrders::testCannotMatchWithInvalidSignatureCount()": {
+      "ok": true,
+      "gas": 30181
+    },
+    "test/unit/BatchMatchOrders.t.sol:TestBatchMatchOrders::testMatchSeveralOrders()": {
+      "ok": true,
+      "gas": 618507
+    },
+    "test/unit/BatchReclaimContracts.t.sol:TestBatchReclaimContracts::testReclaimSeveralOrders()": {
+      "ok": true,
+      "gas": 691648
+    },
+    "test/unit/BatchSettleContracts.t.sol:TestBatchSettleContracts::testCannotSettleWithInvalidTokenIDsCount()": {
+      "ok": true,
+      "gas": 610138
+    },
+    "test/unit/BatchSettleContracts.t.sol:TestBatchSettleContracts::testSettleSeveralOrders()": {
+      "ok": true,
+      "gas": 788083
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testBuyerSendTheRightAmountOfAssetToMaker()": {
+      "ok": true,
+      "gas": 553843
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testBvbWETHBalanceIsUnchangedWhenETHSent()": {
+      "ok": true,
+      "gas": 591317
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testCanBuyIfWhitelisted()": {
+      "ok": true,
+      "gas": 642746
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testCannotBuyIfNotWhitelisted()": {
+      "ok": true,
+      "gas": 382851
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testCannotSendETHIfAssetIsNotWETH()": {
+      "ok": true,
+      "gas": 520524
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testCannotSendInvalidETHAmount()": {
+      "ok": true,
+      "gas": 386850
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testEmitSoldPosition()": {
+      "ok": true,
+      "gas": 561914
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testItCorrectlyTransfersBearPosition()": {
+      "ok": true,
+      "gas": 529089
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testItCorrectlyTransfersBullPosition()": {
+      "ok": true,
+      "gas": 550957
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testItDepositWETHWhenETHSent()": {
+      "ok": true,
+      "gas": 591005
+    },
+    "test/unit/BuyPosition.t.sol:TestTransferPosition::testMakerReceiveWETHWhenETHSent()": {
+      "ok": true,
+      "gas": 551962
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotCancelASellOrderBought()": {
+      "ok": true,
+      "gas": 555296
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotCancelAnOrderMatched()": {
+      "ok": true,
+      "gas": 350592
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotCancelOrderIfAlreadyCanceled()": {
+      "ok": true,
+      "gas": 53509
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotCancelSellOrderIfAlreadyCanceled()": {
+      "ok": true,
+      "gas": 50535
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotSetMinimumValidNonceBelow()": {
+      "ok": true,
+      "gas": 33359
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotSetMinimumValidNonceSellBelow()": {
+      "ok": true,
+      "gas": 33167
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotSetOrderAsCanceled()": {
+      "ok": true,
+      "gas": 18986
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testCannotSetSellOrderAsCanceled()": {
+      "ok": true,
+      "gas": 15132
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testEmitCanceledOrderEvent()": {
+      "ok": true,
+      "gas": 56841
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testEmitCanceledSellOrderEvent()": {
+      "ok": true,
+      "gas": 54228
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testEmitUpdatedMinimumValidNonce()": {
+      "ok": true,
+      "gas": 33663
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testEmitUpdatedMinimumValidNonceSell()": {
+      "ok": true,
+      "gas": 33599
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testSetMinimumValidNonce()": {
+      "ok": true,
+      "gas": 30605
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testSetMinimumValidNonceSell()": {
+      "ok": true,
+      "gas": 30300
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testSetOrderAsCanceled()": {
+      "ok": true,
+      "gas": 53046
+    },
+    "test/unit/Cancel.t.sol:TestCancel::testSetSellOrderAsCanceled()": {
+      "ok": true,
+      "gas": 50074
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseAnExpiredOrder()": {
+      "ok": true,
+      "gas": 32228
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseCanceledOrder()": {
+      "ok": true,
+      "gas": 64729
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseIfAlreadyMatched()": {
+      "ok": true,
+      "gas": 357280
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseIfAssetIsNotAllowed()": {
+      "ok": true,
+      "gas": 44243
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseIfCollectionIsNotAllowed()": {
+      "ok": true,
+      "gas": 46620
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseIfContractIsInvalid()": {
+      "ok": true,
+      "gas": 36873
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseIfFeesTooHigh()": {
+      "ok": true,
+      "gas": 46358
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseIfInvalidNonce()": {
+      "ok": true,
+      "gas": 59955
+    },
+    "test/unit/IsValidOrder.t.sol:TestIsValidOrder::testCannotUseInvalidSignature()": {
+      "ok": true,
+      "gas": 32247
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotBuyAPositionAlreadyBought()": {
+      "ok": true,
+      "gas": 566059
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotSellAReclaimedContract()": {
+      "ok": true,
+      "gas": 405739
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotSellASettledContract()": {
+      "ok": true,
+      "gas": 497984
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotSellBearPositionIfContractIsExpired()": {
+      "ok": true,
+      "gas": 369833
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotSellBearPositionIfNotBear()": {
+      "ok": true,
+      "gas": 366737
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotSellBullPositionIfNotBull()": {
+      "ok": true,
+      "gas": 368814
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotUseACanceledSellOrder()": {
+      "ok": true,
+      "gas": 402547
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotUseASellOrderNotYetStarted()": {
+      "ok": true,
+      "gas": 373421
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotUseAnExpiredSellOrder()": {
+      "ok": true,
+      "gas": 373467
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotUseSellOrderIfAssetIsNotAllowed()": {
+      "ok": true,
+      "gas": 381113
+    },
+    "test/unit/IsValidSellOrder.t.sol:TestIsValidSellOrder::testCannotUseSellOrderIfInvalidNonce()": {
+      "ok": true,
+      "gas": 401056
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testBvbHoldTheRightAmountOfAsset()": {
+      "ok": true,
+      "gas": 349376
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testBvbHoldTheRightAmountOfAssetOnDeposit()": {
+      "ok": true,
+      "gas": 377305
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testCannotSendETHIfAssetIsNotWETH()": {
+      "ok": true,
+      "gas": 402035
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testCannotSendInvalidETHAmount()": {
+      "ok": true,
+      "gas": 124692
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testEmitMatchedOrder()": {
+      "ok": true,
+      "gas": 354184
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testItCorrectlyStoreBullAndBear()": {
+      "ok": true,
+      "gas": 351385
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testItDepositWETHWhenETHSent()": {
+      "ok": true,
+      "gas": 376699
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testItRetrieveWETHWhenETHNotSent()": {
+      "ok": true,
+      "gas": 349127
+    },
+    "test/unit/MatchOrder.t.sol:TestMatchOrder::testWithdrawableFeesAreCorrect()": {
+      "ok": true,
+      "gas": 349469
+    },
+    "test/unit/Owner.t.sol:TestOwner::testAddAllowedAsset()": {
+      "ok": true,
+      "gas": 34935
+    },
+    "test/unit/Owner.t.sol:TestOwner::testAddAllowedCollection()": {
+      "ok": true,
+      "gas": 34903
+    },
+    "test/unit/Owner.t.sol:TestOwner::testCannotAddAllowedAsset()": {
+      "ok": true,
+      "gas": 15491
+    },
+    "test/unit/Owner.t.sol:TestOwner::testCannotAddAllowedCollection()": {
+      "ok": true,
+      "gas": 15580
+    },
+    "test/unit/Owner.t.sol:TestOwner::testCannotSetFee()": {
+      "ok": true,
+      "gas": 13245
+    },
+    "test/unit/Owner.t.sol:TestOwner::testCannotSetInvalidFeeRate()": {
+      "ok": true,
+      "gas": 10798
+    },
+    "test/unit/Owner.t.sol:TestOwner::testCannotWithdrawFees()": {
+      "ok": true,
+      "gas": 15619
+    },
+    "test/unit/Owner.t.sol:TestOwner::testEmitAllowAsset()": {
+      "ok": true,
+      "gas": 37998
+    },
+    "test/unit/Owner.t.sol:TestOwner::testEmitAllowCollection()": {
+      "ok": true,
+      "gas": 38043
+    },
+    "test/unit/Owner.t.sol:TestOwner::testEmitUpdatedFee()": {
+      "ok": true,
+      "gas": 17855
+    },
+    "test/unit/Owner.t.sol:TestOwner::testEmitWithdrawnFees()": {
+      "ok": true,
+      "gas": 31023
+    },
+    "test/unit/Owner.t.sol:TestOwner::testSetFee()": {
+      "ok": true,
+      "gas": 14853
+    },
+    "test/unit/Owner.t.sol:TestOwner::testWithdrawFees()": {
+      "ok": true,
+      "gas": 30338
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testAnybodyCanReclaimForBull()": {
+      "ok": true,
+      "gas": 386454
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testCannotReclaimIfAlreadyReclaimed()": {
+      "ok": true,
+      "gas": 392292
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testCannotReclaimIfNotExpired()": {
+      "ok": true,
+      "gas": 353187
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testCannotReclaimIfSettled()": {
+      "ok": true,
+      "gas": 415926
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testEmitReclaimedContract()": {
+      "ok": true,
+      "gas": 392423
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testItFlagsContractAsReclaimed()": {
+      "ok": true,
+      "gas": 388789
+    },
+    "test/unit/ReclaimContract.t.sol:TestReclaimContract::testItTransfersAsset()": {
+      "ok": true,
+      "gas": 386892
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testCannotSettleIfAlreadySettled()": {
+      "ok": true,
+      "gas": 444188
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testCannotSettleIfContractExpired()": {
+      "ok": true,
+      "gas": 355310
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testCannotSettleIfNotBear()": {
+      "ok": true,
+      "gas": 355453
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testEmitSettledContract()": {
+      "ok": true,
+      "gas": 415682
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testItEmitWithdrawnToken()": {
+      "ok": true,
+      "gas": 499073
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testItFlagsContractAsSettled()": {
+      "ok": true,
+      "gas": 411962
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testItMaliciousBullCanWithdrawNFT()": {
+      "ok": true,
+      "gas": 498250
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testItTransferNFTToBvbProtocolInsteadOfMaliciousBull()": {
+      "ok": true,
+      "gas": 503242
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testItTransfersAsset()": {
+      "ok": true,
+      "gas": 409912
+    },
+    "test/unit/SettleContract.t.sol:TestSettleContract::testItTransfersNFT()": {
+      "ok": true,
+      "gas": 409030
+    },
+    "test/unit/TransferPosition.t.sol:TestTransferPosition::testBearPositionShouldBeTransferedToBear()": {
+      "ok": true,
+      "gas": 353383
+    },
+    "test/unit/TransferPosition.t.sol:TestTransferPosition::testBullPositionShouldBeTransferedToBear()": {
+      "ok": true,
+      "gas": 353939
+    },
+    "test/unit/TransferPosition.t.sol:TestTransferPosition::testCannotTransferBearPositionIfNotBear()": {
+      "ok": true,
+      "gas": 351374
+    },
+    "test/unit/TransferPosition.t.sol:TestTransferPosition::testCannotTransferBullPositionIfNotBull()": {
+      "ok": true,
+      "gas": 350467
+    },
+    "test/unit/View.t.sol:TestView::testBuyerIsNotWhitelisted()": {
+      "ok": true,
+      "gas": 11853
+    },
+    "test/unit/View.t.sol:TestView::testBuyerIsWhitelisted()": {
+      "ok": true,
+      "gas": 11953
+    },
+    "test/unit/View.t.sol:TestView::testDomainSeparatorIsCorrect()": {
+      "ok": true,
+      "gas": 6235
+    },
+    "test/unit/View.t.sol:TestView::testHashOrderIsCorrect()": {
+      "ok": true,
+      "gas": 18831
+    },
+    "test/unit/View.t.sol:TestView::testHashSellOrderCorrectly()": {
+      "ok": true,
+      "gas": 15177
+    },
+    "test/unit/View.t.sol:TestView::testItCorrectlyCheckTheSignature()": {
+      "ok": true,
+      "gas": 45084
+    }
+  }
+}
