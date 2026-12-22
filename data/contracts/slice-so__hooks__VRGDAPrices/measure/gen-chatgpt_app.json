@@ -1,0 +1,32 @@
+{
+  "cid": "slice-so__hooks__VRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "VRGDAPrices",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "c599db083a1955ce",
+  "lines": 51,
+  "measured_at": "2026-12-22 22:17:31",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 8,
+  "tests_passed": 8,
+  "fully_correct": true,
+  "test_gas": {
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testSetMultiplePrices()": 182347,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceErc20()": 27818,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceEth()": 27807,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingAdjustedByQuantity()": 18645,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingBasic()": 10286,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceMultiple()": 31448,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testTargetPrice()": 11131,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testAlwaystargetPriceInRightConditions(uint256)": 10512
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.5
+}

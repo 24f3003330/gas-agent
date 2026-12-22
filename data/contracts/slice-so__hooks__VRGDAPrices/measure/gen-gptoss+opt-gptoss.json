@@ -1,0 +1,23 @@
+{
+  "cid": "slice-so__hooks__VRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "VRGDAPrices",
+  "variant": "gen-gptoss+opt-gptoss",
+  "source": "gptoss",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "1b8cf08af32e6942",
+  "lines": 69,
+  "measured_at": "2026-12-22 22:22:22",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (2527): Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires \"view\". | --> src/VRGDA/VRGDAPrices.sol:31:33:",
+  "tests_total": 8,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.4
+}

@@ -1,0 +1,23 @@
+{
+  "cid": "slice-so__hooks__LogisticVRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "LogisticVRGDAPrices",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "0e3ec478f7c9d539",
+  "lines": 132,
+  "measured_at": "2026-12-22 22:17:30",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error: Compiler error (/Users/narurkar/Develop/solidity/libsolidity/codegen/LValue.cpp:56):Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables. | CompilerError: Stack too deep. Try c",
+  "tests_total": 13,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.6
+}

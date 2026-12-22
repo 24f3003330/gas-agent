@@ -2,9 +2,9 @@
   "repo_id": "slice-so__hooks",
   "full_name": "slice-so/hooks",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "done",
   "claimed_at": "2026-12-22T13:47:33Z",
-  "updated_at": "2026-12-22T14:32:06Z",
-  "note": "waiting for: generate (chatgpt_web) x2, generate (claude_web) x2, optimize (chatgpt_web) x2, measure (gen-chatgpt_web) x2, optimize (gemini) x3, optimize (claude_web) x2, measure (gen-claude_web) x2",
+  "updated_at": "2026-12-22T16:52:30Z",
+  "note": "2 contracts",
   "list": 3
 }

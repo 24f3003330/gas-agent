@@ -1,0 +1,32 @@
+{
+  "cid": "slice-so__hooks__VRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "VRGDAPrices",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "039b02e989f9ccf8",
+  "lines": 67,
+  "measured_at": "2026-12-22 22:17:37",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 8,
+  "tests_passed": 8,
+  "fully_correct": true,
+  "test_gas": {
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testSetMultiplePrices()": 182589,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceErc20()": 28052,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceEth()": 28041,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingAdjustedByQuantity()": 19337,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingBasic()": 10398,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceMultiple()": 32130,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testTargetPrice()": 11243,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testAlwaystargetPriceInRightConditions(uint256)": 10624
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.4
+}

@@ -1,0 +1,32 @@
+{
+  "cid": "slice-so__hooks__VRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "VRGDAPrices",
+  "variant": "gen-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "b35a5e19ffadb6c8",
+  "lines": 58,
+  "measured_at": "2026-12-22 22:17:35",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 8,
+  "tests_passed": 8,
+  "fully_correct": true,
+  "test_gas": {
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testSetMultiplePrices()": 182403,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceErc20()": 27874,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceEth()": 27863,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingAdjustedByQuantity()": 18813,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingBasic()": 10309,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceMultiple()": 31616,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testTargetPrice()": 11154,
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testAlwaystargetPriceInRightConditions(uint256)": 10535
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.5
+}

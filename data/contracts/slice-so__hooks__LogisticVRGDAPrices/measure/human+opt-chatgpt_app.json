@@ -1,0 +1,43 @@
+{
+  "cid": "slice-so__hooks__LogisticVRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "LogisticVRGDAPrices",
+  "variant": "human+opt-chatgpt_app",
+  "source": "human",
+  "optimizer": "chatgpt_app",
+  "forge": "0.3.0",
+  "code_sha": "9fb37436b87b4372",
+  "lines": 125,
+  "measured_at": "2026-12-22 22:22:10",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 13,
+  "tests_passed": 13,
+  "fully_correct": true,
+  "test_gas": {
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testTargetPrice()": 13500,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testGetTargetSaleTimeRevertsWhenExpected()": 9182,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testSetMultiplePrices()": 193775,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testNoOverflowForMostTokens(uint256,uint256)": 12773,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testNoOverflowForAllTokens(uint256,uint256)": 12579,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testPricingBasic()": 11435,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testProductPriceMultiple()": 35773,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testAlwaysTargetPriceInRightConditions(uint256)": 12865,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testGetTargetSaleTimeDoesNotRevertEarly()": 6741,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testPricingAdjustedByQuantity()": 24004,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testProductPriceErc20()": 29917,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testFailOverflowForBeyondLimitTokens(uint256,uint256)": 11694,
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testProductPriceEth()": 29950
+  },
+  "deploy_gas": 1150989,
+  "deploy_size": 5295,
+  "functions": {
+    "getAdjustedVRGDALogisticPrice(int256,int256,int256,int256,uint256,int256,uint256)": 2304,
+    "getTargetSaleTime(int256,int256)": 983,
+    "getVRGDALogisticPrice(int256,int256,int256,int256,int256,uint256,int256)": 1377,
+    "productPrice(uint256,uint256,address,uint256,address,bytes)": 17507,
+    "setProductPrice(uint256,uint256,address[],int256[],int256,int256)": 140059
+  },
+  "seconds": 1.7
+}
