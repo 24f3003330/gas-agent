@@ -1,0 +1,70 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testDelegation()": {
+      "ok": true,
+      "gas": 322064
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testDeposit()": {
+      "ok": true,
+      "gas": 151030
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testDepositOverBalance()": {
+      "ok": true,
+      "gas": 42069
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testGetCurrentVotes()": {
+      "ok": true,
+      "gas": 141807
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testGetPriorVotes()": {
+      "ok": true,
+      "gas": 145812
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testMetadata()": {
+      "ok": true,
+      "gas": 18839
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testMint()": {
+      "ok": true,
+      "gas": 150968
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testMintOverBalance()": {
+      "ok": true,
+      "gas": 41994
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testRedeem()": {
+      "ok": true,
+      "gas": 140688
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testRedeemOverBalance()": {
+      "ok": true,
+      "gas": 160486
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testSetUp()": {
+      "ok": true,
+      "gas": 2461048
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testTotalSupply()": {
+      "ok": true,
+      "gas": 129352
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testTransfer()": {
+      "ok": true,
+      "gas": 246560
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testTransferFrom()": {
+      "ok": true,
+      "gas": 256719
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testWithdraw()": {
+      "ok": true,
+      "gas": 140647
+    },
+    "src/test/VeSUSHI.t.sol:VeSUSHItest::testWithdrawOverBalance()": {
+      "ok": true,
+      "gas": 160389
+    }
+  }
+}

@@ -1,0 +1,27 @@
+pragma solidity ^0.8.13;
+import {ERC20, SafeTransferLib, ERC4626} from "@solmate/mixins/ERC4626.sol";
+import {ReentrancyGuard} from "@solmate/utils/ReentrancyGuard.sol";
+import {SafeCastLib} from "@solmate/utils/SafeCastLib.sol";
+
+contract VeSUSHI is ERC4626, ReentrancyGuard {
+    using SafeCastLib for uint256;
+    using SafeTransferLib for ERC20;
+    event VeSushiDeployed(ERC20 indexed sushi, address veSUSHI);
+    event DelegateChanged(address indexed delegator, address indexed fromDelegate, address indexed toDelegate);
+    event DelegateVotesChanged(address indexed delegate, uint256 previousBalance, uint256 newBalance);
+    mapping(address => mapping(uint256 => Checkpoint)) public checkpoints;   // public state variable (getter)
+    mapping(address => uint256) public numCheckpoints;   // public state variable (getter)
+    struct Checkpoint { uint64 fromTimestamp; uint192 votes; }
+    constructor(ERC20 _sushi) ERC4626( _sushi, string(abi.encodePacked("Vote-escrowed ", _sushi.name())), string(abi.encodePacked("ve", _sushi.symbol())) );
+    function totalAssets() public view override returns (uint256);
+    function depositSushi(uint256 sushiAmount, address receiver) external nonReentrant returns (uint256 shares);
+    function mintVeSushi(uint256 veSushiAmount, address receiver) external nonReentrant returns (uint256 assets);
+    function withdrawSushi( uint256 sushiAmount, address receiver, address owner ) external nonReentrant returns (uint256 shares);
+    function redeemVeSushi( uint256 veSushiAmount, address receiver, address owner ) external nonReentrant returns (uint256 assets);
+    function transfer(address to, uint256 amount) public override returns (bool);
+    function transferFrom( address from, address to, uint256 amount ) public override returns (bool);
+    function delegates(address delegator) public view returns (address);
+    function delegate(address delegatee) external;
+    function getCurrentVotes(address account) external view returns (uint256);
+    function getPriorVotes(address account, uint256 timestamp) external view returns (uint256);
+}

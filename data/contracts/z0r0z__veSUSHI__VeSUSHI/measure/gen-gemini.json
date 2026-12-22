@@ -1,0 +1,17 @@
+{
+  "cid": "z0r0z__veSUSHI__VeSUSHI",
+  "repo_id": "z0r0z__veSUSHI",
+  "contract": "VeSUSHI",
+  "variant": "gen-gemini",
+  "source": "gemini",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "e3b0c44298fc1c14",
+  "lines": 0,
+  "measured_at": "2026-12-22 19:51:57",
+  "status": "no_code",
+  "compiled": false,
+  "tests_total": 16,
+  "tests_passed": 0,
+  "fully_correct": false
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "z0r0z__veSUSHI__VeSUSHI",
+    "repo_id": "z0r0z__veSUSHI",
+    "full_name": "z0r0z/veSUSHI",
+    "commit": "348cbc2aa12d44c4b3c05b9e724aa96c42489dba",
+    "contract": "VeSUSHI",
+    "path": "src/VeSUSHI.sol",
+    "lines": 165,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "VeSUSHItest",
+    "baseline_tests": 16,
+    "include": "yes",
+    "list": 3
+  }
+]

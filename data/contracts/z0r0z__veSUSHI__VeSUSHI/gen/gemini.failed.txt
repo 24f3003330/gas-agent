@@ -1,0 +1,28 @@
+/trace:
+Suppose checkpoints at timestamps: `[100, 200, 300]` with indices `0, 1, 2`.
+Target `timestamp = 150`.
+- `lower = 0, upper = 2`.
+- Check 0: `cp[0].fromTimestamp = 100 <= 150` (false, check 0 was `cp[0] > 150`? 100 > 150 false).
+- Check last: `cp[2].fromTimestamp = 300 <= 150` (false).
+- Loop starts:
+  - Iteration 1: `lower = 0, upper = 2`. `center = 2 - 1 = 1`. `cp[1].fromTimestamp = 200`. `200 > 150`, so `upper = center - 1 = 0`.
+  - Loop condition `upper > lower` (0 > 0) is false.
+  - Returns `checkpoints[account][0].votes` (timestamp 100).
+Is 100 the latest checkpoint <= 150? Yes!
+
+Target `timestamp = 250`.
+- Iteration 1: `lower = 0, upper = 2`. `center = 1`. `cp[1].fromTimestamp = 200 < 250`. `lower = 1`.
+- Iteration 2: `lower = 1, upper = 2`. `center = 2 - 0 = 2`. `cp[2].fromTimestamp = 300 > 250`. `upper = 1`.
+- Loop ends. Returns `cp[1].votes` (timestamp 200).
+Is 200 the latest checkpoint <= 250? Yes!
+
+Target `timestamp = 200`.
+- Iteration 1: `lower = 0, upper = 2`. `center = 1`. `cp[1].fromTimestamp = 200 == 200`. Returns `cp[1].votes`.
+Is 200 returned? Yes!
+
+What if `upper - (upper - lower) / 2`:
+When `lower = 0, upper = 2`: `2 - (2-0)/2 = 2 - 1 = 1`.
+When `lower = 1, upper = 2`: `2 - (2-1)/2 = 2 - 0 = 2`.
+When `lower = 0, upper = 1`: `1 - (1-0)/2 = 1 - 0 = 1`.
+`center = upper - (upper - lower) / 2` calculates the ceiling mid-point.
+If `cp[center].fromTimestamp < timestamp`, setting `lower = center` makes progress
