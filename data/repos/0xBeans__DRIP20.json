@@ -1,0 +1,15 @@
+{
+  "repo_id": "0xBeans__DRIP20",
+  "full_name": "0xBeans/DRIP20",
+  "url": "https://github.com/0xBeans/DRIP20",
+  "stars": "106",
+  "commit": "fcba7f073acae6f599ef891a76ec09b8b5045e9d",
+  "commit_date": "2022-07-25T16:12:54-04:00",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 38,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.5,
+  "forge": "0.3.0"
+}

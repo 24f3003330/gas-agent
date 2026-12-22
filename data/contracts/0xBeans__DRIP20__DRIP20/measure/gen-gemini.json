@@ -1,0 +1,23 @@
+{
+  "cid": "0xBeans__DRIP20__DRIP20",
+  "repo_id": "0xBeans__DRIP20",
+  "contract": "DRIP20",
+  "variant": "gen-gemini",
+  "source": "gemini",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "9ab4e7668119a1f9",
+  "lines": 67,
+  "measured_at": "2026-12-22 19:26:56",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (2314): Expected ',' but got end of source | --> src/DRIP20.sol:85:1:",
+  "tests_total": 16,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

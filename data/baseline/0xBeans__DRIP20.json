@@ -1,0 +1,158 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/DRIP20.t.sol:DRIP20Test::testBurnFromDrippingUser()": {
+      "ok": true,
+      "gas": 101829
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testDripMultiUser()": {
+      "ok": true,
+      "gas": 183744
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testDripSingleUser()": {
+      "ok": true,
+      "gas": 95205
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testMint()": {
+      "ok": true,
+      "gas": 67676
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testRevertBurnMoreThanBalance()": {
+      "ok": true,
+      "gas": 87862
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testRevertStartDrip()": {
+      "ok": true,
+      "gas": 85468
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testRevertStopDrip()": {
+      "ok": true,
+      "gas": 15403
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testRevertTransferMoreThanBalance()": {
+      "ok": true,
+      "gas": 65151
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testSimpleBurn()": {
+      "ok": true,
+      "gas": 95566
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testSimpleTransfer()": {
+      "ok": true,
+      "gas": 99341
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testSimpleTransferFrom()": {
+      "ok": true,
+      "gas": 125354
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testStopDripMultiUser()": {
+      "ok": true,
+      "gas": 193143
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testStopDripSingleUser()": {
+      "ok": true,
+      "gas": 107078
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testTransferFromDrippingUserToDrippingUser()": {
+      "ok": true,
+      "gas": 176978
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testTransferFromDrippingUserToNonDrippingUser()": {
+      "ok": true,
+      "gas": 150508
+    },
+    "test/DRIP20.t.sol:DRIP20Test::testTransferFromNonDrippingUserToDrippingUser()": {
+      "ok": true,
+      "gas": 175124
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testBurnFromDrippingUser()": {
+      "ok": true,
+      "gas": 81547
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testBurnFromDrippingUserMultiplier()": {
+      "ok": true,
+      "gas": 121303
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testBurnFromNonDrippingUser()": {
+      "ok": true,
+      "gas": 105300
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testMint()": {
+      "ok": true,
+      "gas": 65784
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testSimpleBurn()": {
+      "ok": true,
+      "gas": 93813
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testSimpleTransfer()": {
+      "ok": true,
+      "gas": 97498
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testSimpleTransferFrom()": {
+      "ok": true,
+      "gas": 123555
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStopStreamMultiUser()": {
+      "ok": true,
+      "gas": 177867
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStopStreamMultiUserMultiplier()": {
+      "ok": true,
+      "gas": 198539
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStopStreamRevert()": {
+      "ok": true,
+      "gas": 68842
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStopStreamSingleUser()": {
+      "ok": true,
+      "gas": 99937
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStreamMultiUser()": {
+      "ok": true,
+      "gas": 165492
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStreamMultiUserMultiplier()": {
+      "ok": true,
+      "gas": 165501
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStreamSingUserMultiDrip()": {
+      "ok": true,
+      "gas": 181307
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStreamSingleUser()": {
+      "ok": true,
+      "gas": 71862
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testStreamSingleUserMultiplier()": {
+      "ok": true,
+      "gas": 71950
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testTransferFromDrippingUserToDrippingUser()": {
+      "ok": true,
+      "gas": 158076
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testTransferFromDrippingUserToDrippingUserMultiplier()": {
+      "ok": true,
+      "gas": 157977
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testTransferFromDrippingUserToNonDrippingUser()": {
+      "ok": true,
+      "gas": 130319
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testTransferFromDrippingUserToNonDrippingUserMultiplier()": {
+      "ok": true,
+      "gas": 130221
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testTransferFromNonDrippingUserToDrippingUser()": {
+      "ok": true,
+      "gas": 154810
+    },
+    "test/GIGADRIP20.t.sol:GIGADRIP20Test::testTransferFromNonDrippingUserToDrippingUserMultiplier()": {
+      "ok": true,
+      "gas": 154732
+    }
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "cid": "0xBeans__DRIP20__GIGADRIP20",
+    "repo_id": "0xBeans__DRIP20",
+    "full_name": "0xBeans/DRIP20",
+    "commit": "fcba7f073acae6f599ef891a76ec09b8b5045e9d",
+    "contract": "GIGADRIP20",
+    "path": "src/GIGADRIP20.sol",
+    "lines": 149,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "GIGADRIP20Test",
+    "baseline_tests": 22,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "0xBeans__DRIP20__DRIP20",
+    "repo_id": "0xBeans__DRIP20",
+    "full_name": "0xBeans/DRIP20",
+    "commit": "fcba7f073acae6f599ef891a76ec09b8b5045e9d",
+    "contract": "DRIP20",
+    "path": "src/DRIP20.sol",
+    "lines": 130,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "DRIP20Test",
+    "baseline_tests": 16,
+    "include": "yes",
+    "list": 3
+  }
+]

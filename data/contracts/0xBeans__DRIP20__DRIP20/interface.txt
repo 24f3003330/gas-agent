@@ -1,0 +1,25 @@
+pragma solidity ^0.8.0;
+
+abstract contract DRIP20 {
+    error UserNotAccruing();
+    error UserAlreadyAccruing();
+    error ERC20_TransferToZeroAddress();
+    event Transfer(address indexed from, address indexed to, uint256 amount);
+    event Approval( address indexed owner, address indexed spender, uint256 amount );
+    string public name;   // public state variable (getter)
+    string public symbol;   // public state variable (getter)
+    uint8 public immutable decimals;   // public state variable (getter)
+    mapping(address => mapping(address => uint256)) public allowance;   // public state variable (getter)
+    uint256 public immutable emissionRatePerBlock;   // public state variable (getter)
+    constructor( string memory _name, string memory _symbol, uint8 _decimals, uint256 _emissionRatePerBlock );
+    function approve(address spender, uint256 amount) public virtual returns (bool);
+    function _transfer( address from, address to, uint256 amount ) internal virtual;
+    function transfer(address to, uint256 amount) public virtual returns (bool);
+    function transferFrom( address from, address to, uint256 amount ) public virtual returns (bool);
+    function balanceOf(address addr) public view returns (uint256);
+    function totalSupply() public view returns (uint256);
+    function _startDripping(address addr) internal virtual;
+    function _stopDripping(address addr) internal virtual;
+    function _mint(address to, uint256 amount) internal virtual;
+    function _burn(address from, uint256 amount) internal virtual;
+}
