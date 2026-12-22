@@ -1,9 +1,0 @@
-{
-  "repo_id": "outdoteth__granular-amm",
-  "full_name": "outdoteth/granular-amm",
-  "worker": "sodapop4848",
-  "status": "claimed",
-  "claimed_at": "2026-12-20T13:51:52Z",
-  "updated_at": "2026-12-20T13:56:52Z",
-  "note": "waiting for: generate (chatgpt_web) x1, generate (gemini) x1, generate (claude_web) x1, optimize (chatgpt_web) x1, measure (gen-chatgpt_web) x1, optimize (gemini) x1, measure (gen-gemini) x1, optimize (claude_web) x1, measure (gen-claude_web) x1"
-}

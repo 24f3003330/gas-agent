@@ -1,9 +1,0 @@
-{
-  "repo_id": "userdarius__uniswapv3clone",
-  "full_name": "userdarius/uniswapv3clone",
-  "worker": "sodapop4848",
-  "status": "skipped",
-  "claimed_at": "2026-12-20T13:51:52Z",
-  "updated_at": "2026-12-20T13:57:13Z",
-  "note": "submodules failed: fatal: remote error: upload-pack: not our ref 3e27a707185621fc8dc86f2d3124bf88414351bb | fatal: Fetched in submodule path 'lib/forge-std', but it did not contain 3e27a707185621fc8dc"
-}
