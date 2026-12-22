@@ -1,0 +1,27 @@
+{
+  "cid": "ZeframLou__token-migrator__TokenMigrator",
+  "repo_id": "ZeframLou__token-migrator",
+  "contract": "TokenMigrator",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "fba7193c0f160a4e",
+  "lines": 49,
+  "measured_at": "2026-12-22 22:56:29",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 7,
+  "tests_passed": 3,
+  "fully_correct": false,
+  "test_gas": {
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_hasUnlock()": 65086,
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testCorrectness_createTokenMigrator(uint64)": 85691,
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_noUnlock()": 63419
+  },
+  "deploy_gas": 433903,
+  "deploy_size": 1807,
+  "functions": {},
+  "seconds": 3.4
+}

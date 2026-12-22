@@ -1,0 +1,37 @@
+{
+  "cid": "ZeframLou__token-migrator__TokenMigrator",
+  "repo_id": "ZeframLou__token-migrator",
+  "contract": "TokenMigrator",
+  "variant": "gen-chatgpt_app+opt-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "chatgpt_app",
+  "forge": "0.3.0",
+  "code_sha": "50ceb9d03869426c",
+  "lines": 55,
+  "measured_at": "2026-12-22 22:58:54",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 7,
+  "tests_passed": 7,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_noUnlock()": 63419,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testCorrectness_unlock(uint240)": 108127,
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_hasUnlock()": 65086,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testGas_migrate_noUnlock()": 115444,
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testCorrectness_createTokenMigrator(uint64)": 70919,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testCorrectness_migrate(uint240)": 127901,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testGas_migrate_hasUnlock()": 115412
+  },
+  "deploy_gas": 435211,
+  "deploy_size": 1813,
+  "functions": {
+    "migrate(uint256,address)": 107562,
+    "newToken()": 354,
+    "oldToken()": 332,
+    "unlock(address)": 21239,
+    "unlockTimestamp()": 377
+  },
+  "seconds": 3.8
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "ZeframLou__token-migrator__TokenMigrator",
+    "repo_id": "ZeframLou__token-migrator",
+    "full_name": "ZeframLou/token-migrator",
+    "commit": "f5947b38f0754804cc4f832d91c513eeb97116e7",
+    "contract": "TokenMigrator",
+    "path": "src/TokenMigrator.sol",
+    "lines": 67,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "TokenMigratorFactoryTest;TokenMigratorTest",
+    "baseline_tests": 7,
+    "include": "yes",
+    "list": 3
+  }
+]

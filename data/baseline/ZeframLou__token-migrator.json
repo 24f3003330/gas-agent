@@ -1,0 +1,34 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testCorrectness_migrate(uint240)": {
+      "ok": true,
+      "gas": 127957
+    },
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testCorrectness_unlock(uint240)": {
+      "ok": true,
+      "gas": 108237
+    },
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testGas_migrate_hasUnlock()": {
+      "ok": true,
+      "gas": 115468
+    },
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testGas_migrate_noUnlock()": {
+      "ok": true,
+      "gas": 115500
+    },
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testCorrectness_createTokenMigrator(uint64)": {
+      "ok": true,
+      "gas": 70919
+    },
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_hasUnlock()": {
+      "ok": true,
+      "gas": 65086
+    },
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_noUnlock()": {
+      "ok": true,
+      "gas": 63419
+    }
+  }
+}

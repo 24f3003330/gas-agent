@@ -1,0 +1,17 @@
+pragma solidity ^0.8.11;
+import {Clone} from "@clones/Clone.sol";
+import {ERC20} from "solmate/tokens/ERC20.sol";
+import {SafeTransferLib} from "solmate/utils/SafeTransferLib.sol";
+import {IERC20Migrateable} from "./interfaces/IERC20Migrateable.sol";
+
+contract TokenMigrator is Clone {
+    using SafeTransferLib for ERC20;
+    error Error_BeforeUnlockTimestamp();
+    error Error_AfterUnlockTimestamp();
+    mapping(address => uint256) public lockedOldTokenBalance;   // public state variable (getter)
+    function oldToken() public pure returns (ERC20 _oldToken);
+    function newToken() public pure returns (IERC20Migrateable _newToken);
+    function unlockTimestamp() public pure returns (uint64 _unlockTimestamp);
+    function migrate(uint256 oldTokenAmount, address recipient) external returns (uint256 newTokenAmount);
+    function unlock(address recipient) external returns (uint256 oldTokenAmount);
+}

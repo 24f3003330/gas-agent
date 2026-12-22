@@ -1,0 +1,37 @@
+{
+  "cid": "ZeframLou__token-migrator__TokenMigrator",
+  "repo_id": "ZeframLou__token-migrator",
+  "contract": "TokenMigrator",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "b7836825b02f4f8b",
+  "lines": 46,
+  "measured_at": "2026-12-22 22:56:20",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 7,
+  "tests_passed": 7,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_noUnlock()": 63419,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testCorrectness_unlock(uint240)": 108219,
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testGas_createTokenMigrator_hasUnlock()": 65086,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testGas_migrate_noUnlock()": 115506,
+    "src/test/TokenMigratorFactory.t.sol:TokenMigratorFactoryTest::testCorrectness_createTokenMigrator(uint64)": 70919,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testCorrectness_migrate(uint240)": 127963,
+    "src/test/TokenMigrator.t.sol:TokenMigratorTest::testGas_migrate_hasUnlock()": 115474
+  },
+  "deploy_gas": 427222,
+  "deploy_size": 1776,
+  "functions": {
+    "migrate(uint256,address)": 107624,
+    "newToken()": 354,
+    "oldToken()": 332,
+    "unlock(address)": 21294,
+    "unlockTimestamp()": 377
+  },
+  "seconds": 4.0
+}
