@@ -4,9 +4,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .common import Config, log, read_json, write_json
+from .common import LIST_VERSION, Config, log, read_json, run, write_json
 from .filter_repos import clone
-from .solidity import declarations, count_lines, forge_paths, test_contracts_in, interface_skeleton
+from .solidity import (declarations, count_lines, forge_paths, test_contracts_in, interface_skeleton,
+                       is_inherited)
 
 FIELDS = ["cid", "repo_id", "full_name", "commit", "contract", "path", "lines",
           "test_files", "test_contracts", "baseline_tests", "include"]
@@ -74,14 +75,63 @@ def pick_for_repo(cfg: Config, repo: dict) -> list[dict]:
     return chosen
 
 
+def pick_from_list(cfg: Config, repo: dict, listed: list[dict]) -> list[dict]:
+    """The contracts the verified list names for this repo. Contracts picked by an older version of
+    the agent stay too if a model has already answered for them, so no finished work is lost."""
+    dest = cfg.repo_dir(repo["repo_id"])
+    ok, reason = clone(cfg, repo["url"] + ".git", dest, repo["commit"])
+    if not ok:
+        log(f"  cannot clone: {reason}")
+        return []
+    dest = cfg.project_dir(repo["repo_id"])
+    baseline = read_json(cfg.data / "baseline" / f"{repo['repo_id']}.json", {"tests": {}})
+    passing: dict[str, int] = {}
+    for tid, v in baseline["tests"].items():
+        if v["ok"]:
+            suite = tid.split("::")[0].rpartition(":")[2]
+            passing[suite] = passing.get(suite, 0) + 1
+    names = run(["git", "ls-files", "*.sol"], cwd=dest)[1].splitlines()
+    files = [dest / n for n in names if (dest / n).is_file()]
+    before = {r["cid"]: r for r in read_json(cfg.picked_json(repo["repo_id"]), [])}
+    rows = []
+    for c in listed:
+        d = cfg.contract_dir(c["cid"])
+        answered = any((d / "gen").glob("*")) if (d / "gen").exists() else False
+        old = before.pop(c["cid"], None)
+        internals = c["kind"] != "contract" or is_inherited(c["contract"], [f for f in files if f != dest / c["path"]])
+        if answered:  # keep the prompts these answers came from
+            internals = bool(old) and old.get("internals") == "yes"
+        else:
+            src = (dest / c["path"]).read_text(encoding="utf-8")
+            (d / "original.sol").write_text(src, encoding="utf-8")
+            skeleton, f = interface_skeleton(src, c["contract"], internals), d / "interface.txt"
+            asked_before = bool(old) and old.get("internals", "no") == ("yes" if internals else "no")
+            if not asked_before or not f.exists() or f.read_text(encoding="utf-8") != skeleton:
+                f.write_text(skeleton, encoding="utf-8")
+                (d / "spec.md").unlink(missing_ok=True)  # written for a different prompt
+        rows.append({
+            "cid": c["cid"], "repo_id": repo["repo_id"], "full_name": repo["full_name"], "commit": repo["commit"],
+            "contract": c["contract"], "path": c["path"], "lines": int(c["lines"]), "kind": c["kind"],
+            "internals": "yes" if internals else "no", "test_contracts": c["test_contracts"],
+            "baseline_tests": sum(passing.get(s, 0) for s in c["test_contracts"].split(";")),
+            "include": "yes", "list": LIST_VERSION})
+    for r in before.values():
+        gen = cfg.contract_dir(r["cid"]) / "gen"
+        if gen.exists() and any(gen.glob("*")):
+            rows.append({**r, "list": LIST_VERSION})
+    return rows
+
+
 def pick(cfg: Config, only: set[str] | None = None) -> None:
     repos = [r for r in cfg.all_repos() if r["status"] == "ok" and r.get("include", "yes") == "yes"
              and (only is None or r["repo_id"] in only)]
     for r in repos:
-        if cfg.picked_json(r["repo_id"]).exists():
+        listed = cfg.list_contracts(r["repo_id"])
+        old = read_json(cfg.picked_json(r["repo_id"]))
+        if old is not None and (not listed or (old and all(c.get("list") == LIST_VERSION for c in old))):
             continue
         log(f"picking from {r['full_name']} ...")
-        chosen = pick_for_repo(cfg, r)
+        chosen = pick_from_list(cfg, r, listed) if listed else pick_for_repo(cfg, r)
         for c in chosen:
             c.pop("_score", None)
             log(f"  -> {c['contract']} ({c['lines']} lines, {c['baseline_tests']} tests)")

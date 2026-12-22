@@ -11,7 +11,7 @@ Cover:
 3. For every public/external function and the constructor: what it does, who may call it,
    every condition that makes it revert (quote exact revert strings and custom error names),
    state changes, events emitted (with arguments), return values, and edge cases.
-4. Math details: rounding direction, overflow expectations, fees, decimals.
+{extra}4. Math details: rounding direction, overflow expectations, fees, decimals.
 5. How it interacts with other contracts it imports or calls.
 
 Rules: do NOT include Solidity code or pseudo-code. Do not mention gas or optimization.
@@ -36,7 +36,7 @@ Hard requirements (the project's existing test-suite will be run against your fi
 ```solidity
 {skeleton}
 ```
-- Revert with exactly the error names / revert strings the specification lists.
+{extra}- Revert with exactly the error names / revert strings the specification lists.
 - How you implement the logic internally is up to you. Write production-quality code.
 
 Specification:
@@ -53,7 +53,7 @@ Hard requirements (the project's existing test-suite will be run against your fi
 - Keep the same pragma line, imports, contract name, inheritance, constructor parameters,
   public/external function signatures, public state variables (getters), events, errors,
   structs and enums.
-- Do not use inline assembly unless it is clearly safe.
+{extra}- Do not use inline assembly unless it is clearly safe.
 
 Contract `{name}`:
 ```solidity
@@ -61,3 +61,18 @@ Contract `{name}`:
 ```
 
 Reply with the full optimized file in a single ```solidity code block and nothing else."""
+
+
+# Added only for libraries, abstract contracts and contracts that others inherit from ("" otherwise).
+SPEC_INTERNALS = """   Do the same for every internal function and modifier, and name the internal state
+   variables, because other contracts in the project use them.
+"""
+
+GENERATE_INTERNALS = """- Other contracts in the project inherit from or call into this code, so also keep the internal
+  functions, modifiers and internal state variables shown above, with the same names, parameters
+  and `virtual`/`override` keywords, and keep it a `{kind}`.
+"""
+
+OPTIMIZE_INTERNALS = """- Other contracts in the project inherit from or call into this code, so also keep all internal
+  functions, modifiers and internal state variables, with the same names and signatures.
+"""

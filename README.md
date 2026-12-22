@@ -9,18 +9,20 @@ this git repository: everyone claims the next repos from a shared list and pushe
 
 ```
 python agent.py check             # tools and keys
-python agent.py build-list        # one person, once: shared master list of repos
 python agent.py dryrun            # test the pipeline with no API use
 python agent.py run --n 10        # claim the next 10 repos, process, push results
 python agent.py paste chatgpt_web # copy-paste prompts for the free chat websites (also claude_web)
 python agent.py team              # team progress
-python agent.py report            # combined tables + charts -> reports/
+python agent.py report            # one Excel file (reports/study-report.xlsx) + CSV tables and charts
 python agent.py release           # give your unfinished repos back
 ```
 
+**Foundry 0.3.0 is required** (the agent checks). Node.js is optional (15 repos need it). The 135 repos and 235 contracts in `list/` were each built and tested.
+
 Layout:
+- `list/` the verified repos and contracts the agent works through
 - `agent.py` command line, `config.toml` all settings (shared by the team)
 - `gasagent/` code: `collect.py`, `filter_repos.py`, `pick.py`, `llm.py`, `paste.py`, `prompts.py`,
-  `generate.py`, `measure.py`, `queue.py`, `report.py`, `solidity.py`
-- `data/` shared: master list, claims, per-repo and per-contract results (committed by the agent)
+  `generate.py`, `measure.py`, `queue.py`, `report.py`, `workbook.py`, `solidity.py`
+- `data/` shared: claims, per-repo and per-contract results (committed by the agent)
 - `work/` cloned repos, `cache/` LLM answers, `reports/` combined tables: local only

@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 from .common import Config, log, read_json, write_json
-from .filter_repos import clone
+from .filter_repos import clone, install_deps
 from .generate import contracts
 from .solidity import count_lines, forge_gas_report, forge_test
 
@@ -47,6 +47,13 @@ def measure_contract(cfg: Config, row: dict, force: bool = False) -> int:
     if not ok:
         log(f"  cannot clone {row['full_name']}: {reason}")
         return 0
+    listed = cfg.list_repo(row["repo_id"])
+    if listed:  # the work folder may have been deleted since the packages were installed
+        reason = install_deps(cfg, repo, listed)
+        if reason:
+            log(f"  {row['full_name']}: {reason}")
+            return 0
+        repo = cfg.project_dir(row["repo_id"])
     target = repo / row["path"]
     original = (d / "original.sol").read_text(encoding="utf-8")
     suites = [s for s in row["test_contracts"].split(";") if s]
@@ -59,7 +66,8 @@ def measure_contract(cfg: Config, row: dict, force: bool = False) -> int:
         source, optimizer = split_variant(variant)
         code = path.read_text(encoding="utf-8") if path.suffix == ".sol" else ""
         old = read_json(mfile)
-        if old and not force and old.get("code_sha") == _sha(code):
+        if old and not force and old.get("code_sha") == _sha(code) \
+                and (old.get("forge") == cfg.forge_version() or not row.get("list")):
             if variant == "human":
                 human_scope = set(old.get("scope", []))
             continue
@@ -68,7 +76,7 @@ def measure_contract(cfg: Config, row: dict, force: bool = False) -> int:
             return done
         rec = {"cid": row["cid"], "repo_id": row["repo_id"], "contract": row["contract"],
                "variant": variant, "source": source, "optimizer": optimizer,
-               "code_sha": _sha(code), "lines": count_lines(code) if code else 0,
+               "forge": cfg.forge_version(), "code_sha": _sha(code), "lines": count_lines(code) if code else 0,
                "measured_at": time.strftime("%Y-%m-%d %H:%M:%S")}
         if not code:
             rec.update(status="no_code", compiled=False, tests_total=len(human_scope or []),

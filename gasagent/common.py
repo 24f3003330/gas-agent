@@ -13,6 +13,8 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+LIST_VERSION = 3            # raise this when list/ changes, so finished repos get refreshed
+FOUNDRY_VERSION = "0.3.0"   # Foundry 1.x removed testFail* tests, which many 2022 repos use
 
 
 def log(msg: str) -> None:
@@ -48,6 +50,28 @@ class Config:
 
     def __getitem__(self, key):
         return self.raw[key]
+
+    # ---- the verified list that ships with the agent (list/repos.csv, list/contracts.csv)
+    @property
+    def use_list(self) -> bool:
+        return bool(self.raw.get("list", {}).get("use_verified_list", True))
+
+    def list_repos(self) -> list[dict]:
+        return read_csv(self.path.parent / "list" / "repos.csv") if self.use_list else []
+
+    def list_contracts(self, repo_id: str | None = None) -> list[dict]:
+        if not self.use_list:
+            return []
+        rows = read_csv(self.path.parent / "list" / "contracts.csv")
+        return [r for r in rows if repo_id is None or r["repo_id"] == repo_id]
+
+    def list_repo(self, repo_id: str) -> dict:
+        """The list row of one repo ({} if it is not on the list)."""
+        return next((r for r in self.list_repos() if r["repo_id"] == repo_id), {})
+
+    def project_dir(self, repo_id: str) -> Path:
+        """Folder with foundry.toml: the clone itself, or a folder inside it."""
+        return self.repo_dir(repo_id) / (self.list_repo(repo_id).get("subdir") or "")
 
     # ---- shared files (tracked in git; every repo has its own files, so people never collide)
     @property
@@ -98,13 +122,29 @@ class Config:
         exe = self["foundry"]["forge"]
         found = shutil.which(exe)
         if not found:
-            home = Path.home() / ".foundry" / "bin"
-            for name in ("forge.exe", "forge"):
-                if (home / name).exists():
-                    return str(home / name)
+            for folder in (Path("C:/foundry/bin"), Path.home() / ".foundry" / "bin"):
+                for name in ("forge.exe", "forge"):
+                    if (folder / name).exists():
+                        return str(folder / name)
             sys.exit("ERROR: 'forge' not found. Install Foundry (see GUIDE.md step 3) "
                      "or set [foundry] forge = full path in config.toml")
         return found
+
+    def forge_version(self) -> str:
+        """Version number of the installed forge, e.g. '0.3.0'."""
+        if not getattr(self, "_forge_version", None):
+            out = run([self.forge(), "--version"], timeout=60)[1]
+            m = re.search(r"\d+\.\d+\.\d+", out)
+            self._forge_version = m.group(0) if m else "unknown"
+        return self._forge_version
+
+    def require_forge(self) -> None:
+        """Stop if this is not the Foundry version the whole team must use."""
+        want = self["foundry"].get("version", FOUNDRY_VERSION)
+        have = self.forge_version()
+        if want and have != want:
+            sys.exit(f"ERROR: this study needs Foundry {want}, but {self.forge()} is version {have}.\n"
+                     f"Install {want} (see step 1c of the guide), open a new window, and run this again.")
 
     def forge_env(self) -> dict:
         env = dict(os.environ)
@@ -113,6 +153,8 @@ class Config:
         env["FOUNDRY_FUZZ_RUNS"] = str(f["fuzz_runs"])
         env["FOUNDRY_INVARIANT_RUNS"] = str(f["invariant_runs"])
         env.pop("ETH_RPC_URL", None)  # never fork mainnet by accident
+        env["FOUNDRY_FFI"] = "false"            # tests must not run programs on your computer
+        env["FOUNDRY_DENY_WARNINGS"] = "false"  # a compiler warning is not a failure
         env["NO_COLOR"] = "1"
         return env
 

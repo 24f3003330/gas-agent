@@ -2,18 +2,18 @@
 
 TEAM USE (the normal way, see GUIDE.md):
     python agent.py check                 check tools and API keys
-    python agent.py build-list            ONE person, once: find the repos, save the shared master list
     python agent.py run --n 10            claim the next 10 free repos, process them, push the results
     python agent.py paste chatgpt_web     paste prompts/answers for the free chat websites
     python agent.py paste claude_web
     python agent.py run                   continue your unfinished repos (after pasting)
     python agent.py team                  who is doing what, how far the list is
-    python agent.py report                combine everyone's results -> reports/ (tables + charts)
+    python agent.py report                combine everyone's results -> reports/study-report.xlsx (+ CSV, charts)
     python agent.py release               give your unfinished repos back to the team
 
 TESTING:
     python agent.py dryrun                whole pipeline on 3 repos with a fake model (no API use)
     python agent.py ping                  send one tiny request to each API model
+    python agent.py models [gemini]       list the model names your key can use
 
 SINGLE STAGES on all repos (mostly for debugging):
     collect, filter, pick, spec, generate, measure, optimize, all
@@ -48,10 +48,18 @@ def cmd_check(cfg: Config) -> None:
         if exe:
             code, out, _ = run([exe] + args, timeout=60)
             print(f"[ok]   {tool}: {out.strip().splitlines()[0] if out.strip() else exe}")
+            if tool != "git":
+                try:
+                    cfg.require_forge()
+                except SystemExit as e:
+                    print(f"[FAIL] {e}"); ok = False
         else:
             print(f"[FAIL] {tool} not found"); ok = False
-    print(f"[{'ok' if os.environ.get('GITHUB_TOKEN') else 'WARN'}]   GITHUB_TOKEN "
-          f"{'set' if os.environ.get('GITHUB_TOKEN') else 'missing (needed for collect)'}")
+    if not cfg.use_list:
+        print(f"[{'ok' if os.environ.get('GITHUB_TOKEN') else 'WARN'}]   GITHUB_TOKEN "
+              f"{'set' if os.environ.get('GITHUB_TOKEN') else 'missing (needed for collect)'}")
+    if cfg.use_list:
+        print(f"[ok]   verified list: {len(cfg.list_repos())} repos, {len(cfg.list_contracts())} contracts")
     llm = LLM(cfg)
     names = sorted(set(cfg["llm"]["generators"]) | set(cfg["llm"]["optimizers"]) | {cfg["llm"]["spec_writer"]})
     for n in names:
@@ -80,16 +88,45 @@ def cmd_ping(cfg: Config) -> None:
             print(f"[FAIL] {p.name:<11} {str(e)[:200]}")
 
 
+def cmd_models(cfg: Config, name: str | None) -> None:
+    """List the model IDs your key can use, straight from each provider."""
+    import requests
+    from gasagent.llm import LLM
+    llm = LLM(cfg)
+    names = [name] if name else sorted({cfg["llm"]["spec_writer"], *cfg["llm"]["generators"], *cfg["llm"]["optimizers"]})
+    for n in names:
+        p = llm.get(n)
+        if p.kind != "openai":
+            print(f"{n}: {p.kind} provider, nothing to list")
+            continue
+        ok, why = p.available()
+        if not ok:
+            print(f"{n}: {why}")
+            continue
+        try:
+            r = requests.get(f"{p.base_url}/models", headers={"Authorization": f"Bearer {p.api_key()}"}, timeout=30)
+            ids = sorted(m.get("id", "").replace("models/", "") for m in r.json().get("data", []))
+        except Exception as e:  # noqa: BLE001
+            print(f"{n}: could not list models ({e})")
+            continue
+        print(f"{n} (configured: {p.model}) {'OK' if p.model in ids else 'NOT AVAILABLE to your key'}")
+        for i in ids:
+            print(f"    {i}")
+
+
 def dry_run_config(cfg: Config, n: int) -> tuple[Config, set[str]]:
     """Separate data folder, fake 'echo' model for every LLM step, first n repos that build."""
     from gasagent.filter_repos import filter_one, queue_list
+    cfg.require_forge()
     main_list = cfg.candidates_csv
-    if not main_list.exists():
+    if not cfg.use_list and not main_list.exists():
         sys.exit("dryrun needs the master list first: python agent.py build-list (or git pull)")
     cfg.data = cfg.data.parent / (cfg.data.name + "_dryrun")
     cfg.data.mkdir(exist_ok=True)
     cfg.reports_dir = cfg.path.parent / "reports_dryrun"
-    shutil.copy(main_list, cfg.candidates_csv)
+    cfg.test_note = "TEST RUN (dry run with a fake model that copies the human code). These are not study results."
+    if not cfg.use_list:
+        shutil.copy(main_list, cfg.candidates_csv)
     cfg.raw["llm"].update(spec_writer="echo", generators=["echo"], optimizers=["echo"])
     ok = set()
     for c in queue_list(cfg):
@@ -102,7 +139,7 @@ def dry_run_config(cfg: Config, n: int) -> tuple[Config, set[str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "ping", "build-list", "run", "team", "release", "paste",
+    ap.add_argument("command", choices=["check", "ping", "models", "build-list", "run", "team", "release", "paste",
                                         "report", "dryrun", "collect", "filter", "pick", "spec", "generate",
                                         "measure", "optimize", "all", "status"])
     ap.add_argument("target", nargs="?", help="paste: which copy-paste provider (e.g. chatgpt_web)")
@@ -125,6 +162,8 @@ def main() -> None:
         return cmd_check(cfg)
     if c == "ping":
         return cmd_ping(cfg)
+    if c == "models":
+        return cmd_models(cfg, a.target)
     if c in ("team", "status"):
         from gasagent.queue import queue_status
         return queue_status(cfg)
@@ -135,6 +174,10 @@ def main() -> None:
     if c == "release":
         from gasagent.queue import release
         return release(cfg)
+    if c in ("build-list", "collect") and cfg.use_list:
+        return log("Not needed: the agent already comes with a verified list of repos (list/repos.csv).")
+    if c in ("filter", "measure", "all"):
+        cfg.require_forge()
     if c == "build-list":
         from gasagent.queue import commit_and_push, ensure_repo, sync
         ensure_repo(cfg)
@@ -163,9 +206,9 @@ def main() -> None:
         measure.measure(cfg, only=only); generate.optimize(cfg, only=only); measure.measure(cfg, only=only)
         report.report(cfg)
         return
-    if c == "collect" or (c == "all" and not cfg.candidates_csv.exists()):
+    if c == "collect" or (c == "all" and not cfg.use_list and not cfg.candidates_csv.exists()):
         collect.collect(cfg)
-    elif c == "all":
+    elif c == "all" and not cfg.use_list:
         log("candidates.csv exists, skipping the GitHub search (run 'python agent.py collect' to search more)")
     if c in ("filter", "all"):
         filter_repos.filter_repos(cfg)

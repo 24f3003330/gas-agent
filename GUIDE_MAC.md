@@ -4,11 +4,11 @@
 
 This agent runs the whole study, shared by a team of up to 4 (or more) people:
 
-1. **build-list** (one person, once): searches GitHub for Solidity repos created before the AI coding era. For each one it takes the **last commit before 30 Nov 2022** (ChatGPT's release), so the human code was written without AI help, and keeps the repos that already used Foundry and had tests at that commit. This master list is shared.
+1. **The list comes with the agent.** `list/repos.csv` has 135 repos and `list/contracts.csv` has 235 contracts. Each repo was created before ChatGPT's release and is pinned to its **last commit before 30 Nov 2022**. Every one was built and passed all its own tests on Foundry 0.3.0, and those tests fail when the listed contracts are broken on purpose. Every contract uses Solidity 0.8, states an MIT, Apache or GPL-family licence, has at most 10% assembly and imports at most 3 external libraries.
 2. **run --n 10** (everyone, any time): claims the next 10 repos nobody has taken, and for each one:
    - builds it at the pinned commit and runs its tests,
-   - picks up to 4 core contracts (the ones its tests use most),
-   - has a neutral model (Llama on Groq, not one of the compared models) write a plain-English spec of each contract (no code),
+   - takes the contracts named in the list (up to 4 per repo),
+   - has a separate model (gpt-oss-120b on Groq, not one of the three compared models) write a plain-English spec of each contract (no code),
    - has **ChatGPT, Gemini and Claude** rewrite each contract from that spec,
    - puts each version into the repo, runs the repo's own tests, and records gas (deployment and per test) plus pass/fail,
    - has each model optimize the human code and its own code, and measures again,
@@ -27,7 +27,7 @@ Every stage saves its work as it goes. If it stops (rate limit, crash, laptop cl
 | **ChatGPT** | OpenAI's API has **no free tier**. Two options: the API with a small prepaid balance (about $1 to $3 for the whole study with `gpt-6-luna`), or **free copy-paste** through chatgpt.com. |
 | **Claude** | Anthropic's API has **no free tier**. Two options: the API with a small prepaid balance (about $1 to $3 for the whole study with `claude-haiku-5-5`), or **free copy-paste** through claude.ai. |
 
-**This setup uses the free copy-paste mode by default** (see "Free option: copy-paste mode" below), so the whole study costs nothing. The prices are estimates (about 360 requests per model for 120 contracts); you can set a spending limit in both consoles so it can never cost more than you allow.
+**This setup uses the free copy-paste mode by default** (see "Free option: copy-paste mode" below), so the whole study costs nothing. The prices are estimates (about 700 requests per model for 235 contracts); you can set a spending limit in both consoles so it can never cost more than you allow.
 
 ---
 
@@ -51,26 +51,32 @@ python3 --version
 ```
 (Python from Homebrew also works: `brew install python@3.12`.)
 
-### 1c. Foundry (forge)
+### 1c. Foundry 0.3.0 (forge)
+
+**Everyone must use version 0.3.0.** Newer versions (1.x) dropped a kind of test that many 2022 repos use, so their tests fail. The agent refuses to run with any other version.
+
 ```bash
 curl -L https://foundry.paradigm.xyz | bash
 ```
 Close Terminal, open it again, and run:
 ```bash
-foundryup
+foundryup --install 0.3.0
 ```
-Check it:
+Check that this shows `0.3.0`:
 ```bash
 forge --version
 ```
-If `forge` is "command not found", run `source ~/.zshenv` (or open a new Terminal window). If it still isn't found, open `config.toml` and set
-`forge = "/Users/YOUR_NAME/.foundry/bin/forge"`.
+If `forge` is "command not found", run `source ~/.zshenv` (or open a new Terminal window).
+
+### 1d. Node.js (optional)
+
+15 of the 135 repos also need packages from npm. If you want the agent to give you those repos too, install the **LTS** version of Node.js from https://nodejs.org with the default options, open a new window, and check that `npm --version` prints a number. Without Node.js the agent simply leaves those repos for teammates who have it. At least one person in the team should install it.
 
 ---
 
 ## Step 2. Set up the shared team repository
 
-The 4 of you share one **private GitHub repository**. It holds the agent, the master list of repos, who is working on which repo, and everyone's results. Each person works on their own PC; the agent pulls and pushes to this repository automatically, so nobody works on the same repo twice and all results end up in one place. Nothing else (no website, no server) is needed.
+The 4 of you share one **private GitHub repository**. It holds the agent, the list of repos, who is working on which repo, and everyone's results. Each person works on their own PC; the agent pulls and pushes to this repository automatically, so nobody works on the same repo twice and all results end up in one place. Nothing else (no website, no server) is needed.
 
 ### 2a. Akhila, once: create the repository
 
@@ -111,6 +117,29 @@ pip install -r requirements.txt
 ```
 **Every time** you open a new Terminal window later, run `cd ~/research/gas-study` and `source .venv/bin/activate` first. (Inside the activated environment, `python` means Python 3.)
 
+### 2c. Already have a team repository from an earlier version? Update it like this
+
+Your results, claims, keys and settings are kept.
+
+1. Everyone: if you have pasted answers, run `python agent.py run` once first, so they are saved.
+2. Everyone: install Foundry 0.3.0 (step 1c).
+3. **One person**: download `gas-agent-update.zip` from the project files, then run the lines below. They replace the agent's code and guides. The zip has no `config.toml`, `.env` or `data/`, so those stay as they are.
+   ```bash
+   cd ~/research/gas-study
+   git pull
+   unzip -o ~/Downloads/gas-agent-update.zip -d .
+   git add agent.py gasagent list requirements.txt README.md GUIDE.md GUIDE_MAC.md
+   git commit -m "agent uses the verified list"
+   git push
+   ```
+4. Everyone else: `git pull`.
+5. Everyone: run `source .venv/bin/activate` and then `pip install -r requirements.txt` once. The Excel report needs one new package (openpyxl).
+
+What happens to earlier work:
+- Repos that were skipped before but are on the list become free again.
+- Your finished repos that are on the list are checked again on your next `run`, and measured again if they were not measured with Foundry 0.3.0. The AI code you already collected is reused, so you don't paste it again. Listed contracts that were not covered before are added.
+- Repos that are not on the list are no longer handed out. Their results stay in `results.csv` with `on_list = no`, and are left out of the summary and charts.
+
 ---
 
 ## Step 3. Get your own free API keys (everyone, about 15 minutes)
@@ -126,7 +155,7 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 
 | Key | Where to get it | Notes |
 |---|---|---|
-| `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Free. Only needed by the one person who runs `build-list` (Step 4). Fine-grained token with "Public repositories (read-only)". |
+| `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Not needed. Only used if you switch the list off and search GitHub yourself. |
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey | Free tier. |
 | `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Used for the specs. |
 | `OPENAI_API_KEY` | https://platform.openai.com/api-keys | Optional: only if you switch ChatGPT to the paid API. |
@@ -138,14 +167,14 @@ python agent.py check
 python agent.py ping
 ```
 `check` shows which tools and keys were found. `ping` sends one tiny message to each API model (Gemini and Groq; the copy-paste models are skipped).
-If a model answers **"model not found"**, open `config.toml`, find that `[providers.xxx]` block and change `model = ...` to a model listed on the provider's website. Model names change every few months.
+If a model answers **"model not found"**, run `python agent.py models gemini` (or `groq`) to list the model names your key can use, then change `model = ...` in that `[providers.xxx]` block of `config.toml`. Model names change every few months. Decide on a change together, because everyone should use the same models.
 
 ### Which model versions are used
 
 | Name in results | Default model | Why |
 |---|---|---|
 | `chatgpt_web` (default) | whatever chatgpt.com's free plan uses that day | Free. Write down the model name shown in the chat. |
-| `gemini` | `gemini-2.5-flash` | Best model on Gemini's free tier |
+| `gemini` | `gemini-3.5-flash-lite` | The model Google offers new free-tier users (try `gemini-3.5-flash` if your key has it) |
 | `claude_web` (default) | whatever claude.ai's free plan uses that day | Free. Write down the model name shown in the chat. |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |
 | `claude` (paid option) | `claude-haiku-5-5` (Anthropic API) | Anthropic's cheapest current model, same price as gpt-6-luna |
@@ -171,36 +200,30 @@ ChatGPT and Claude are used through their free chat websites. This is already se
    It first asks which model the website says it is using (this is saved with every answer for your paper). Then it puts a prompt on your clipboard. Open a **new chat** at chatgpt.com, press Cmd+V, wait for the full answer, click the answer's Copy button, and press Enter in Terminal. Repeat. Do the same with `python agent.py paste claude_web` at claude.ai.
 4. Run `python agent.py run` again; it picks up the pasted answers.
 
-Be aware: this is about 360 pastes per model (roughly 4 to 6 hours each, spread over several days because the free chat plans have daily message limits). The free websites also choose the model version themselves and can't be set to a temperature, so note the date and the model shown in the chat for your paper. Always start a new chat for each prompt so earlier answers don't influence the next one.
+Be aware: this is about 700 pastes per model for the whole team (about 180 per person, spread over several days because the free chat plans have daily message limits). The free websites also choose the model version themselves and can't be set to a temperature, so note the date and the model shown in the chat for your paper. Always start a new chat for each prompt so earlier answers don't influence the next one.
 
 A free middle ground for ChatGPT: `gptoss` in `config.toml` is OpenAI's open-weight model gpt-oss-120b on Groq's free tier. It is made by OpenAI but it is not ChatGPT, so only use it if your supervisor accepts that.
 
 ---
 
-## Step 4. Build the master list of repos (ONE person, once, about 1 to 2 hours)
+## Step 4. The list of repos (nothing to do)
 
-Only one person (say Akhila) does this:
-```bash
-python agent.py build-list
-```
-It searches GitHub for Solidity repos created between June 2021 and the cutoff. For each one it finds the last commit before 30 Nov 2022 and checks that the repo already had `foundry.toml` and a `test/` folder at that commit (2 API calls per repo, GitHub allows about 2,500 repos an hour). The list, with each pinned commit and its date, is saved to `data/queue/repos.csv` and pushed to the team repository. If it stops, run it again; it continues where it left off.
+The list ships with the agent in the `list/` folder, so nobody needs to run `build-list` any more. It is in a fixed random order, so working through it from the top gives a random sample.
 
-The list is in a fixed random order (seed in `config.toml`), so working through it from the top gives a random sample.
+Some listed contracts are **libraries** or **abstract contracts**, which cannot be deployed on their own. They have no deployment gas of their own, so that column is empty for them; their execution gas is measured like any other. A few normal contracts also have an empty deployment gas, because Foundry does not report it for them.
 
-Building and testing each repo happens later, while you work through the list (Step 6). Repos that don't build or have no usable contract are marked `skipped` with the reason.
-
-Foundry only came out in December 2021, so expect roughly 300 to 500 usable programs (up to 4 contracts per repo). To find more later, lower `min_stars` or move `created_from` earlier in `config.toml` and run `build-list` again. Hardhat/Truffle repos are the next step after that.
+To go beyond this list later (for example with Hardhat or Truffle repos), set `use_verified_list = false` under `[list]` in `config.toml` and run `python agent.py build-list`.
 
 ---
 
 ## Step 5. Dry run (recommended, 5 minutes, uses no API quota)
 
-Everyone should do this once after `git pull` has brought in the master list. It checks the full pipeline on the first 3 buildable repos with a fake model that returns the human code unchanged:
+Everyone should do this once. It checks the full pipeline on the first 3 buildable repos with a fake model that returns the human code unchanged:
 ```bash
 git pull
 python agent.py dryrun
 ```
-It writes into `data_dryrun/` and `reports_dryrun/` (not shared). Every gas difference in the printed table should be **0.0**. If yes, the measuring works on your machine.
+It writes into `data_dryrun/` and `reports_dryrun/` (not shared). The Excel report in there is marked TEST RUN on every sheet, so it can't be mistaken for real results. Every gas difference in the printed table should be **0.0** (or within 0.1). If yes, the measuring works on your machine.
 
 ---
 
@@ -212,7 +235,7 @@ python agent.py run --n 10
 This:
 1. pulls the latest state from the team repository,
 2. **claims the next 10 free repos** under your name (if two people claim at the same moment, git refuses one and the agent simply takes the next ones),
-3. for each repo: builds and tests it, picks up to 4 contracts, writes the specs (Groq), generates (Gemini automatically, ChatGPT/Claude as copy-paste prompts), measures gas, optimizes, measures again,
+3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates (Gemini automatically, ChatGPT/Claude as copy-paste prompts), measures gas, optimizes, measures again,
 4. pushes your results and the repo's status after every repo.
 
 Pick any `--n` you like. For the copy-paste models, the repos wait until you paste the answers:
@@ -229,10 +252,10 @@ python agent.py team
 ```
 Example:
 ```
-repos in the list: 1450
-  done: 37   skipped (don't build or no usable contract): 52   in progress: 18   not started: 1343
+repos in the list: 135
+  done: 37   skipped (don't build or no usable contract): 0   in progress: 18   not started: 80
 contracts picked so far: 96
-  Akhila           done: 12  claimed: 5  skipped: 14
+  Akhila           done: 12  claimed: 5
   ...
 ```
 
@@ -250,10 +273,13 @@ Anyone can make the combined tables and charts from everyone's pushed results:
 ```bash
 python agent.py report
 ```
-They go into `reports/` (on your PC only, made fresh each time):
+**The one file to present or share is `reports/study-report.xlsx`.** It holds everything below in one Excel workbook: a Summary sheet with the headline numbers, the three charts, a README sheet on how each number is measured, and the full tables (Groups, Results, Repos, Contracts). Close it in Excel before you run `report` again, because Windows locks open files.
+
+Everything goes into `reports/` (on your PC only, made fresh each time, so run `report` again after a `git pull` to get the newest numbers):
 
 | File | What is in it |
 |---|---|
+| `reports/study-report.xlsx` | Everything in one file, to present or share. |
 | `reports/repos.csv` | Every processed repo: pinned commit and date, build/test result, who worked on it, status. |
 | `reports/contracts.csv` | Every picked contract with its test count. |
 | `reports/results.csv` | One row per contract version: which model wrote it, which model optimized it, compiled yes/no, tests passed, deployment gas, execution gas, and % change vs the human code and vs the version before optimization. |
@@ -277,18 +303,18 @@ All prompts are in `gasagent/prompts.py`. Keep them fixed during the study and q
 
 ---
 
-## Time and cost (about 400 programs, shared by 4 people)
+## Time and cost (235 programs, shared by 4 people)
 
 Each program needs about 3 requests per compared model (generate, optimize the human code, optimize the model's own code; the last only when its version passed the tests), plus 1 spec.
 
-| Model | How | Total for ~400 programs | Per person (4 people) |
+| Model | How | Total for 235 programs | Per person (4 people) |
 |---|---|---|---|
-| Groq (specs) | automatic, free | ~400 requests | ~100, under a day |
-| Gemini | automatic, free (~240/day per key) | ~1,200 requests | ~300, about 2 days |
-| ChatGPT | copy-paste at chatgpt.com | ~1,200 pastes | ~300 pastes |
-| Claude | copy-paste at claude.ai | ~1,200 pastes | ~300 pastes |
+| Groq (specs) | automatic, free | ~235 requests | ~59, under a day |
+| Gemini | automatic, free (~240/day per key) | ~700 requests | ~180, about a day |
+| ChatGPT | copy-paste at chatgpt.com | ~700 pastes | ~180 pastes |
+| Claude | copy-paste at claude.ai | ~700 pastes | ~180 pastes |
 
-At about a minute per paste (most of it waiting for the answer), that is roughly **10 hours of pasting per person**, spread over a few weeks because the free chat plans limit how many messages you can send per day. Everything else runs by itself. Cost: **$0**.
+At about a minute per paste (most of it waiting for the answer), that is roughly **6 hours of pasting per person**, spread over a few weeks because the free chat plans limit how many messages you can send per day. Everything else runs by itself. Cost: **$0**.
 
 ---
 
@@ -297,15 +323,16 @@ At about a minute per paste (most of it waiting for the answer), that is roughly
 | Setting | Default | Meaning |
 |---|---|---|
 | `stale_hours` | 72 | After this long without progress, anyone can take over a claim. |
+| `use_verified_list` | true | Use the list that comes with the agent. The settings marked (*) only matter when this is false. |
+| `version` (Foundry) | `"0.3.0"` | The Foundry version everyone must have. |
 | `min_passing_tests` | 3 | Minimum passing tests for a repo to count. |
-| `per_repo` | 4 | Up to this many tested contracts per repo. |
-| `min_lines` / `max_lines` | 40 / 600 | Contract size range. |
-| `ai_cutoff` | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
-| `min_stars` | 3 | Lower it to find more pre-cutoff repos. |
+| `per_repo` (*) | 4 | Up to this many tested contracts per repo. |
+| `min_lines` / `max_lines` (*) | 40 / 600 | Contract size range. |
+| `ai_cutoff` (*) | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
+| `min_stars` (*) | 3 | Lower it to find more pre-cutoff repos. |
 | `generators` / `optimizers` | chatgpt, gemini, claude | Which models to compare. |
 | `optimize_ai` | `"self"` | `"all"` lets every model optimize every model's code (3 times more calls). |
 | `temperature` | 0.2 | Same for every model. |
-| `run_npm_install` | false | Set to true (and install Node.js) to also use repos that need npm packages. |
 
 To add another model (for example a local model through Ollama), add its key to `.env` and its name to `generators`; any OpenAI-compatible API works with a new `[providers.name]` block.
 
@@ -316,7 +343,8 @@ To add another model (for example a local model through Ollama), add its key to 
 | Problem | Fix |
 |---|---|
 | `'forge' not found` | Open a new Terminal, or set the full path in `config.toml`: `forge = "/Users/YOU/.foundry/bin/forge"` |
-| Many repos rejected with `needs npm packages` | Install Node.js LTS (`brew install node` or nodejs.org) and set `run_npm_install = true` |
+| `this study needs Foundry 0.3.0` | Do step 1c again, then open a new window. |
+| `needs Node.js` | Do step 1d, open a new window, and run again. |
 | `HTTP 401` / `403` from a model | The key in `.env` is wrong or expired |
 | Claude or ChatGPT says out of credit / quota | Add balance in the provider's console; finished work is kept |
 | `paste` doesn't copy anything | On a Mac the helper uses the built-in `pbcopy`/`pbpaste`. Make sure you clicked the chat's Copy button before pressing Enter. |

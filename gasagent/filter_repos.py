@@ -39,8 +39,40 @@ def clone(cfg: Config, url: str, dest: Path, commit: str = "") -> tuple[bool, st
     return True, ""
 
 
-def install_deps(cfg: Config, repo: Path) -> str:
+def has_npm() -> bool:
+    return bool(shutil.which("npm") and shutil.which("npx"))
+
+
+def install_packages(repo: Path, project: Path) -> str:
+    """Install the npm/yarn packages a listed repo needs, at the versions in its lock file."""
+    where = project if (project / "package.json").exists() else repo
+    marker = where / "node_modules" / ".gas-agent-ok"
+    if marker.exists():
+        return ""
+    if not has_npm():
+        return "needs Node.js, which is not installed on this computer (see the guide, step 1d)"
+    npm, npx = shutil.which("npm"), shutil.which("npx")
+    if (where / "yarn.lock").exists():
+        yarn = [npx, "--yes", "yarn@1.22.22", "install", "--ignore-scripts", "--ignore-engines", "--non-interactive"]
+        tries = [yarn + ["--frozen-lockfile"], yarn]
+    else:
+        flags = ["--ignore-scripts", "--no-audit", "--no-fund"]
+        tries = [[npm, "ci", *flags], [npm, "install", *flags]]
+    log("  installing packages (can take a few minutes) ...")
+    for cmd in tries:  # the second try is for lock files that are slightly out of date
+        code, out, err = run(cmd, cwd=where, timeout=1800)
+        if code == 0:
+            marker.parent.mkdir(exist_ok=True)
+            marker.write_text("ok", encoding="utf-8")
+            return ""
+    return "package install failed: " + first_error(err + "\n" + out)
+
+
+def install_deps(cfg: Config, repo: Path, listed: dict | None = None) -> str:
     """Return '' if OK, else a reason the repo cannot be built."""
+    if listed:
+        project = cfg.project_dir(listed["repo_id"])
+        return install_packages(repo, project) if listed.get("packages") == "yes" else ""
     toml = (repo / "foundry.toml").read_text(encoding="utf-8", errors="replace")
     if (repo / "soldeer.lock").exists() or "[dependencies]" in toml:
         code, _, err = run([cfg.forge(), "soldeer", "install"], cwd=repo, timeout=900, env=cfg.forge_env())
@@ -74,16 +106,17 @@ def check_repo(cfg: Config, cand: dict) -> dict:
         row["reason"] = reason
         return row
     row["commit"] = run(["git", "rev-parse", "HEAD"], cwd=dest)[1].strip()
-    reason = install_deps(cfg, dest)
+    reason = install_deps(cfg, dest, cfg.list_repo(cand["repo_id"]))
     if reason:
         row["reason"] = reason
         return row
-    code, out, err = run([cfg.forge(), "build"], cwd=dest, timeout=cfg["filter"]["build_timeout"],
+    project = cfg.project_dir(cand["repo_id"])
+    code, out, err = run([cfg.forge(), "build"], cwd=project, timeout=cfg["filter"]["build_timeout"],
                          env=cfg.forge_env())
     if code != 0:
         row["reason"] = "build failed: " + first_error(out + "\n" + err)
         return row
-    res = forge_test(cfg, dest)
+    res = forge_test(cfg, project)
     if not res["compiled"]:
         row["reason"] = "tests failed to compile: " + res["error"]
         return row
@@ -101,16 +134,21 @@ def check_repo(cfg: Config, cand: dict) -> dict:
 
 
 def queue_list(cfg: Config) -> list[dict]:
+    """The repos to work through: the verified list, or the build-list result if that is switched off."""
+    if cfg.use_list:
+        return cfg.list_repos()
     return [c for c in read_csv(cfg.candidates_csv) if c["has_foundry"] == "yes" and c["has_test_dir"] == "yes"]
 
 
 def filter_one(cfg: Config, c: dict, delete_failed: bool = True) -> dict:
     """Build + test one candidate (skipped if already done). Saves data/repos/<id>.json."""
     old = read_json(cfg.repo_json(c["repo_id"]))
-    if old:
+    listed = cfg.use_list and any(r["repo_id"] == c["repo_id"] for r in cfg.list_repos())
+    if old and not (listed and old.get("forge") != cfg.forge_version()):
         return old
     log(f"checking {c['full_name']} @ {c.get('commit', '')[:8]} ...")
     row = check_repo(cfg, c)
+    row["forge"] = cfg.forge_version()
     write_json(cfg.repo_json(c["repo_id"]), row)
     if row["status"] == "ok":
         log(f"  OK  {row['tests_passed']} tests pass")
@@ -124,7 +162,7 @@ def filter_one(cfg: Config, c: dict, delete_failed: bool = True) -> dict:
 def filter_repos(cfg: Config, only: set[str] | None = None) -> None:
     cands = queue_list(cfg)
     if not cands:
-        log("No candidates yet. Run: python agent.py build-list")
+        log("No repos to work on: list/repos.csv is missing or empty.")
         return
     target = cfg["filter"]["target_repos"]
     good = sum(1 for r in cfg.all_repos() if r["status"] == "ok")

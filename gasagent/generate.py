@@ -15,6 +15,13 @@ def contracts(cfg: Config, only: set[str] | None = None) -> list[dict]:
             and (only is None or r["repo_id"] in only)]
 
 
+KINDS = {"contract": "contract", "abstract": "abstract contract", "library": "library"}
+
+
+def _internals(row: dict) -> bool:
+    return row.get("internals") == "yes"
+
+
 def _msgs(user: str) -> list[dict]:
     return [{"role": "system", "content": prompts.SYSTEM}, {"role": "user", "content": user}]
 
@@ -81,7 +88,8 @@ def make_specs(cfg: Config, only: set[str] | None = None) -> None:
         d = cfg.contract_dir(r["cid"])
         code = (d / "original.sol").read_text(encoding="utf-8")
         echo = f"(dry run spec for {r['contract']})"
-        text = run.ask(writer, prompts.SPEC.format(name=r["contract"], code=code), echo=echo)
+        text = run.ask(writer, prompts.SPEC.format(
+            name=r["contract"], code=code, extra=prompts.SPEC_INTERNALS if _internals(r) else ""), echo=echo)
         if text is None:
             if writer.name in run.stopped:
                 break
@@ -118,7 +126,8 @@ def generate(cfg: Config, models: list[str] | None = None, only: set[str] | None
                 name=r["contract"], pragma=pragma_line(orig) or "pragma solidity ^0.8.0;",
                 imports="\n".join(f"  {i}" for i in imp) or "  (none)",
                 skeleton=(d / "interface.txt").read_text(encoding="utf-8"),
-                spec=(d / "spec.md").read_text(encoding="utf-8"))
+                spec=(d / "spec.md").read_text(encoding="utf-8"),
+                extra=prompts.GENERATE_INTERNALS.format(kind=KINDS[r["kind"]]) if _internals(r) else "")
             ans = run.ask(p, user, echo=f"```solidity\n{orig}```")
             if ans is None:
                 continue
@@ -168,7 +177,8 @@ def optimize(cfg: Config, models: list[str] | None = None, include_incorrect: bo
                 skipped_incorrect += 1
                 continue
         code = path.read_text(encoding="utf-8")
-        ans = run.ask(p, prompts.OPTIMIZE.format(name=r["contract"], code=code), echo=f"```solidity\n{code}```")
+        ans = run.ask(p, prompts.OPTIMIZE.format(
+            name=r["contract"], code=code, extra=prompts.OPTIMIZE_INTERNALS if _internals(r) else ""), echo=f"```solidity\n{code}```")
         if ans is None:
             continue
         ok = _save_code(out, ans)

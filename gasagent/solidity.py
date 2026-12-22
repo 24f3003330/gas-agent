@@ -57,9 +57,46 @@ def _body(src: str, name: str) -> tuple[str, str] | None:
     return None
 
 
-def interface_skeleton(src: str, name: str) -> str:
-    """The parts other code (and the tests) depend on: pragma, imports, inheritance,
-    public/external function signatures, constructor, events, errors, types, public state."""
+def file_level(clean: str, name: str) -> list[str]:
+    """Declarations outside the contract (interfaces, errors, structs, ...) that other files may import."""
+    hb = _body(clean, name)
+    if not hb:
+        return []
+    start = clean.index(hb[0])
+    end = clean.index(hb[1], start) + len(hb[1]) + 1
+    rest = clean[:start] + "\n" + clean[end:]
+    out, cur, depth = [], [], 0
+    for ch in rest:
+        cur.append(ch)
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        if depth == 0 and ch in ";}":
+            text = "".join(cur).strip()
+            # an import or a constant with braces goes on until its semicolon
+            if ch == "}" and re.match(r"import\b", text):
+                continue
+            cur = []
+            if text == ";" or re.match(r"(pragma|import)\b", text):
+                continue
+            if re.match(r"function\b", text):
+                text = text.split("{")[0].strip() + ";"
+            out.append(re.sub(r"\n\s*\n+", "\n", text))
+    return out
+
+
+def is_inherited(name: str, files: list[Path]) -> bool:
+    """True if another contract in the repo inherits from `name` (so it can use internal members)."""
+    pat = re.compile(rf"\b(?:contract|interface)\s+\w+\s+is\b[^{{;]*\b{re.escape(name)}\b")
+    return any(pat.search(strip_comments(f.read_text(encoding="utf-8", errors="replace"))) for f in files)
+
+
+def interface_skeleton(src: str, name: str, internals: bool = False) -> str:
+    """The parts other code (and the tests) depend on: pragma, imports, declarations outside the
+    contract, inheritance, public/external function signatures, constructor, events, errors, types,
+    public state. With `internals` (libraries, abstract and inherited contracts) also internal
+    functions, modifiers and internal state."""
     clean = strip_comments(src)
     lines = []
     for m in re.finditer(r"^\s*(pragma\s[^;]+;|import\s[^;]+;)", clean, re.M):
@@ -69,6 +106,7 @@ def interface_skeleton(src: str, name: str) -> str:
         return "\n".join(lines)
     header, body = hb
     lines.append("")
+    lines.extend(file_level(clean, name))
     lines.append(header + " {")
     # split body into top-level statements (depth 0 inside the contract)
     depth, cur, items = 0, [], []
@@ -96,7 +134,8 @@ def interface_skeleton(src: str, name: str) -> str:
         hm = re.match(r"\w+", t)
         head = hm.group(0) if hm else ""
         if head in ("function", "constructor", "receive", "fallback"):
-            if head == "function" and not re.search(r"\b(public|external)\b", t):
+            if head == "function" and not re.search(r"\b(public|external)\b", t) \
+                    and (not internals or re.search(r"\bprivate\b", t)):
                 continue
             keep.append("    " + t + ";")
         elif head in ("event", "error", "using"):
@@ -105,12 +144,15 @@ def interface_skeleton(src: str, name: str) -> str:
             block = _block_text(body, t)
             keep.append("    " + t + " " + block)
         elif head == "modifier":
-            continue
+            if internals:
+                keep.append("    " + t + ";")
         elif re.search(r"\bpublic\b", t):
             if re.search(r"\bconstant\b", t):
                 keep.append("    " + t + ";")
             else:
                 keep.append("    " + re.split(r"=(?!>)", t)[0].strip() + ";   // public state variable (getter)")
+        elif internals and not re.search(r"\bprivate\b", t) and re.match(r"[\w.]+", t):
+            keep.append("    " + (t if re.search(r"\bconstant\b", t) else re.split(r"=(?!>)", t)[0].strip()) + ";")
     lines.extend(keep)
     lines.append("}")
     return "\n".join(lines)
@@ -215,5 +257,7 @@ def forge_gas_report(cfg: Config, repo: Path, contract_name: str, rel_path: str,
     if not best:
         return None
     dep = best.get("deployment") or {}
-    funcs = {k: v.get("median") for k, v in (best.get("functions") or {}).items()}
+    # --gas-report runs every call as its own transaction, and some tests fail only in that mode.
+    # Per-function gas from failing tests means nothing, so leave it out (deployment gas is still right).
+    funcs = {k: v.get("median") for k, v in (best.get("functions") or {}).items()} if code == 0 else {}
     return {"deploy_gas": dep.get("gas"), "deploy_size": dep.get("size"), "functions": funcs}

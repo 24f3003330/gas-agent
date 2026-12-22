@@ -1,6 +1,6 @@
 """Shared work queue for a team, kept in a git repository (e.g. a private GitHub repo).
 
-- data/queue/repos.csv            master list of repos, in processing order (built once)
+- list/repos.csv, contracts.csv   the verified list of repos and contracts, in processing order
 - data/queue/claims/<repo>.json   who is working on a repo, and its state
 - data/repos, data/picked, data/baseline, data/contracts
                                   results, one file or folder per repo/contract
@@ -15,7 +15,7 @@ import os
 import time
 from datetime import datetime, timezone
 
-from .common import Config, log, read_json, run, write_json
+from .common import LIST_VERSION, Config, log, read_json, run, write_json
 
 STATES = ("claimed", "done", "skipped", "released")
 
@@ -103,6 +103,8 @@ def all_claims(cfg: Config) -> dict[str, dict]:
 def is_free(cfg: Config, claim: dict | None, me: str) -> bool:
     if claim is None or claim.get("status") == "released":
         return True
+    if claim.get("status") == "skipped" and cfg.use_list and claim.get("list") != LIST_VERSION:
+        return True  # an older version of the agent could not use this repo, but it is on the list
     if claim.get("status") == "claimed" and claim.get("worker") != me:
         return _age_hours(claim.get("updated_at", "")) > cfg["queue"]["stale_hours"]
     return False
@@ -110,11 +112,13 @@ def is_free(cfg: Config, claim: dict | None, me: str) -> bool:
 
 def claim(cfg: Config, n: int, me: str) -> list[dict]:
     """Claim the next n free repos of the master list for `me`."""
-    from .filter_repos import queue_list
+    from .filter_repos import has_npm, queue_list
+    skip_node = not has_npm()
     for attempt in range(6):
         sync(cfg)
         claims = all_claims(cfg)
-        pick = [c for c in queue_list(cfg) if is_free(cfg, claims.get(c["repo_id"]), me)][:n]
+        pick = [c for c in queue_list(cfg) if is_free(cfg, claims.get(c["repo_id"]), me)
+                and not (skip_node and c.get("packages") == "yes")][:n]
         if not pick:
             return []
         written = []
@@ -123,7 +127,7 @@ def claim(cfg: Config, n: int, me: str) -> list[dict]:
             old = claims.get(c["repo_id"])
             note = f"taken over from {old['worker']} (stale)" if old and old.get("worker") not in (None, me) else ""
             write_json(f, {"repo_id": c["repo_id"], "full_name": c["full_name"], "worker": me,
-                           "status": "claimed", "claimed_at": _now(), "updated_at": _now(), "note": note})
+                           "status": "claimed", "claimed_at": _now(), "updated_at": _now(), "note": note, "list": LIST_VERSION})
             written.append((f, old is not None))
         rels = [_rel(cfg, f) for f, _ in written]
         _git(cfg, "add", "--", *rels)
@@ -146,7 +150,7 @@ def claim(cfg: Config, n: int, me: str) -> list[dict]:
 def set_claim(cfg: Config, repo_id: str, status: str, note: str = "") -> None:
     f = claim_file(cfg, repo_id)
     c = read_json(f, {})
-    c.update(status=status, updated_at=_now(), note=note)
+    c.update(status=status, updated_at=_now(), note=note, list=LIST_VERSION)
     write_json(f, c)
 
 
@@ -222,18 +226,24 @@ def process_repo(cfg: Config, cand: dict) -> tuple[str, str, list]:
 
 def run_queue(cfg: Config, n: int) -> None:
     ensure_repo(cfg)
+    cfg.require_forge()
     me = worker_name(cfg)
     sync(cfg)
-    from .filter_repos import queue_list
+    from .filter_repos import has_npm, queue_list
     by_id = {c["repo_id"]: c for c in queue_list(cfg)}
     mine = [rid for rid, c in all_claims(cfg).items()
-            if c.get("worker") == me and c.get("status") == "claimed" and rid in by_id]
+            if c.get("worker") == me and rid in by_id and (
+                c.get("status") == "claimed"
+                # finished with an older version: measure again with the right Foundry, add listed contracts
+                or (cfg.use_list and c.get("status") == "done" and c.get("list") != LIST_VERSION))]
     if mine:
         log(f"{me}: continuing {len(mine)} unfinished repos first")
     new = claim(cfg, max(0, n - len(mine)), me) if n > len(mine) else []
     if new:
         log(f"{me}: claimed {len(new)} new repos: " + ", ".join(c["full_name"] for c in new))
     todo = [by_id[r] for r in mine] + new
+    if not has_npm() and any(c.get("packages") == "yes" for c in by_id.values()):
+        log("Node.js is not installed here, so repos that need it are left for teammates who have it.")
     if not todo:
         log("Nothing left to claim. Everything in the list is done or being worked on.")
         return
@@ -273,7 +283,10 @@ def queue_status(cfg: Config) -> None:
     except (SystemExit, GitError) as e:
         log(f"(not synced with the team repo: {e})")
     total = len(queue_list(cfg))
-    claims = all_claims(cfg)
+    on_list = {c["repo_id"] for c in queue_list(cfg)}
+    claims = {k: c for k, c in all_claims(cfg).items() if k in on_list
+              # skipped by an older version of the agent = not started (see is_free)
+              and not (cfg.use_list and c.get("status") == "skipped" and c.get("list") != LIST_VERSION)}
     counts = {s: 0 for s in STATES}
     people: dict[str, dict[str, int]] = {}
     for c in claims.values():

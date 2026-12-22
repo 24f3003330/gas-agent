@@ -1,9 +1,10 @@
-"""Stage 6: collect every measurement into CSV tables and draw charts."""
+"""Stage 6: collect every measurement into CSV tables, charts and one Excel workbook."""
 from __future__ import annotations
 
 from pathlib import Path
 
 from .common import Config, log, read_json
+from .workbook import write_workbook
 
 GROUPS = {
     (True, False): "human",
@@ -40,6 +41,7 @@ def _func_gas(rec, ref):
 def build_table(cfg: Config):
     import pandas as pd
     rows = []
+    listed = {c["cid"] for c in cfg.list_contracts()}
     for d in sorted((cfg.data / "contracts").glob("*")):
         mdir = d / "measure"
         if not mdir.exists():
@@ -48,12 +50,15 @@ def build_table(cfg: Config):
         human = recs.get("human")
         if not human or not human.get("tests_total"):
             continue
+        # never compare gas measured with two different Foundry versions
+        recs = {v: r for v, r in recs.items() if r.get("forge") == human.get("forge")}
         for v, rec in recs.items():
             base_name = v.partition("+opt-")[0]
             base = recs.get(base_name) if "+opt-" in v else None
             row = {k: rec.get(k) for k in ("cid", "repo_id", "contract", "variant", "source", "optimizer",
                                            "status", "compiled", "tests_total", "tests_passed",
-                                           "fully_correct", "lines", "deploy_gas", "deploy_size")}
+                                           "fully_correct", "lines", "deploy_gas", "deploy_size", "forge")}
+            row["on_list"] = "yes" if row["cid"] in listed else "no"
             row["group"] = GROUPS[(rec["source"] == "human", rec["optimizer"] != "none")]
             row["pass_rate"] = round(rec["tests_passed"] / rec["tests_total"], 3) if rec.get("tests_total") else 0
             new, old, n = _exec_gas(rec, human)
@@ -200,10 +205,11 @@ def charts(cfg: Config, df) -> list[Path]:
 def report(cfg: Config) -> None:
     _write_overview(cfg)
     df = build_table(cfg)
+    models = {n: p.get("model", p.get("kind", "")) for n, p in cfg["providers"].items()}
     if df.empty:
         log("No measurements yet. Run: python agent.py measure")
+        _workbook(cfg, df, df, None, [], models)
         return
-    models = {n: p.get("model", p.get("kind", "")) for n, p in cfg["providers"].items()}
     models["human"] = "human"
     models["none"] = ""
     df["source_model"] = df["source"].map(lambda x: models.get(x, x))
@@ -212,6 +218,18 @@ def report(cfg: Config) -> None:
     df["worker"] = df["repo_id"].map(lambda r: claims.get(r, {}).get("worker", ""))
     res = cfg.reports / "results.csv"
     df.to_csv(res, index=False)
+    if cfg.use_list and (df["on_list"] == "no").any():
+        n = df[df["on_list"] == "no"]["cid"].nunique()
+        log(f"{n} contracts are not on the verified list: they stay in results.csv (on_list = no) "
+            "but are left out of the summary and charts")
+        everything = df
+        df = df[df["on_list"] == "yes"]
+        if df.empty:
+            log("No measurements of listed contracts yet.")
+            _workbook(cfg, everything, df, None, [], models)
+            return
+    else:
+        everything = df
     s = summarize(df)
     s.to_csv(cfg.reports / "summary.csv", index=False)
     made = charts(cfg, df)
@@ -220,19 +238,32 @@ def report(cfg: Config) -> None:
     log(f"wrote {cfg.reports / 'summary.csv'}, repos.csv, contracts.csv")
     for p in made:
         log(f"wrote {p}")
+    _workbook(cfg, everything, df, s, made, models)
     import pandas as pd
     with pd.option_context("display.width", 200, "display.max_columns", 20):
         print(s[["group", "source", "optimizer", "versions", "fully_correct_rate",
                  "median_deploy_vs_human_pct", "median_exec_vs_human_pct"]].to_string(index=False))
 
 
-def _write_overview(cfg: Config) -> None:
-    """repos.csv and contracts.csv: one row per repo / picked contract, for review in Excel."""
-    from .common import write_csv
+def _workbook(cfg: Config, everything, df, s, made, models) -> None:
+    out = write_workbook(cfg, everything, df, s, made, models)
+    if out:
+        log(f"wrote {out}  <- everything in one file, to present or share")
+
+
+def overview_rows(cfg: Config) -> tuple[list[dict], list[dict]]:
+    """The rows of repos.csv and contracts.csv."""
     claims = {f.stem: read_json(f, {}) for f in (cfg.data / "queue" / "claims").glob("*.json")}
     repos = cfg.all_repos()
     for r in repos:
         c = claims.get(r["repo_id"], {})
         r["worker"], r["queue_status"], r["queue_note"] = c.get("worker", ""), c.get("status", ""), c.get("note", "")
+    return repos, cfg.all_contracts()
+
+
+def _write_overview(cfg: Config) -> None:
+    """repos.csv and contracts.csv: one row per repo / picked contract, for review in Excel."""
+    from .common import write_csv
+    repos, contracts = overview_rows(cfg)
     write_csv(cfg.reports / "repos.csv", repos)
-    write_csv(cfg.reports / "contracts.csv", cfg.all_contracts())
+    write_csv(cfg.reports / "contracts.csv", contracts)
