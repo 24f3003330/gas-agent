@@ -1,0 +1,23 @@
+{
+  "cid": "outdoteth__granular-amm__Pool",
+  "repo_id": "outdoteth__granular-amm",
+  "contract": "Pool",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "79e30e5a98b6c630",
+  "lines": 168,
+  "measured_at": "2026-12-22 21:32:55",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6160): Wrong argument count for function call: 0 arguments given but expected 2. | --> src/Pool.sol:51:26:",
+  "tests_total": 17,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 2.0
+}

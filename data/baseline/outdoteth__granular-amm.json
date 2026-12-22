@@ -4,71 +4,71 @@
   "tests": {
     "test/Add.t.sol:AddTest::testItAddsAfterInit()": {
       "ok": true,
-      "gas": 743686
+      "gas": 383094
     },
     "test/Add.t.sol:AddTest::testItCannotAddLiquidityIfNotEnoughEthIsSent()": {
       "ok": true,
-      "gas": 311517
+      "gas": 219202
     },
     "test/Add.t.sol:AddTest::testItCannotUseTokenInSubpoolIfProofIsInvalid()": {
       "ok": true,
-      "gas": 265331
+      "gas": 206144
     },
     "test/Add.t.sol:AddTest::testItIncrementsReserves()": {
       "ok": true,
-      "gas": 442592
+      "gas": 265552
     },
     "test/Add.t.sol:AddTest::testItMarksSubpoolAsInited()": {
       "ok": true,
-      "gas": 373478
+      "gas": 263911
     },
     "test/Add.t.sol:AddTest::testItMintsLpTokensToLper()": {
       "ok": true,
-      "gas": 454381
+      "gas": 267311
     },
     "test/Add.t.sol:AddTest::testItTransfersERC721IntoContract()": {
       "ok": true,
-      "gas": 309474
+      "gas": 217565
     },
     "test/Factory.t.sol:FactoryTest::testItCreatesPool()": {
       "ok": true,
-      "gas": 9446542
+      "gas": 5293342
     },
     "test/Remove.t.sol:RemoveTest::testItBurnsLpTokens()": {
       "ok": true,
-      "gas": 285137
+      "gas": 159319
     },
     "test/Remove.t.sol:RemoveTest::testItDecrementsReserves()": {
       "ok": true,
-      "gas": 272132
+      "gas": 159230
     },
     "test/Remove.t.sol:RemoveTest::testItSendsEthAmountAndNftsToLp()": {
       "ok": true,
-      "gas": 238245
+      "gas": 157500
     },
     "test/Swap.t.sol:SwapTest::testItRequiresEthInputIfBuying()": {
       "ok": true,
-      "gas": 205752
+      "gas": 133436
     },
     "test/Swap.t.sol:SwapTest::testItSendsEthOutputIfSelling()": {
       "ok": true,
-      "gas": 457304
+      "gas": 210497
     },
     "test/Swap.t.sol:SwapTest::testItTransfersNftsOutOfPoolIfBuying()": {
       "ok": true,
-      "gas": 228962
+      "gas": 137000
     },
     "test/Swap.t.sol:SwapTest::testItTransfersNftsToPoolIfSelling()": {
       "ok": true,
-      "gas": 478770
+      "gas": 214115
     },
     "test/Swap.t.sol:SwapTest::testItUpdatesReservesIfBuying()": {
       "ok": true,
-      "gas": 263109
+      "gas": 142902
     },
     "test/Swap.t.sol:SwapTest::testItUpdatesReservesIfSelling()": {
       "ok": true,
-      "gas": 506088
+      "gas": 218986
     }
   }
 }

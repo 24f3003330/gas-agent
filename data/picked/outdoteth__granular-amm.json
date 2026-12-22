@@ -7,9 +7,11 @@
     "contract": "Pool",
     "path": "src/Pool.sol",
     "lines": 131,
-    "test_files": "test/Add.t.sol;test/Remove.t.sol;test/Factory.t.sol;test/Swap.t.sol",
+    "kind": "contract",
+    "internals": "no",
     "test_contracts": "AddTest;FactoryTest;RemoveTest;SwapTest",
     "baseline_tests": 17,
-    "include": "yes"
+    "include": "yes",
+    "list": 3
   }
 ]
