@@ -109,7 +109,8 @@ def measure_contract(cfg: Config, row: dict, force: bool = False) -> int:
         write_json(mfile, rec)
         done += 1
         msg = "compile error" if not res["compiled"] else f"{len(passed)}/{len(human_scope)} tests"
-        log(f"  {variant:<34} {msg:<16} deploy gas {rec['deploy_gas']}")
+        gas_text = f"deploy gas {rec['deploy_gas']:,}" if rec["deploy_gas"] else "no deploy gas reported"
+        log(f"  {variant:<34} {msg:<16} {gas_text if res['compiled'] else ''}".rstrip())
         if variant == "human" and not human_scope:
             log("  no passing tests for the human version here; skipping this contract")
             return done
