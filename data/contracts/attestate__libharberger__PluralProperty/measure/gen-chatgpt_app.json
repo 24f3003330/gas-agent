@@ -1,0 +1,23 @@
+{
+  "cid": "attestate__libharberger__PluralProperty",
+  "repo_id": "attestate__libharberger",
+  "contract": "PluralProperty",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "0c19f500a6dd852f",
+  "lines": 156,
+  "measured_at": "2026-12-22 22:35:10",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6160): Wrong argument count for function call: 4 arguments given but expected 3. | --> src/PluralProperty.sol:94:26:",
+  "tests_total": 25,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

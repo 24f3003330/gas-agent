@@ -1,0 +1,23 @@
+{
+  "cid": "attestate__libharberger__Harberger",
+  "repo_id": "attestate__libharberger",
+  "contract": "Harberger",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "96ae3a0fbe1977bb",
+  "lines": 43,
+  "measured_at": "2026-12-22 22:35:12",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6160): Wrong argument count for function call: 2 arguments given but expected 3. | --> src/Harberger.sol:44:16:",
+  "tests_total": 33,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.1
+}

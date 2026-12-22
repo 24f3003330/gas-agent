@@ -1,0 +1,35 @@
+pragma solidity ^0.8.6;
+import {ERC165} from "openzeppelin-contracts/utils/introspection/ERC165.sol";
+import {IERC165} from "openzeppelin-contracts/utils/introspection/IERC165.sol";
+import {Strings} from "openzeppelin-contracts/utils/Strings.sol";
+import {Counters} from "openzeppelin-contracts/utils/Counters.sol";
+import {IERC721Metadata} from "./interfaces/IERC721Metadata.sol";
+import {IPluralProperty} from "./interfaces/IPluralProperty.sol";
+import {Perwei, Period, Harberger} from "./Harberger.sol";
+
+struct Assessment {
+  address seller;
+  uint256 startBlock;
+  uint256 collateral;
+  Perwei taxRate;
+}
+abstract contract PluralProperty is ERC165, IERC721Metadata, IPluralProperty {
+    using Strings for uint256;
+    using Counters for Counters.Counter;
+    constructor( string memory name_, string memory symbol_ );
+    function supportsInterface( bytes4 interfaceId ) public view virtual override(ERC165) returns (bool);
+    function name() external view virtual override returns (string memory);
+    function symbol() external view virtual override returns (string memory);
+    function _exists(uint256 tokenId) internal view virtual returns (bool);
+    function ownerOf(uint256 tokenId) external view virtual returns (address);
+    function tokenURI( uint256 tokenId ) external view virtual override returns (string memory);
+    function _setTokenURI( uint256 _tokenId, string memory _tokenURI ) internal virtual;
+    function getAssessment( uint256 tokenId ) public view virtual returns (Assessment memory assessment);
+    function setTaxRate(uint256 tokenId, Perwei memory nextTaxRate) external;
+    function getPrice( uint256 tokenId ) external view virtual returns (uint256 price, uint256 taxes);
+    function mint( Perwei memory taxRate, string calldata uri ) external payable virtual returns (uint256);
+    function _settleTaxes( uint256 tokenId ) internal virtual returns (Assessment memory, uint256);
+    function topup(uint256 tokenId) external virtual payable;
+    function withdraw(uint256 tokenId, uint256 amount) external virtual;
+    function buy( uint256 tokenId ) external virtual payable;
+}

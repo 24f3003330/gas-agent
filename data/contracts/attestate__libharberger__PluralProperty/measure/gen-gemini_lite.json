@@ -1,0 +1,23 @@
+{
+  "cid": "attestate__libharberger__PluralProperty",
+  "repo_id": "attestate__libharberger",
+  "contract": "PluralProperty",
+  "variant": "gen-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "4dda5132050bdb47",
+  "lines": 139,
+  "measured_at": "2026-12-22 22:35:11",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9553): Invalid type for argument in function call. Invalid implicit conversion from uint256 to struct Perwei memory requested. | --> src/PluralProperty.sol:84:39:",
+  "tests_total": 25,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

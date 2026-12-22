@@ -1,0 +1,138 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/Harberger.t.sol:HarbergerTest::testBlockTax()": {
+      "ok": true,
+      "gas": 4894
+    },
+    "src/Harberger.t.sol:HarbergerTest::testConsumingTotalPrice()": {
+      "ok": true,
+      "gas": 1253
+    },
+    "src/Harberger.t.sol:HarbergerTest::testGettingNextPrice()": {
+      "ok": true,
+      "gas": 1298
+    },
+    "src/Harberger.t.sol:HarbergerTest::testLowerPrice()": {
+      "ok": true,
+      "gas": 1258
+    },
+    "src/Harberger.t.sol:HarbergerTest::testPaying()": {
+      "ok": true,
+      "gas": 14002
+    },
+    "src/Harberger.t.sol:HarbergerTest::testPayingNothing()": {
+      "ok": true,
+      "gas": 14031
+    },
+    "src/Harberger.t.sol:HarbergerTest::testPriceZero()": {
+      "ok": true,
+      "gas": 1336
+    },
+    "src/Harberger.t.sol:HarbergerTest::testUsedBuffer()": {
+      "ok": true,
+      "gas": 1302
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testBuyAndChangingOwner()": {
+      "ok": true,
+      "gas": 523246
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testCheckMetadata()": {
+      "ok": true,
+      "gas": 232039
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailBuyNonExistentTokenId()": {
+      "ok": true,
+      "gas": 15054
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailBuyOnNonExistentProperty()": {
+      "ok": true,
+      "gas": 15098
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailBuyWithFalsePrice()": {
+      "ok": true,
+      "gas": 465627
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailGetOwnerOfNonExistentTokenId()": {
+      "ok": true,
+      "gas": 7664
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailMintPropertyWithoutValue()": {
+      "ok": true,
+      "gas": 6376
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailMintWithUndefinedBenificiary()": {
+      "ok": true,
+      "gas": 12920
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailMintWithoutValue()": {
+      "ok": true,
+      "gas": 6237
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailRequestingNonExistentTokenURI()": {
+      "ok": true,
+      "gas": 7665
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailSettingTaxRateAsNonBeneficiary()": {
+      "ok": true,
+      "gas": 450649
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailSettingTaxRateToZeroAddress()": {
+      "ok": true,
+      "gas": 450665
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailToppingUpAsNonOwner()": {
+      "ok": true,
+      "gas": 467132
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailWithdrawingAsNonOwner()": {
+      "ok": true,
+      "gas": 453761
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testFailWithdrawingTooMuch()": {
+      "ok": true,
+      "gas": 306613
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testGettingAssessment()": {
+      "ok": true,
+      "gas": 263263
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testGivingAwayOldProperty()": {
+      "ok": true,
+      "gas": 278822
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testInterfaceCompatability()": {
+      "ok": true,
+      "gas": 6670
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testMintAndCheckPrice()": {
+      "ok": true,
+      "gas": 275095
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testMintProperty()": {
+      "ok": true,
+      "gas": 493147
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testSettingTaxRate()": {
+      "ok": true,
+      "gas": 454857
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testToppingUpProperty()": {
+      "ok": true,
+      "gas": 317659
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testToppingUpProperty2()": {
+      "ok": true,
+      "gas": 317671
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testWithdrawingAll()": {
+      "ok": true,
+      "gas": 298599
+    },
+    "src/PluralProperty.t.sol:PluralPropertyTest::testWithdrawingFromProperty()": {
+      "ok": true,
+      "gas": 318131
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cid": "attestate__libharberger__PluralProperty",
+  "repo_id": "attestate__libharberger",
+  "contract": "PluralProperty",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "f5fa8fe934deaab4",
+  "lines": 129,
+  "measured_at": "2026-12-22 22:35:10",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9582): Member \"rate\" not found or not visible after argument-dependent lookup in struct Perwei memory. | --> src/PluralProperty.sol:166:49:",
+  "tests_total": 25,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.1
+}

@@ -5,10 +5,11 @@
   "stars": "25",
   "commit": "0b4eca933ce132cc68a5f92bafaaae873bbcb381",
   "commit_date": "2022-11-17T21:38:12+01:00",
-  "status": "fail",
-  "reason": "submodules failed: and the repository exists. | fatal: clone of 'git@github.com:OpenZeppelin/openzeppelin-contracts.git' into submodule path 'C:/research/gas-agent/work/repos/attestate__libharberger/lib/openzeppelin-contracts' failed | Failed to clone 'lib/openzeppelin-contracts' a second time, aborting",
-  "tests_passed": 0,
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 33,
   "tests_failed": 0,
-  "include": "no",
+  "include": "yes",
+  "minutes": 0.4,
   "forge": "0.3.0"
 }

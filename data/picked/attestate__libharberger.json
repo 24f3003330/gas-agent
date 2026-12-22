@@ -1,0 +1,32 @@
+[
+  {
+    "cid": "attestate__libharberger__PluralProperty",
+    "repo_id": "attestate__libharberger",
+    "full_name": "attestate/libharberger",
+    "commit": "0b4eca933ce132cc68a5f92bafaaae873bbcb381",
+    "contract": "PluralProperty",
+    "path": "src/PluralProperty.sol",
+    "lines": 179,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "PluralPropertyTest",
+    "baseline_tests": 25,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "attestate__libharberger__Harberger",
+    "repo_id": "attestate__libharberger",
+    "full_name": "attestate/libharberger",
+    "commit": "0b4eca933ce132cc68a5f92bafaaae873bbcb381",
+    "contract": "Harberger",
+    "path": "src/Harberger.sol",
+    "lines": 46,
+    "kind": "library",
+    "internals": "yes",
+    "test_contracts": "HarbergerTest;PluralPropertyTest",
+    "baseline_tests": 33,
+    "include": "yes",
+    "list": 3
+  }
+]
