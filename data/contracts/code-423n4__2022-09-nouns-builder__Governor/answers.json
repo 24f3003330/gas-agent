@@ -1,0 +1,62 @@
+{
+  "spec": {
+    "answer_from": "API",
+    "model": "qwen/qwen3.8-27b",
+    "time": "2026-12-22 22:53:14"
+  },
+  "gen-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 22:57:09"
+  },
+  "gen-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-22 22:57:17"
+  },
+  "gen-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 22:58:17"
+  },
+  "gen-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 22:59:33"
+  },
+  "gen-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 22:59:54"
+  },
+  "human+opt-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 23:06:21"
+  },
+  "human+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-22 23:06:31"
+  },
+  "human+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 23:07:35"
+  },
+  "gen-claude_sonnet+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 23:08:27"
+  },
+  "human+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 23:09:40"
+  },
+  "human+opt-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 23:09:55"
+  }
+}

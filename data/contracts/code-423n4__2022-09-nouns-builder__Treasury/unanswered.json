@@ -1,0 +1,6 @@
+{
+  "spec": {
+    "problem": "groq: HTTP 429 (too many requests), gave up",
+    "time": "2026-12-22 22:56"
+  }
+}

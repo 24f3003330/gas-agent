@@ -1,0 +1,15 @@
+{
+  "repo_id": "code-423n4__2022-09-nouns-builder",
+  "full_name": "code-423n4/2022-09-nouns-builder",
+  "url": "https://github.com/code-423n4/2022-09-nouns-builder",
+  "stars": "19",
+  "commit": "7e9fddbbacdd7d7812e912a369cfd862ee67dc03",
+  "commit_date": "2022-09-06",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 77,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.5,
+  "forge": "0.3.0"
+}

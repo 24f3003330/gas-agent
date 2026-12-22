@@ -1,0 +1,47 @@
+pragma solidity 0.8.15;
+import { UUPS } from "../../lib/proxy/UUPS.sol";
+import { Ownable } from "../../lib/utils/Ownable.sol";
+import { EIP712 } from "../../lib/utils/EIP712.sol";
+import { SafeCast } from "../../lib/utils/SafeCast.sol";
+import { GovernorStorageV1 } from "./storage/GovernorStorageV1.sol";
+import { Token } from "../../token/Token.sol";
+import { Treasury } from "../treasury/Treasury.sol";
+import { IManager } from "../../manager/IManager.sol";
+import { IGovernor } from "./IGovernor.sol";
+
+contract Governor is IGovernor, UUPS, Ownable, EIP712, GovernorStorageV1 {
+    bytes32 public constant VOTE_TYPEHASH = keccak256("Vote(address voter,uint256 proposalId,uint256 support,uint256 nonce,uint256 deadline)");
+    constructor(address _manager) payable initializer;
+    function initialize( address _treasury, address _token, address _vetoer, uint256 _votingDelay, uint256 _votingPeriod, uint256 _proposalThresholdBps, uint256 _quorumThresholdBps ) external initializer;
+    function hashProposal( address[] memory _targets, uint256[] memory _values, bytes[] memory _calldatas, bytes32 _descriptionHash ) public pure returns (bytes32);
+    function propose( address[] memory _targets, uint256[] memory _values, bytes[] memory _calldatas, string memory _description ) external returns (bytes32);
+    function castVote(bytes32 _proposalId, uint256 _support) external returns (uint256);
+    function castVoteWithReason( bytes32 _proposalId, uint256 _support, string memory _reason ) external returns (uint256);
+    function castVoteBySig( address _voter, bytes32 _proposalId, uint256 _support, uint256 _deadline, uint8 _v, bytes32 _r, bytes32 _s ) external returns (uint256);
+    function queue(bytes32 _proposalId) external returns (uint256 eta);
+    function execute( address[] calldata _targets, uint256[] calldata _values, bytes[] calldata _calldatas, bytes32 _descriptionHash ) external payable returns (bytes32);
+    function cancel(bytes32 _proposalId) external;
+    function veto(bytes32 _proposalId) external;
+    function state(bytes32 _proposalId) public view returns (ProposalState);
+    function getVotes(address _account, uint256 _timestamp) public view returns (uint256);
+    function proposalThreshold() public view returns (uint256);
+    function quorum() public view returns (uint256);
+    function getProposal(bytes32 _proposalId) external view returns (Proposal memory);
+    function proposalSnapshot(bytes32 _proposalId) external view returns (uint256);
+    function proposalDeadline(bytes32 _proposalId) external view returns (uint256);
+    function proposalVotes(bytes32 _proposalId) external view returns ( uint256, uint256, uint256 );
+    function proposalEta(bytes32 _proposalId) external view returns (uint256);
+    function proposalThresholdBps() external view returns (uint256);
+    function quorumThresholdBps() external view returns (uint256);
+    function votingDelay() external view returns (uint256);
+    function votingPeriod() external view returns (uint256);
+    function vetoer() external view returns (address);
+    function token() external view returns (address);
+    function treasury() external view returns (address);
+    function updateVotingDelay(uint256 _newVotingDelay) external onlyOwner;
+    function updateVotingPeriod(uint256 _newVotingPeriod) external onlyOwner;
+    function updateProposalThresholdBps(uint256 _newProposalThresholdBps) external onlyOwner;
+    function updateQuorumThresholdBps(uint256 _newQuorumVotesBps) external onlyOwner;
+    function updateVetoer(address _newVetoer) external onlyOwner;
+    function burnVetoer() external onlyOwner;
+}

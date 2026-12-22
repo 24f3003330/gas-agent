@@ -1,0 +1,314 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Auction.t.sol:AuctionTest::testRevert_AlreadyInitialized()": {
+      "ok": true,
+      "gas": 20645
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_AuctionExpired()": {
+      "ok": true,
+      "gas": 421503
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_CannotOnlySettleWhenNotPaused()": {
+      "ok": true,
+      "gas": 468938
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_CannotSettleWhenAuctionStillActive()": {
+      "ok": true,
+      "gas": 469550
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_InvalidBidTokenId()": {
+      "ok": true,
+      "gas": 421087
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_MustMeetMinBidIncrement()": {
+      "ok": true,
+      "gas": 457701
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_MustMeetReservePrice()": {
+      "ok": true,
+      "gas": 423296
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_OnlyFounderCanUnpause()": {
+      "ok": true,
+      "gas": 15733
+    },
+    "test/Auction.t.sol:AuctionTest::testRevert_TokenBurnFromNoBids()": {
+      "ok": true,
+      "gas": 488160
+    },
+    "test/Auction.t.sol:AuctionTest::test_AuctionHouseInitialized()": {
+      "ok": true,
+      "gas": 31287
+    },
+    "test/Auction.t.sol:AuctionTest::test_CreateBid(uint256)": {
+      "ok": true,
+      "gas": 450244
+    },
+    "test/Auction.t.sol:AuctionTest::test_CreateSubsequentBid()": {
+      "ok": true,
+      "gas": 472482
+    },
+    "test/Auction.t.sol:AuctionTest::test_ExtendAuction()": {
+      "ok": true,
+      "gas": 466452
+    },
+    "test/Auction.t.sol:AuctionTest::test_OnlySettleWhenPaused()": {
+      "ok": true,
+      "gas": 571636
+    },
+    "test/Auction.t.sol:AuctionTest::test_SettleAuction()": {
+      "ok": true,
+      "gas": 630332
+    },
+    "test/Auction.t.sol:AuctionTest::test_Unpause()": {
+      "ok": true,
+      "gas": 421658
+    },
+    "test/Gov.t.sol:GovTest::testFail_GovernorCannotReceive1155BatchTransfer(uint256[],uint256[])": {
+      "ok": true,
+      "gas": 61091
+    },
+    "test/Gov.t.sol:GovTest::testFail_GovernorCannotReceive1155SingleTransfer(uint256,uint256)": {
+      "ok": true,
+      "gas": 41693
+    },
+    "test/Gov.t.sol:GovTest::testFail_GovernorCannotReceive721SafeTransfer()": {
+      "ok": true,
+      "gas": 90539
+    },
+    "test/Gov.t.sol:GovTest::testRevert_BelowProposalThreshold()": {
+      "ok": true,
+      "gas": 639949
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CallerNotVetoer()": {
+      "ok": true,
+      "gas": 102827
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotCancelAlreadyExecuted()": {
+      "ok": true,
+      "gas": 766199
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotQueueFailed()": {
+      "ok": true,
+      "gas": 724776
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotQueueFailedQuorum()": {
+      "ok": true,
+      "gas": 2614330
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotQueueVotingStillActive()": {
+      "ok": true,
+      "gas": 724749
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotReinitializeGovernor()": {
+      "ok": true,
+      "gas": 16593
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotReinitializeTreasury()": {
+      "ok": true,
+      "gas": 16175
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotVetoExecuted()": {
+      "ok": true,
+      "gas": 768808
+    },
+    "test/Gov.t.sol:GovTest::testRevert_CannotVoteTwice()": {
+      "ok": true,
+      "gas": 721238
+    },
+    "test/Gov.t.sol:GovTest::testRevert_InvalidVoteExpired()": {
+      "ok": true,
+      "gas": 703053
+    },
+    "test/Gov.t.sol:GovTest::testRevert_InvalidVoteNonce()": {
+      "ok": true,
+      "gas": 728367
+    },
+    "test/Gov.t.sol:GovTest::testRevert_InvalidVoteSigner()": {
+      "ok": true,
+      "gas": 726162
+    },
+    "test/Gov.t.sol:GovTest::testRevert_InvalidVoteType()": {
+      "ok": true,
+      "gas": 692212
+    },
+    "test/Gov.t.sol:GovTest::testRevert_NoCalldata()": {
+      "ok": true,
+      "gas": 626108
+    },
+    "test/Gov.t.sol:GovTest::testRevert_NoTarget()": {
+      "ok": true,
+      "gas": 626637
+    },
+    "test/Gov.t.sol:GovTest::testRevert_NoValue()": {
+      "ok": true,
+      "gas": 626936
+    },
+    "test/Gov.t.sol:GovTest::testRevert_ProposalExists()": {
+      "ok": true,
+      "gas": 703509
+    },
+    "test/Gov.t.sol:GovTest::testRevert_ProposerAboveThreshold()": {
+      "ok": true,
+      "gas": 702920
+    },
+    "test/Gov.t.sol:GovTest::testRevert_VotingNotStarted()": {
+      "ok": true,
+      "gas": 688553
+    },
+    "test/Gov.t.sol:GovTest::test_CancelProposal()": {
+      "ok": true,
+      "gas": 117948
+    },
+    "test/Gov.t.sol:GovTest::test_CancelProposalAndTreasuryQueue()": {
+      "ok": true,
+      "gas": 169206
+    },
+    "test/Gov.t.sol:GovTest::test_CancelProposerFellBelowThreshold()": {
+      "ok": true,
+      "gas": 794398
+    },
+    "test/Gov.t.sol:GovTest::test_CastVote()": {
+      "ok": true,
+      "gas": 722009
+    },
+    "test/Gov.t.sol:GovTest::test_CastVoteWithSig()": {
+      "ok": true,
+      "gas": 758830
+    },
+    "test/Gov.t.sol:GovTest::test_CastVoteWithoutWeight()": {
+      "ok": true,
+      "gas": 720727
+    },
+    "test/Gov.t.sol:GovTest::test_CreateProposal()": {
+      "ok": true,
+      "gas": 718154
+    },
+    "test/Gov.t.sol:GovTest::test_GovernorInit()": {
+      "ok": true,
+      "gas": 42615
+    },
+    "test/Gov.t.sol:GovTest::test_GracePeriod(uint128)": {
+      "ok": true,
+      "gas": 2842687
+    },
+    "test/Gov.t.sol:GovTest::test_ProposalVoteQueueExecution()": {
+      "ok": true,
+      "gas": 767782
+    },
+    "test/Gov.t.sol:GovTest::test_QueueProposal()": {
+      "ok": true,
+      "gas": 769384
+    },
+    "test/Gov.t.sol:GovTest::test_TreasuryInit()": {
+      "ok": true,
+      "gas": 20018
+    },
+    "test/Gov.t.sol:GovTest::test_TreasuryReceive721SafeTransfer(uint256)": {
+      "ok": true,
+      "gas": 72877
+    },
+    "test/Gov.t.sol:GovTest::test_TreasuryReceiveERC1155BatchTransfer()": {
+      "ok": true,
+      "gas": 102870
+    },
+    "test/Gov.t.sol:GovTest::test_TreasuryReceiveERC1155SingleTransfer(uint256,uint256)": {
+      "ok": true,
+      "gas": 43826
+    },
+    "test/Gov.t.sol:GovTest::test_UpdateDelay(uint128)": {
+      "ok": true,
+      "gas": 2842624
+    },
+    "test/Gov.t.sol:GovTest::test_VetoProposal()": {
+      "ok": true,
+      "gas": 119432
+    },
+    "test/Manager.t.sol:ManagerTest::testRevert_DeployWithoutFounder()": {
+      "ok": true,
+      "gas": 598949
+    },
+    "test/Manager.t.sol:ManagerTest::testRevert_OnlyOwnerCanRegisterUpgrade()": {
+      "ok": true,
+      "gas": 20152
+    },
+    "test/Manager.t.sol:ManagerTest::testRevert_OnlyOwnerCanRemoveUpgrade()": {
+      "ok": true,
+      "gas": 20095
+    },
+    "test/Manager.t.sol:ManagerTest::test_AuctionInitialized()": {
+      "ok": true,
+      "gas": 2831528
+    },
+    "test/Manager.t.sol:ManagerTest::test_GetAddresses()": {
+      "ok": true,
+      "gas": 2825622
+    },
+    "test/Manager.t.sol:ManagerTest::test_GovernorInitialized()": {
+      "ok": true,
+      "gas": 2826322
+    },
+    "test/Manager.t.sol:ManagerTest::test_MetadataRendererInitialized()": {
+      "ok": true,
+      "gas": 2823640
+    },
+    "test/Manager.t.sol:ManagerTest::test_RegisterUpgrade()": {
+      "ok": true,
+      "gas": 46496
+    },
+    "test/Manager.t.sol:ManagerTest::test_RemoveUpgrade()": {
+      "ok": true,
+      "gas": 36020
+    },
+    "test/Manager.t.sol:ManagerTest::test_TokenInitialized()": {
+      "ok": true,
+      "gas": 2827596
+    },
+    "test/Manager.t.sol:ManagerTest::test_TreasuryInitialized()": {
+      "ok": true,
+      "gas": 2824931
+    },
+    "test/Token.t.sol:TokenTest::testRevert_OnlyAuctionCanBurn()": {
+      "ok": true,
+      "gas": 3157503
+    },
+    "test/Token.t.sol:TokenTest::testRevert_OnlyAuctionCanMint()": {
+      "ok": true,
+      "gas": 3157635
+    },
+    "test/Token.t.sol:TokenTest::testRevert_OnlyDAOCanUpgrade()": {
+      "ok": true,
+      "gas": 3159060
+    },
+    "test/Token.t.sol:TokenTest::testRevert_OnlyDAOCanUpgradeToAndCall()": {
+      "ok": true,
+      "gas": 3159423
+    },
+    "test/Token.t.sol:TokenTest::test_MaxOwnership100Founders()": {
+      "ok": true,
+      "gas": 17702874
+    },
+    "test/Token.t.sol:TokenTest::test_MaxOwnership2Founders()": {
+      "ok": true,
+      "gas": 6359022
+    },
+    "test/Token.t.sol:TokenTest::test_MaxOwnership50Founders()": {
+      "ok": true,
+      "gas": 11119181
+    },
+    "test/Token.t.sol:TokenTest::test_MockAuctionUnpause()": {
+      "ok": true,
+      "gas": 3172504
+    },
+    "test/Token.t.sol:TokenTest::test_MockFounders()": {
+      "ok": true,
+      "gas": 2831367
+    },
+    "test/Token.t.sol:TokenTest::test_MockTokenInit()": {
+      "ok": true,
+      "gas": 2835786
+    }
+  }
+}

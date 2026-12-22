@@ -1,0 +1,62 @@
+[
+  {
+    "cid": "code-423n4__2022-09-nouns-builder__Governor",
+    "repo_id": "code-423n4__2022-09-nouns-builder",
+    "full_name": "code-423n4/2022-09-nouns-builder",
+    "commit": "7e9fddbbacdd7d7812e912a369cfd862ee67dc03",
+    "contract": "Governor",
+    "path": "src/governance/governor/Governor.sol",
+    "lines": 289,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "AuctionTest;GovTest;ManagerTest;TokenTest",
+    "baseline_tests": 77,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "code-423n4__2022-09-nouns-builder__Manager",
+    "repo_id": "code-423n4__2022-09-nouns-builder",
+    "full_name": "code-423n4/2022-09-nouns-builder",
+    "commit": "7e9fddbbacdd7d7812e912a369cfd862ee67dc03",
+    "contract": "Manager",
+    "path": "src/manager/Manager.sol",
+    "lines": 109,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "AuctionTest;GovTest;ManagerTest;TokenTest",
+    "baseline_tests": 77,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "code-423n4__2022-09-nouns-builder__Token",
+    "repo_id": "code-423n4__2022-09-nouns-builder",
+    "full_name": "code-423n4/2022-09-nouns-builder",
+    "commit": "7e9fddbbacdd7d7812e912a369cfd862ee67dc03",
+    "contract": "Token",
+    "path": "src/token/Token.sol",
+    "lines": 133,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "AuctionTest;GovTest;ManagerTest;TokenTest",
+    "baseline_tests": 77,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "code-423n4__2022-09-nouns-builder__Treasury",
+    "repo_id": "code-423n4__2022-09-nouns-builder",
+    "full_name": "code-423n4/2022-09-nouns-builder",
+    "commit": "7e9fddbbacdd7d7812e912a369cfd862ee67dc03",
+    "contract": "Treasury",
+    "path": "src/governance/treasury/Treasury.sol",
+    "lines": 122,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "AuctionTest;GovTest;ManagerTest;TokenTest",
+    "baseline_tests": 77,
+    "include": "yes",
+    "list": 3
+  }
+]

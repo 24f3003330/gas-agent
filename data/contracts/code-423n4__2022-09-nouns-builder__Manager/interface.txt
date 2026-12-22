@@ -1,0 +1,26 @@
+pragma solidity 0.8.15;
+import { UUPS } from "../lib/proxy/UUPS.sol";
+import { Ownable } from "../lib/utils/Ownable.sol";
+import { ERC1967Proxy } from "../lib/proxy/ERC1967Proxy.sol";
+import { ManagerStorageV1 } from "./storage/ManagerStorageV1.sol";
+import { IManager } from "./IManager.sol";
+import { IToken } from "../token/IToken.sol";
+import { IBaseMetadata } from "../token/metadata/interfaces/IBaseMetadata.sol";
+import { IAuction } from "../auction/IAuction.sol";
+import { ITreasury } from "../governance/treasury/ITreasury.sol";
+import { IGovernor } from "../governance/governor/IGovernor.sol";
+
+contract Manager is IManager, UUPS, Ownable, ManagerStorageV1 {
+    address public immutable tokenImpl;   // public state variable (getter)
+    address public immutable metadataImpl;   // public state variable (getter)
+    address public immutable auctionImpl;   // public state variable (getter)
+    address public immutable treasuryImpl;   // public state variable (getter)
+    address public immutable governorImpl;   // public state variable (getter)
+    constructor( address _tokenImpl, address _metadataImpl, address _auctionImpl, address _treasuryImpl, address _governorImpl ) payable initializer;
+    function initialize(address _owner) external initializer;
+    function deploy( FounderParams[] calldata _founderParams, TokenParams calldata _tokenParams, AuctionParams calldata _auctionParams, GovParams calldata _govParams ) external returns ( address token, address metadata, address auction, address treasury, address governor );
+    function getAddresses(address _token) external view returns ( address metadata, address auction, address treasury, address governor );
+    function isRegisteredUpgrade(address _baseImpl, address _upgradeImpl) external view returns (bool);
+    function registerUpgrade(address _baseImpl, address _upgradeImpl) external onlyOwner;
+    function removeUpgrade(address _baseImpl, address _upgradeImpl) external onlyOwner;
+}

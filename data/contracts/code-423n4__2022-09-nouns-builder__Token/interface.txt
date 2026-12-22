@@ -1,0 +1,27 @@
+pragma solidity 0.8.15;
+import { UUPS } from "../lib/proxy/UUPS.sol";
+import { ReentrancyGuard } from "../lib/utils/ReentrancyGuard.sol";
+import { ERC721Votes } from "../lib/token/ERC721Votes.sol";
+import { ERC721 } from "../lib/token/ERC721.sol";
+import { TokenStorageV1 } from "./storage/TokenStorageV1.sol";
+import { IBaseMetadata } from "./metadata/interfaces/IBaseMetadata.sol";
+import { IManager } from "../manager/IManager.sol";
+import { IToken } from "./IToken.sol";
+
+contract Token is IToken, UUPS, ReentrancyGuard, ERC721Votes, TokenStorageV1 {
+    constructor(address _manager) payable initializer;
+    function initialize( IManager.FounderParams[] calldata _founders, bytes calldata _initStrings, address _metadataRenderer, address _auction ) external initializer;
+    function mint() external nonReentrant returns (uint256 tokenId);
+    function burn(uint256 _tokenId) external;
+    function tokenURI(uint256 _tokenId) public view override(IToken, ERC721) returns (string memory);
+    function contractURI() public view override(IToken, ERC721) returns (string memory);
+    function totalFounders() external view returns (uint256);
+    function totalFounderOwnership() external view returns (uint256);
+    function getFounder(uint256 _founderId) external view returns (Founder memory);
+    function getFounders() external view returns (Founder[] memory);
+    function getScheduledRecipient(uint256 _tokenId) external view returns (Founder memory);
+    function totalSupply() external view returns (uint256);
+    function auction() external view returns (address);
+    function metadataRenderer() external view returns (address);
+    function owner() public view returns (address);
+}

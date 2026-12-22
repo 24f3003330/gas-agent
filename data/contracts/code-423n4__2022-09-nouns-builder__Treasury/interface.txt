@@ -1,0 +1,29 @@
+pragma solidity 0.8.15;
+import { UUPS } from "../../lib/proxy/UUPS.sol";
+import { Ownable } from "../../lib/utils/Ownable.sol";
+import { ERC721TokenReceiver, ERC1155TokenReceiver } from "../../lib/utils/TokenReceiver.sol";
+import { SafeCast } from "../../lib/utils/SafeCast.sol";
+import { TreasuryStorageV1 } from "./storage/TreasuryStorageV1.sol";
+import { ITreasury } from "./ITreasury.sol";
+import { IManager } from "../../manager/IManager.sol";
+
+contract Treasury is ITreasury, UUPS, Ownable, TreasuryStorageV1 {
+    constructor(address _manager) payable initializer;
+    function initialize(address _governor, uint256 _delay) external initializer;
+    function timestamp(bytes32 _proposalId) external view returns (uint256);
+    function isExpired(bytes32 _proposalId) external view returns (bool);
+    function isQueued(bytes32 _proposalId) public view returns (bool);
+    function isReady(bytes32 _proposalId) public view returns (bool);
+    function hashProposal( address[] calldata _targets, uint256[] calldata _values, bytes[] calldata _calldatas, bytes32 _descriptionHash ) public pure returns (bytes32);
+    function queue(bytes32 _proposalId) external onlyOwner returns (uint256 eta);
+    function execute( address[] calldata _targets, uint256[] calldata _values, bytes[] calldata _calldatas, bytes32 _descriptionHash ) external payable onlyOwner;
+    function cancel(bytes32 _proposalId) external onlyOwner;
+    function delay() external view returns (uint256);
+    function gracePeriod() external view returns (uint256);
+    function updateDelay(uint256 _newDelay) external;
+    function updateGracePeriod(uint256 _newGracePeriod) external;
+    function onERC721Received( address, address, uint256, bytes memory ) public pure returns (bytes4);
+    function onERC1155Received( address, address, uint256, uint256, bytes memory ) public pure returns (bytes4);
+    function onERC1155BatchReceived( address, address, uint256[] memory, uint256[] memory, bytes memory ) public pure returns (bytes4);
+    receive() external payable;
+}

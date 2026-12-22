@@ -1,0 +1,418 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.15;
+
+import { UUPS } from "../../lib/proxy/UUPS.sol";
+import { Ownable } from "../../lib/utils/Ownable.sol";
+import { EIP712 } from "../../lib/utils/EIP712.sol";
+import { SafeCast } from "../../lib/utils/SafeCast.sol";
+
+import { GovernorStorageV1 } from "./storage/GovernorStorageV1.sol";
+import { Token } from "../../token/Token.sol";
+import { Treasury } from "../treasury/Treasury.sol";
+import { IManager } from "../../manager/IManager.sol";
+import { IGovernor } from "./IGovernor.sol";
+
+/// @title Governor
+/// @author Rohan Kulkarni
+/// @notice A DAO's proposal manager and transaction scheduler
+/// Modified from:
+/// - OpenZeppelin Contracts v4.7.3 (governance/extensions/GovernorTimelockControl.sol)
+/// - NounsDAOLogicV1.sol commit 2cbe6c7 - licensed under the BSD-3-Clause license.
+contract Governor is IGovernor, UUPS, Ownable, EIP712, GovernorStorageV1 {
+    ///                                                          ///
+    ///                         CONSTANTS                        ///
+    ///                                                          ///
+
+    /// @notice The EIP-712 typehash to vote with a signature
+    bytes32 public constant VOTE_TYPEHASH = keccak256("Vote(address voter,uint256 proposalId,uint256 support,uint256 nonce,uint256 deadline)");
+
+    ///                                                          ///
+    ///                         IMMUTABLES                       ///
+    ///                                                          ///
+
+    /// @notice The contract upgrade manager
+    IManager private immutable manager;
+
+    ///                                                          ///
+    ///                         CONSTRUCTOR                      ///
+    ///                                                          ///
+
+    /// @param _manager The contract upgrade manager address
+    constructor(address _manager) payable initializer {
+        manager = IManager(_manager);
+    }
+
+    ///                                                          ///
+    ///                         INITIALIZER                      ///
+    ///                                                          ///
+
+    /// @notice Initializes a DAO's governor
+    /// @param _treasury The DAO's treasury address
+    /// @param _token The DAO's governance token address
+    /// @param _vetoer The address eligible to veto proposals
+    /// @param _votingDelay The voting delay
+    /// @param _votingPeriod The voting period
+    /// @param _proposalThresholdBps The proposal threshold basis points
+    /// @param _quorumThresholdBps The quorum threshold basis points
+    function initialize(
+        address _treasury,
+        address _token,
+        address _vetoer,
+        uint256 _votingDelay,
+        uint256 _votingPeriod,
+        uint256 _proposalThresholdBps,
+        uint256 _quorumThresholdBps
+    ) external initializer {
+        if (msg.sender != address(manager)) revert ONLY_MANAGER();
+        if (_treasury == address(0)) revert ADDRESS_ZERO();
+        if (_token == address(0)) revert ADDRESS_ZERO();
+
+        settings.treasury = Treasury(payable(_treasury));
+        settings.token = Token(_token);
+        settings.vetoer = _vetoer;
+        settings.votingDelay = SafeCast.toUint48(_votingDelay);
+        settings.votingPeriod = SafeCast.toUint48(_votingPeriod);
+        settings.proposalThresholdBps = SafeCast.toUint16(_proposalThresholdBps);
+        settings.quorumThresholdBps = SafeCast.toUint16(_quorumThresholdBps);
+
+        __EIP712_init(string.concat(settings.token.symbol(), " GOV"), "1");
+        __Ownable_init(_treasury);
+    }
+
+    ///                                                          ///
+    ///                         HASH PROPOSAL                    ///
+    ///                                                          ///
+
+    function hashProposal(
+        address[] memory _targets,
+        uint256[] memory _values,
+        bytes[] memory _calldatas,
+        bytes32 _descriptionHash
+    ) public pure returns (bytes32) {
+        return keccak256(abi.encode(_targets, _values, _calldatas, _descriptionHash));
+    }
+
+    ///                                                          ///
+    ///                        CREATE PROPOSAL                   ///
+    ///                                                          ///
+
+    function propose(
+        address[] memory _targets,
+        uint256[] memory _values,
+        bytes[] memory _calldatas,
+        string memory _description
+    ) external returns (bytes32) {
+        uint256 currentProposalThreshold = proposalThreshold();
+
+        unchecked {
+            if (getVotes(msg.sender, block.timestamp - 1) < currentProposalThreshold) revert BELOW_PROPOSAL_THRESHOLD();
+        }
+
+        uint256 numTargets = _targets.length;
+        if (numTargets == 0) revert PROPOSAL_TARGET_MISSING();
+        if (numTargets != _values.length) revert PROPOSAL_LENGTH_MISMATCH();
+        if (numTargets != _calldatas.length) revert PROPOSAL_LENGTH_MISMATCH();
+
+        bytes32 descriptionHash = keccak256(bytes(_description));
+        bytes32 proposalId = hashProposal(_targets, _values, _calldatas, descriptionHash);
+        Proposal storage proposal = proposals[proposalId];
+        if (proposal.voteStart != 0) revert PROPOSAL_EXISTS(proposalId);
+
+        uint256 snapshot;
+        uint256 deadline;
+        unchecked {
+            snapshot = block.timestamp + settings.votingDelay;
+            deadline = snapshot + settings.votingPeriod;
+        }
+
+        proposal.voteStart = uint32(snapshot);
+        proposal.voteEnd = uint32(deadline);
+        proposal.proposalThreshold = uint32(currentProposalThreshold);
+        proposal.quorumVotes = uint32(quorum());
+        proposal.proposer = msg.sender;
+        proposal.timeCreated = uint32(block.timestamp);
+
+        emit ProposalCreated(proposalId, _targets, _values, _calldatas, _description, descriptionHash, proposal);
+        return proposalId;
+    }
+
+    ///                                                          ///
+    ///                          CAST VOTE                       ///
+    ///                                                          ///
+
+    function castVote(bytes32 _proposalId, uint256 _support) external returns (uint256) {
+        return _castVote(_proposalId, msg.sender, _support, "");
+    }
+
+    function castVoteWithReason(
+        bytes32 _proposalId,
+        uint256 _support,
+        string memory _reason
+    ) external returns (uint256) {
+        return _castVote(_proposalId, msg.sender, _support, _reason);
+    }
+
+    function castVoteBySig(
+        address _voter,
+        bytes32 _proposalId,
+        uint256 _support,
+        uint256 _deadline,
+        uint8 _v,
+        bytes32 _r,
+        bytes32 _s
+    ) external returns (uint256) {
+        if (block.timestamp > _deadline) revert EXPIRED_SIGNATURE();
+
+        bytes32 digest;
+        unchecked {
+            digest = keccak256(
+                abi.encodePacked(
+                    "\x19\x01",
+                    DOMAIN_SEPARATOR(),
+                    keccak256(abi.encode(VOTE_TYPEHASH, _voter, _proposalId, _support, nonces[_voter]++, _deadline))
+                )
+            );
+        }
+
+        address recoveredAddress = ecrecover(digest, _v, _r, _s);
+        if (recoveredAddress == address(0) || recoveredAddress != _voter) revert INVALID_SIGNATURE();
+
+        return _castVote(_proposalId, _voter, _support, "");
+    }
+
+    function _castVote(
+        bytes32 _proposalId,
+        address _voter,
+        uint256 _support,
+        string memory _reason
+    ) internal returns (uint256) {
+        if (state(_proposalId) != ProposalState.Active) revert VOTING_NOT_STARTED();
+        if (hasVoted[_proposalId][_voter]) revert ALREADY_VOTED();
+        if (_support > 2) revert INVALID_VOTE();
+
+        hasVoted[_proposalId][_voter] = true;
+        Proposal storage proposal = proposals[_proposalId];
+
+        uint256 weight;
+        unchecked {
+            weight = getVotes(_voter, proposal.timeCreated);
+            if (_support == 0) {
+                proposal.againstVotes += uint32(weight);
+            } else if (_support == 1) {
+                proposal.forVotes += uint32(weight);
+            } else {
+                proposal.abstainVotes += uint32(weight);
+            }
+        }
+
+        emit VoteCast(_voter, _proposalId, _support, weight, _reason);
+        return weight;
+    }
+
+    ///                                                          ///
+    ///                        QUEUE PROPOSAL                    ///
+    ///                                                          ///
+
+    function queue(bytes32 _proposalId) external returns (uint256 eta) {
+        if (state(_proposalId) != ProposalState.Succeeded) revert PROPOSAL_UNSUCCESSFUL();
+        eta = settings.treasury.queue(_proposalId);
+        emit ProposalQueued(_proposalId, eta);
+    }
+
+    ///                                                          ///
+    ///                       EXECUTE PROPOSAL                   ///
+    ///                                                          ///
+
+    function execute(
+        address[] calldata _targets,
+        uint256[] calldata _values,
+        bytes[] calldata _calldatas,
+        bytes32 _descriptionHash
+    ) external payable returns (bytes32) {
+        bytes32 proposalId = hashProposal(_targets, _values, _calldatas, _descriptionHash);
+        if (state(proposalId) != ProposalState.Queued) revert PROPOSAL_NOT_QUEUED(proposalId);
+
+        proposals[proposalId].executed = true;
+        settings.treasury.execute{ value: msg.value }(_targets, _values, _calldatas, _descriptionHash);
+        emit ProposalExecuted(proposalId);
+        return proposalId;
+    }
+
+    ///                                                          ///
+    ///                        CANCEL PROPOSAL                   ///
+    ///                                                          ///
+
+    function cancel(bytes32 _proposalId) external {
+        if (state(_proposalId) == ProposalState.Executed) revert PROPOSAL_ALREADY_EXECUTED();
+
+        Proposal memory proposal = proposals[_proposalId];
+        unchecked {
+            if (msg.sender != proposal.proposer && getVotes(proposal.proposer, block.timestamp - 1) > proposal.proposalThreshold)
+                revert INVALID_CANCEL();
+        }
+
+        proposals[_proposalId].canceled = true;
+        if (settings.treasury.isQueued(_proposalId)) {
+            settings.treasury.cancel(_proposalId);
+        }
+
+        emit ProposalCanceled(_proposalId);
+    }
+
+    ///                                                          ///
+    ///                        VETO PROPOSAL                     ///
+    ///                                                          ///
+
+    function veto(bytes32 _proposalId) external {
+        if (msg.sender != settings.vetoer) revert ONLY_VETOER();
+        if (state(_proposalId) == ProposalState.Executed) revert PROPOSAL_ALREADY_EXECUTED();
+
+        Proposal storage proposal = proposals[_proposalId];
+        proposal.vetoed = true;
+
+        if (settings.treasury.isQueued(_proposalId)) {
+            settings.treasury.cancel(_proposalId);
+        }
+
+        emit ProposalVetoed(_proposalId);
+    }
+
+    ///                                                          ///
+    ///                        PROPOSAL STATE                    ///
+    ///                                                          ///
+
+    function state(bytes32 _proposalId) public view returns (ProposalState) {
+        Proposal storage proposal = proposals[_proposalId];
+
+        if (proposal.voteStart == 0) revert PROPOSAL_DOES_NOT_EXIST();
+        if (proposal.executed) return ProposalState.Executed;
+        if (proposal.canceled) return ProposalState.Canceled;
+        if (proposal.vetoed) return ProposalState.Vetoed;
+        if (block.timestamp < proposal.voteStart) return ProposalState.Pending;
+        if (block.timestamp < proposal.voteEnd) return ProposalState.Active;
+        if (proposal.forVotes < proposal.againstVotes || proposal.forVotes < proposal.quorumVotes) return ProposalState.Defeated;
+        if (settings.treasury.timestamp(_proposalId) == 0) return ProposalState.Succeeded;
+        if (settings.treasury.isExpired(_proposalId)) return ProposalState.Expired;
+        return ProposalState.Queued;
+    }
+
+    function getVotes(address _account, uint256 _timestamp) public view returns (uint256) {
+        return settings.token.getPastVotes(_account, _timestamp);
+    }
+
+    function proposalThreshold() public view returns (uint256) {
+        unchecked {
+            return (settings.token.totalSupply() * settings.proposalThresholdBps) / 10_000;
+        }
+    }
+
+    function quorum() public view returns (uint256) {
+        unchecked {
+            return (settings.token.totalSupply() * settings.quorumThresholdBps) / 10_000;
+        }
+    }
+
+    function getProposal(bytes32 _proposalId) external view returns (Proposal memory) {
+        return proposals[_proposalId];
+    }
+
+    function proposalSnapshot(bytes32 _proposalId) external view returns (uint256) {
+        return proposals[_proposalId].voteStart;
+    }
+
+    function proposalDeadline(bytes32 _proposalId) external view returns (uint256) {
+        return proposals[_proposalId].voteEnd;
+    }
+
+    function proposalVotes(bytes32 _proposalId)
+        external
+        view
+        returns (
+            uint256,
+            uint256,
+            uint256
+        )
+    {
+        Proposal storage proposal = proposals[_proposalId];
+        return (proposal.againstVotes, proposal.forVotes, proposal.abstainVotes);
+    }
+
+    function proposalEta(bytes32 _proposalId) external view returns (uint256) {
+        return settings.treasury.timestamp(_proposalId);
+    }
+
+    ///                                                          ///
+    ///                      GOVERNOR SETTINGS                   ///
+    ///                                                          ///
+
+    function proposalThresholdBps() external view returns (uint256) {
+        return settings.proposalThresholdBps;
+    }
+
+    function quorumThresholdBps() external view returns (uint256) {
+        return settings.quorumThresholdBps;
+    }
+
+    function votingDelay() external view returns (uint256) {
+        return settings.votingDelay;
+    }
+
+    function votingPeriod() external view returns (uint256) {
+        return settings.votingPeriod;
+    }
+
+    function vetoer() external view returns (address) {
+        return settings.vetoer;
+    }
+
+    function token() external view returns (address) {
+        return address(settings.token);
+    }
+
+    function treasury() external view returns (address) {
+        return address(settings.treasury);
+    }
+
+    ///                                                          ///
+    ///                       UPDATE SETTINGS                    ///
+    ///                                                          ///
+
+    function updateVotingDelay(uint256 _newVotingDelay) external onlyOwner {
+        emit VotingDelayUpdated(settings.votingDelay, _newVotingDelay);
+        settings.votingDelay = SafeCast.toUint48(_newVotingDelay);
+    }
+
+    function updateVotingPeriod(uint256 _newVotingPeriod) external onlyOwner {
+        emit VotingPeriodUpdated(settings.votingPeriod, _newVotingPeriod);
+        settings.votingPeriod = SafeCast.toUint48(_newVotingPeriod);
+    }
+
+    function updateProposalThresholdBps(uint256 _newProposalThresholdBps) external onlyOwner {
+        emit ProposalThresholdBpsUpdated(settings.proposalThresholdBps, _newProposalThresholdBps);
+        settings.proposalThresholdBps = SafeCast.toUint16(_newProposalThresholdBps);
+    }
+
+    function updateQuorumThresholdBps(uint256 _newQuorumVotesBps) external onlyOwner {
+        emit QuorumVotesBpsUpdated(settings.quorumThresholdBps, _newQuorumVotesBps);
+        settings.quorumThresholdBps = SafeCast.toUint16(_newQuorumVotesBps);
+    }
+
+    function updateVetoer(address _newVetoer) external onlyOwner {
+        if (_newVetoer == address(0)) revert ADDRESS_ZERO();
+        emit VetoerUpdated(settings.vetoer, _newVetoer);
+        settings.vetoer = _newVetoer;
+    }
+
+    function burnVetoer() external onlyOwner {
+        emit VetoerUpdated(settings.vetoer, address(0));
+        delete settings.vetoer;
+    }
+
+    ///                                                          ///
+    ///                       GOVERNOR UPGRADE                   ///
+    ///                                                          ///
+
+    function _authorizeUpgrade(address _newImpl) internal view override onlyOwner {
+        if (!manager.isRegisteredUpgrade(_getImplementation(), _newImpl)) revert INVALID_UPGRADE(_newImpl);
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "cid": "code-423n4__2022-09-nouns-builder__Governor",
+  "repo_id": "code-423n4__2022-09-nouns-builder",
+  "contract": "Governor",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "38d99eec30b0f335",
+  "lines": 282,
+  "measured_at": "2026-12-22 23:04:39",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. Did you mean \"transferOwnership\"? | --> src/governance/governor/Governor.sol:47:9:",
+  "tests_total": 77,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}
