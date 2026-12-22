@@ -1,0 +1,23 @@
+{
+  "cid": "corddry__YieldSpaceAMO__YieldSpaceAMO",
+  "repo_id": "corddry__YieldSpaceAMO",
+  "contract": "YieldSpaceAMO",
+  "variant": "gen-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "801539e4413bfcff",
+  "lines": 277,
+  "measured_at": "2026-12-22 23:03:48",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7364): Different number of components on the left hand side (3) than on the right hand side (1). | --> src/YieldSpaceAMO.sol:77:9:",
+  "tests_total": 37,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 2.2
+}

@@ -1,0 +1,1 @@
+I'll inspect the available interfaces and any existing YieldSpaceAMO references so the contract matches the expected calls and signatures.
