@@ -1,0 +1,23 @@
+{
+  "cid": "z0r0z__veSUSHI__VeSUSHI",
+  "repo_id": "z0r0z__veSUSHI",
+  "contract": "VeSUSHI",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "479c03c8d46e6af1",
+  "lines": 158,
+  "measured_at": "2026-12-22 22:11:25",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9582): Member \"toUint192\" not found or not visible after argument-dependent lookup in uint256. | --> src/VeSUSHI.sol:222:62:",
+  "tests_total": 16,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}

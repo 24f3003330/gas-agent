@@ -1,0 +1,23 @@
+{
+  "cid": "z0r0z__veSUSHI__VeSUSHI",
+  "repo_id": "z0r0z__veSUSHI",
+  "contract": "VeSUSHI",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "ffc0c72945117046",
+  "lines": 180,
+  "measured_at": "2026-12-22 22:11:24",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. Did you mean \"Transfer\" or \"transfer\"? | --> src/VeSUSHI.sol:88:9:",
+  "tests_total": 16,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}
