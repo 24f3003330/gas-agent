@@ -1,0 +1,32 @@
+[
+  {
+    "cid": "slice-so__hooks__LogisticVRGDAPrices",
+    "repo_id": "slice-so__hooks",
+    "full_name": "slice-so/hooks",
+    "commit": "1074db7ff4cc5854e5babf622a9ce6b1f768bf0b",
+    "contract": "LogisticVRGDAPrices",
+    "path": "src/VRGDA/LogisticVRGDAPrices.sol",
+    "lines": 134,
+    "kind": "contract",
+    "internals": "yes",
+    "test_contracts": "LogisticVRGDATest",
+    "baseline_tests": 13,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "slice-so__hooks__VRGDAPrices",
+    "repo_id": "slice-so__hooks",
+    "full_name": "slice-so/hooks",
+    "commit": "1074db7ff4cc5854e5babf622a9ce6b1f768bf0b",
+    "contract": "VRGDAPrices",
+    "path": "src/VRGDA/VRGDAPrices.sol",
+    "lines": 77,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "LinearVRGDATest",
+    "baseline_tests": 8,
+    "include": "yes",
+    "list": 3
+  }
+]

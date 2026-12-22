@@ -1,0 +1,90 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testAlwaystargetPriceInRightConditions(uint256)": {
+      "ok": true,
+      "gas": 10512
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingAdjustedByQuantity()": {
+      "ok": true,
+      "gas": 18267
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testPricingBasic()": {
+      "ok": true,
+      "gas": 10286
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceErc20()": {
+      "ok": true,
+      "gas": 27692
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceEth()": {
+      "ok": true,
+      "gas": 27681
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testProductPriceMultiple()": {
+      "ok": true,
+      "gas": 31070
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testSetMultiplePrices()": {
+      "ok": true,
+      "gas": 182221
+    },
+    "test/LinearVRGDA.t.sol:LinearVRGDATest::testTargetPrice()": {
+      "ok": true,
+      "gas": 11131
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testAlwaysTargetPriceInRightConditions(uint256)": {
+      "ok": true,
+      "gas": 12865
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testFailOverflowForBeyondLimitTokens(uint256,uint256)": {
+      "ok": true,
+      "gas": 11694
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testGetTargetSaleTimeDoesNotRevertEarly()": {
+      "ok": true,
+      "gas": 6741
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testGetTargetSaleTimeRevertsWhenExpected()": {
+      "ok": true,
+      "gas": 9182
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testNoOverflowForAllTokens(uint256,uint256)": {
+      "ok": true,
+      "gas": 12579
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testNoOverflowForMostTokens(uint256,uint256)": {
+      "ok": true,
+      "gas": 12602
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testPricingAdjustedByQuantity()": {
+      "ok": true,
+      "gas": 24314
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testPricingBasic()": {
+      "ok": true,
+      "gas": 11435
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testProductPriceErc20()": {
+      "ok": true,
+      "gas": 30001
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testProductPriceEth()": {
+      "ok": true,
+      "gas": 30034
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testProductPriceMultiple()": {
+      "ok": true,
+      "gas": 36077
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testSetMultiplePrices()": {
+      "ok": true,
+      "gas": 194147
+    },
+    "test/LogisticVRGDA.t.sol:LogisticVRGDATest::testTargetPrice()": {
+      "ok": true,
+      "gas": 13500
+    }
+  }
+}

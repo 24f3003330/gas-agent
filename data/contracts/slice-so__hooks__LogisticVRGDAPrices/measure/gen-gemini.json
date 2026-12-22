@@ -1,0 +1,23 @@
+{
+  "cid": "slice-so__hooks__LogisticVRGDAPrices",
+  "repo_id": "slice-so__hooks",
+  "contract": "LogisticVRGDAPrices",
+  "variant": "gen-gemini",
+  "source": "gemini",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "c75e9350724def11",
+  "lines": 125,
+  "measured_at": "2026-12-22 20:01:53",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. Did you mean \"IProductsModule\"? | --> src/VRGDA/LogisticVRGDAPrices.sol:27:53:",
+  "tests_total": 13,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

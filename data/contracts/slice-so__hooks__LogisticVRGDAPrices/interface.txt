@@ -1,0 +1,15 @@
+pragma solidity >=0.8.0;
+import { wadMul, toWadUnsafe, wadLn, unsafeWadDiv, toDaysWadUnsafe, unsafeDiv, wadExp, unsafeWadMul } from "../utils/SignedWadMath.sol";
+import { IProductsModule } from "../Slice/interfaces/IProductsModule.sol";
+import { LogisticProductParams } from "./structs/LogisticProductParams.sol";
+import { LogisticVRGDAParams } from "./structs/LogisticVRGDAParams.sol";
+import { VRGDAPrices } from "./VRGDAPrices.sol";
+
+contract LogisticVRGDAPrices is VRGDAPrices {
+    constructor(address productsModuleAddress) VRGDAPrices(productsModuleAddress);
+    function setProductPrice( uint256 slicerId, uint256 productId, address[] memory currencies, int256[] memory targetPrices, int256 priceDecayPercent, int256 timeScale ) external onlyProductOwner(slicerId, productId);
+    function getVRGDALogisticPrice( int256 targetPrice, int256 decayConstant, int256 timeSinceStart, int256 logisticLimit, int256 logisticLimitDouble, uint256 sold, int256 timeFactor ) public pure returns (uint256);
+    function getAdjustedVRGDALogisticPrice( int256 targetPrice, int256 decayConstant, int256 timeSinceStart, int256 logisticLimit, uint256 sold, int256 timeFactor, uint256 quantity ) public pure returns (uint256 price);
+    function getTargetSaleTime(int256 saleFactor, int256 timeFactor) public pure override returns (int256);
+    function productPrice( uint256 slicerId, uint256 productId, address currency, uint256 quantity, address, bytes memory ) public view override returns (uint256 ethPrice, uint256 currencyPrice);
+}

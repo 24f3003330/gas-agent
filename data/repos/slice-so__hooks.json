@@ -1,0 +1,15 @@
+{
+  "repo_id": "slice-so__hooks",
+  "full_name": "slice-so/hooks",
+  "url": "https://github.com/slice-so/hooks",
+  "stars": "50",
+  "commit": "1074db7ff4cc5854e5babf622a9ce6b1f768bf0b",
+  "commit_date": "2022-10-11T20:58:17+02:00",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 21,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 1.2,
+  "forge": "0.3.0"
+}
