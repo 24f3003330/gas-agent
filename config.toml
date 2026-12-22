@@ -28,7 +28,7 @@ target_repos = 120                   # only for the single-person "filter" comma
 min_passing_tests = 3                # a repo needs at least this many passing tests
 build_timeout = 900                  # seconds
 test_timeout = 900
-run_npm_install = false              # true = try "npm install" for repos that need node_modules
+run_npm_install = true             # true = try "npm install" for repos that need node_modules
 
 [foundry]
 forge = "forge"                      # or a full path, e.g. "C:/Users/you/.foundry/bin/forge.exe"
