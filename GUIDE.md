@@ -160,13 +160,13 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 |---|---|---|
 | `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Not needed, leave it empty. Only used if you switch the list off and search GitHub yourself. Git never signs in with it. |
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey | Free tier. |
-| `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Needed for the specs and for one of the five models (`gptoss`). |
+| `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Used for the specs. |
 | `OPENAI_API_KEY` | https://platform.openai.com/api-keys | Optional: only if you switch ChatGPT to the paid API. |
 | `ANTHROPIC_API_KEY` | https://platform.claude.com (API keys page) | Optional: only if you switch Claude to the paid API. |
 
-### The apps for Claude and ChatGPT
+### The apps for Claude, ChatGPT and Grok
 
-The agent sends its prompts to these apps by itself. You only install them and sign in once. Codex needs Node.js (step 1d).
+The agent sends its prompts to these apps by itself. You only install them and sign in once. The last two need Node.js (step 1d).
 
 1. **Claude Code**: https://code.claude.com/docs. Then run `claude auth login`. The agent always uses this login. It ignores API keys and other services (such as OpenRouter) that you set up for Claude Code, and does not change those settings.
 2. **Codex** (ChatGPT):
@@ -174,7 +174,7 @@ The agent sends its prompts to these apps by itself. You only install them and s
    npm install -g @openai/codex
    codex login
    ```
-3. Only if you add xAI's Grok (`grok_app`) to the models yourself, **Grok Build**. Groq, which we use, is another company and needs no app:
+3. **Grok Build** (xAI's Grok; not the same as Groq, which writes the specs):
    ```powershell
    npm install -g @xai-official/grok
    grok login
@@ -196,8 +196,8 @@ If a model answers **"model not found"**, run `python agent.py models gemini_lit
 |---|---|---|
 | `chatgpt_app` (default) | `gpt-6-luna` through Codex | The model OpenAI names for free accounts |
 | `gemini_lite` (default) | `gemini-3.5-flash-lite` (Gemini API) | Google's free tier. The bigger `gemini-3.5-flash` was overloaded too often. |
-| `gptoss` (default) | `openai/gpt-oss-120b` through Groq's free API | An open model by OpenAI (not ChatGPT). Uses the same `GROQ_API_KEY` as the specs, which a different model (Qwen) writes. |
-| `grok_app` (option) | `grok-4.7` through Grok Build | What the app chose for the first account we tested. It also gets the sentence "You have no tools and no access to files ..." (in `gasagent/apps.py`), because otherwise it only says that it will look at the files. |
+| `gptoss` (option) | `openai/gpt-oss-120b` through Groq's free API | An open model by OpenAI (not ChatGPT). Uses the same `GROQ_API_KEY` as the specs, which a different model (Qwen) writes. |
+| `grok_app` (default) | `grok-4.7` through Grok Build | What the app chose for the first account we tested. It also gets the sentence "You have no tools and no access to files ..." (in `gasagent/apps.py`), because otherwise it only says that it will look at the files. |
 | `claude_sonnet` (default) | `claude-sonnet-5-6` through Claude Code | |
 | `claude_haiku` (default) | `claude-haiku-5-5` through Claude Code | |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |
@@ -346,7 +346,7 @@ Repos that were finished with fewer models are completed first: the next `run` a
 | `min_lines` / `max_lines` (*) | 40 / 600 | Contract size range. |
 | `ai_cutoff` (*) | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
 | `min_stars` (*) | 3 | Lower it to find more pre-cutoff repos. |
-| `generators` / `optimizers` | chatgpt_app, gptoss, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
+| `generators` / `optimizers` | chatgpt_app, grok_app, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
 | `ask_to_paste` | false | `true` = `run` asks you to paste answers Gemini did not give. |
 | `optimize_ai` | `"self"` | `"all"` lets every model optimize every model's code (3 times more calls). |
 | `temperature` | 0.2 | Same for every model. |

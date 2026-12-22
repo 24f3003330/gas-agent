@@ -53,8 +53,8 @@ max_retries = 6
 spec_writer = "groq"
 # The five compared models. All run by themselves: Gemini through its free API, the others through
 # their makers' own command line apps, signed in with your own account (see GUIDE.md, step 3).
-generators  = ["chatgpt_app", "gptoss", "claude_sonnet", "claude_haiku", "gemini_lite"]
-optimizers  = ["chatgpt_app", "gptoss", "claude_sonnet", "claude_haiku", "gemini_lite"]
+generators  = ["chatgpt_app", "grok_app", "claude_sonnet", "claude_haiku", "gemini_lite"]
+optimizers  = ["chatgpt_app", "grok_app", "claude_sonnet", "claude_haiku", "gemini_lite"]
 # true = when a model gives no answer, `run` stops and asks you to paste it from the website.
 # false = it leaves that model for later and carries on.
 ask_to_paste = false
@@ -154,7 +154,7 @@ base_url = "https://grok.com"
 model = "grok.com (free account)"
 
 # Groq (with a q, the free API; not xAI's Grok). It runs open models of several makers. "groq" writes the
-# specs with Qwen; "gptoss" is one of the five compared models: OpenAI's open model gpt-oss-120b (not ChatGPT).
+# specs with Qwen; "gptoss" (OpenAI's open model gpt-oss-120b, not ChatGPT) is an option, not compared by default.
 [providers.groq]
 base_url = "https://api.groq.com/openai/v1"
 api_key_env = "GROQ_API_KEY"
