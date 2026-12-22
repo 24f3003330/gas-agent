@@ -283,6 +283,8 @@ python agent.py report
 ```
 **The one file to present or share is `reports/study-report.xlsx`.** It holds everything below in one Excel workbook: a Summary sheet with the headline numbers, the three charts, a README sheet on how each number is measured, and the full tables (Groups, Results, Repos, Contracts). Close it in Excel before you run `report` again, because Windows locks open files.
 
+The same file is in the team repository as **`results/study-report.xlsx`**, so anyone can download it from GitHub. Every `run` and every `report` updates it from everyone's pushed results. On your own computer, open the one in `reports/`: git cannot update the shared one while Excel has it open.
+
 Everything goes into `reports/` (on your PC only, made fresh each time, so run `report` again after a `git pull` to get the newest numbers):
 
 | File | What is in it |

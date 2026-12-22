@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.png binary
 data/queue/next.txt merge=union
+*.xlsx binary

@@ -190,12 +190,16 @@ def main() -> None:
         log("master list pushed; everyone can now 'git pull' and use 'python agent.py run --n 10'")
         return
     if c == "report":
-        from gasagent.queue import GitError, ensure_repo, sync
+        from gasagent.queue import GitError, ensure_repo, publish_report, sync
         try:
             ensure_repo(cfg)
             sync(cfg)
         except (SystemExit, GitError) as e:
             log(f"(using local data only: {e})")
+            report.report(cfg)
+        else:
+            publish_report(cfg)
+        return
     if c == "paste":
         from gasagent.paste import paste
         return paste(cfg, a.target)
@@ -226,7 +230,7 @@ def main() -> None:
         generate.optimize(cfg, models=models, include_incorrect=a.include_incorrect)
     if c == "all":
         measure.measure(cfg)
-    if c in ("report", "all"):
+    if c == "all":
         report.report(cfg)
 
 

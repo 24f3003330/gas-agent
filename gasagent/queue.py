@@ -13,11 +13,13 @@ same moment, git rejects the second push and that person simply claims different
 from __future__ import annotations
 
 import os
+import shutil
 import time
 from datetime import datetime, timezone
 
 from .common import FROM_ENV_FILE, LIST_VERSION, Config, log, read_json, run, write_json
 
+SHARED_REPORT = "results/study-report.xlsx"   # the team's copy of the Excel report, in the repository
 STATES = ("claimed", "done", "skipped", "released")
 
 
@@ -56,7 +58,8 @@ def sync(cfg: Config) -> None:
     code, out, err = _git(cfg, "pull", "--rebase", "--autostash", timeout=600)
     if code != 0:
         _git(cfg, "rebase", "--abort")
-        raise GitError("git pull failed: " + (err or out).strip()[:300])
+        hint = f" (Is {SHARED_REPORT} open in Excel? Close it and try again.)" if SHARED_REPORT in err else ""
+        raise GitError("git pull failed: " + (err or out).strip()[:300] + hint)
 
 
 def _rel(cfg: Config, p) -> str:
@@ -82,6 +85,43 @@ def commit_and_push(cfg: Config, paths: list, message: str) -> bool:
         time.sleep(2 + attempt * 3)
         sync(cfg)
     raise GitError("git push kept failing: " + err.strip()[:300])
+
+
+def publish_report(cfg: Config) -> None:
+    """Build the reports from everyone's results and push the Excel file, so the team sees it on GitHub.
+
+    Git cannot merge two Excel files. So if a teammate pushed first, the commit is taken back and the file is
+    made again from the newest results. A problem here never stops a run: the results themselves are pushed already.
+    """
+    from .report import report
+    shared = cfg.path.parent / SHARED_REPORT
+    made = cfg.reports / "study-report.xlsx"
+    try:
+        for attempt in range(3):
+            sync(cfg)
+            before = made.stat().st_mtime_ns if made.exists() else 0
+            report(cfg)
+            if not made.exists() or made.stat().st_mtime_ns == before:
+                return  # not made (a package is missing, or it is open in Excel); report() has said why
+            shared.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(made, shared)
+            _git(cfg, "add", "--", SHARED_REPORT)
+            code, out, err = _git(cfg, "commit", "-q", "-m", "report: update study-report.xlsx", "--", SHARED_REPORT)
+            if code != 0:
+                raise GitError((err or out).strip()[:300])
+            code, _, err = _git(cfg, "push", "-q", timeout=600)
+            if code == 0:
+                log(f"pushed {SHARED_REPORT}: the whole team can open it from GitHub")
+                return
+            _git(cfg, "reset", "-q", "--soft", "HEAD~1")
+            if _git(cfg, "cat-file", "-e", f"HEAD:{SHARED_REPORT}")[0] == 0:
+                _git(cfg, "checkout", "-q", "HEAD", "--", SHARED_REPORT)
+            else:
+                _git(cfg, "rm", "-q", "-f", "--", SHARED_REPORT)
+            time.sleep(2 + attempt * 3)
+        raise GitError(err.strip()[:300])
+    except (GitError, OSError) as e:
+        log(f"The Excel report was not pushed: {e}. Try again later with: python agent.py report")
 
 
 # ------------------------------------------------------------------ claims
@@ -431,6 +471,7 @@ def run_queue(cfg: Config, n: int) -> None:
     if not seen:
         log("Nothing left to claim. Everything in the list is done or being worked on.")
         return
+    publish_report(cfg)
     show_results(cfg, [c["repo_id"] for c in seen])
     if left:
         list_parked(cfg, left)
