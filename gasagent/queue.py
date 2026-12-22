@@ -105,8 +105,14 @@ def all_claims(cfg: Config) -> dict[str, dict]:
     return {f.stem: read_json(f) for f in cfg.claims_dir.glob("*.json")}
 
 
+def download_failed(claim: dict) -> bool:
+    """The repo could not be downloaded on that computer. This says nothing about the repo, so it stays free."""
+    from .filter_repos import DOWNLOAD_FAILED
+    return claim.get("status") == "skipped" and str(claim.get("note", "")).startswith(DOWNLOAD_FAILED)
+
+
 def is_free(cfg: Config, claim: dict | None, me: str) -> bool:
-    if claim is None or claim.get("status") == "released":
+    if claim is None or claim.get("status") == "released" or download_failed(claim):
         return True
     if claim.get("status") == "skipped" and cfg.use_list and claim.get("list") != LIST_VERSION:
         return True  # an older version of the agent could not use this repo, but it is on the list
@@ -278,12 +284,14 @@ def _summarize(missing: list[str]) -> str:
 def process_repo(cfg: Config, cand: dict) -> tuple[str, str, list]:
     """Run every stage for one repo. Returns (status, note, paths to commit)."""
     from . import generate, measure, pick
-    from .filter_repos import filter_one
+    from .filter_repos import DOWNLOAD_FAILED, filter_one
     rid = cand["repo_id"]
     only = {rid}
     paths = [cfg.repo_json(rid), cfg.picked_json(rid), cfg.data / "baseline" / f"{rid}.json"]
     row = filter_one(cfg, cand)
     if row["status"] != "ok":
+        if row["reason"].startswith(DOWNLOAD_FAILED):
+            return "released", "could not be downloaded, given back: " + row["reason"][:160], paths
         return "skipped", row["reason"][:200], paths
     pick.pick(cfg, only)
     rows = generate.contracts(cfg, only)
@@ -454,8 +462,8 @@ def queue_status(cfg: Config) -> None:
     total = len(queue_list(cfg))
     on_list = {c["repo_id"] for c in queue_list(cfg)}
     claims = {k: c for k, c in all_claims(cfg).items() if k in on_list
-              # skipped by an older version of the agent = not started (see is_free)
-              and not (cfg.use_list and c.get("status") == "skipped" and c.get("list") != LIST_VERSION)}
+              # skipped by an older version of the agent or not downloaded = not started (see is_free)
+              and not download_failed(c) and not (cfg.use_list and c.get("status") == "skipped" and c.get("list") != LIST_VERSION)}
     counts = {s: 0 for s in STATES}
     people: dict[str, dict[str, int]] = {}
     for c in claims.values():

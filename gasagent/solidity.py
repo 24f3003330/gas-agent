@@ -260,4 +260,5 @@ def forge_gas_report(cfg: Config, repo: Path, contract_name: str, rel_path: str,
     # --gas-report runs every call as its own transaction, and some tests fail only in that mode.
     # Per-function gas from failing tests means nothing, so leave it out (deployment gas is still right).
     funcs = {k: v.get("median") for k, v in (best.get("functions") or {}).items()} if code == 0 else {}
-    return {"deploy_gas": dep.get("gas"), "deploy_size": dep.get("size"), "functions": funcs}
+    # forge says 0 when it saw no direct deployment (e.g. a factory creates the contract), so 0 = not measured
+    return {"deploy_gas": dep.get("gas") or None, "deploy_size": dep.get("size"), "functions": funcs}

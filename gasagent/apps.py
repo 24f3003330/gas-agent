@@ -21,20 +21,31 @@ from pathlib import Path
 from .common import FROM_ENV_FILE
 
 TIMEOUT = 900  # seconds for one answer
+MAX_TOKENS = 32000  # longest answer Claude Code may ask for, thinking included
 
 TITLES = {"claude": "Claude Code", "codex": "Codex", "grok": "Grok Build"}
 HELP = {
-    "claude": "install Claude Code (https://code.claude.com/docs), then run 'claude' once and sign in",
+    "claude": "install Claude Code (https://code.claude.com/docs), then run 'claude auth login'",
     "codex": "install it with 'npm install -g @openai/codex', then run 'codex login'",
     "grok": "install it with 'npm install -g @xai-official/grok', then run 'grok login'",
 }
-# With one of these set, the apps bill an API account instead of using the person's plan.
-PAID_KEYS = {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "XAI_API_KEY"}
+# With one of these set, the apps use an API account or another service (such as OpenRouter) instead of the
+# person's own plan. Everything that starts with a PREFIX is left out too.
+PAID_KEYS = {"OPENAI_API_KEY", "OPENAI_BASE_URL", "CODEX_API_KEY", "XAI_API_KEY"}
+PREFIXES = ("ANTHROPIC_", "CLAUDE_CODE_USE_")
+APP_ENV = {
+    "claude": {"CLAUDE_CODE_MAX_OUTPUT_TOKENS": str(MAX_TOKENS)},
+    # Grok gives up after 300 s without output, which is too short when it thinks for long. It would also read
+    # the person's own rules and tools for other apps.
+    "grok": {"GROK_HEADLESS_RETRY_DEADLINE_SECS": str(TIMEOUT),
+             **{f"GROK_{a}_{w}_ENABLED": "false" for a in ("CLAUDE", "CURSOR", "CODEX")
+                for w in ("SKILLS", "RULES", "AGENTS", "MCPS", "HOOKS")}},
+}
 
 CODEX_OFF = ("shell_tool", "unified_exec", "apps", "plugins", "browser_use", "computer_use", "in_app_browser",
              "image_generation", "view_image")
 GROK_DENY = ("Bash", "Read", "Edit", "Write", "Grep", "WebFetch", "MCPTool")
-GROK_OFF = "run_terminal_cmd,read_file,grep,list_dir,search_replace,web_search,web_fetch,Agent"
+GROK_OFF = "run_terminal_cmd,read_file,grep,list_dir,search_replace,web_search,web_fetch,todo_write,search_tool,use_tool,Agent"
 
 
 class AppError(Exception):
@@ -54,14 +65,15 @@ def ask(app: str, model: str, system: str, prompt: str) -> tuple[str, str, dict 
     exe = find(app)
     if not exe:
         raise AppError("stop", f"{TITLES[app]} is not installed: {HELP[app]}")
-    env = {k: v for k, v in os.environ.items() if k not in PAID_KEYS | FROM_ENV_FILE}
+    env = {k: v for k, v in os.environ.items()
+           if k not in PAID_KEYS | FROM_ENV_FILE and not k.startswith(PREFIXES)} | APP_ENV.get(app, {})
     with tempfile.TemporaryDirectory(prefix="gas-agent-") as tmp:
         args, stdin = _command(app, model, system, prompt, Path(tmp))
         work = Path(tmp) / "empty"
         work.mkdir()
         try:
             r = subprocess.run([exe, *args], input=stdin, cwd=work, env=env, capture_output=True,
-                               text=True, encoding="utf-8", errors="replace", timeout=TIMEOUT)
+                               text=True, encoding="utf-8", errors="replace", timeout=TIMEOUT + 60)
         except subprocess.TimeoutExpired:
             raise AppError("busy", f"no answer within {TIMEOUT // 60} minutes")
         except OSError as e:
@@ -80,6 +92,7 @@ def _command(app: str, model: str, system: str, prompt: str, tmp: Path) -> tuple
     pick = ["--model", model] if model else []
     if app == "claude":
         return ["-p", *pick, "--system-prompt", system, "--tools", "", "--safe-mode", "--strict-mcp-config",
+                "--setting-sources", "",  # the settings file can send Claude Code to another service
                 "--no-session-persistence", "--output-format", "json"], prompt
     if app == "codex":
         s = tmp / "system.md"
@@ -163,7 +176,7 @@ def _error(app: str, message: str) -> AppError:
         return AppError("stop", f"{TITLES[app]} is not signed in: {HELP[app]} ({short})")
     if re.search(r"unknown option|unexpected argument|unrecognized|unknown feature", low):
         return AppError("stop", f"{TITLES[app]} is too old or too new for this agent, update it first ({short})")
-    if re.search(r"overloaded|\b5\d\d\b|timed? ?out|connection|network|stream disconnected", low):
+    if re.search(r"overloaded|\b5\d\d\b|timed? ?out|connection|network|stream disconnected|deadline", low):
         return AppError("busy", short)
     if re.search(r"limit|quota|credit|\b429\b|upgrade|not supported|not available|does not exist", low):
         return AppError("stop", f"{TITLES[app]}: {short}")

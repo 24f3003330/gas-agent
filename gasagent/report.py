@@ -54,6 +54,8 @@ def build_table(cfg: Config, only: set[str] | None = None):
             continue
         # never compare gas measured with two different Foundry versions
         recs = {v: r for v, r in recs.items() if r.get("forge") == human.get("forge")}
+        for r in recs.values():  # 0 = not measured (saved by an older version of the agent)
+            r["deploy_gas"] = r.get("deploy_gas") or None
         answers = read_json(d / "answers.json", {})
         for v, rec in recs.items():
             if not {rec["source"], rec["optimizer"]} <= compared:
@@ -63,6 +65,7 @@ def build_table(cfg: Config, only: set[str] | None = None):
             row = {k: rec.get(k) for k in ("cid", "repo_id", "contract", "variant", "source", "optimizer",
                                            "status", "compiled", "tests_total", "tests_passed",
                                            "fully_correct", "lines", "deploy_gas", "deploy_size", "forge")}
+            row["error"] = rec.get("error") or ""
             row["on_list"] = "yes" if row["cid"] in listed else "no"
             row["group"] = GROUPS[(rec["source"] == "human", rec["optimizer"] != "none")]
             row["pass_rate"] = round(rec["tests_passed"] / rec["tests_total"], 3) if rec.get("tests_total") else 0

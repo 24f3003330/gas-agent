@@ -23,7 +23,7 @@ FORMATS = {
     **{c: "#,##0" for c in ("deploy_gas", "deploy_size", "exec_gas", "exec_gas_human", "stars", "lines")},
 }
 WIDTHS = {"cid": 44, "repo_id": 32, "full_name": 32, "contract": 26, "url": 44, "commit": 14, "commit_date": 14,
-          "variant": 32, "group": 24, "path": 40, "test_contracts": 40, "reason": 40, "queue_note": 40,
+          "variant": 32, "group": 24, "path": 40, "test_contracts": 40, "reason": 40, "error": 60, "queue_note": 40,
           "answer_from": 16, "answer_model": 26, "waiting_for": 40, "no_answer_because": 60,
           "source_model": 24, "optimizer_model": 24, "base_variant": 22}
 
@@ -44,7 +44,9 @@ COLUMNS = [
     ("status", "ok, compile_error, or no_code (the model gave no usable code)."),
     ("tests_total / tests_passed", "Tests the human version passes, and how many of those this version passes."),
     ("fully_correct", "TRUE when the version compiles and passes all of those tests."),
-    ("deploy_gas / deploy_size", "Gas to deploy the contract, and its size in bytes."),
+    ("error", "The compiler's first error message, for versions that do not compile."),
+    ("deploy_gas / deploy_size", "Gas to deploy the contract, and its size in bytes. The gas is empty if Foundry does not "
+                                 "report it, for example when another contract creates this one in the tests."),
     ("exec_gas / exec_gas_human", "Execution gas of this version and of the human version, over the same tests."),
     ("exec_tests_compared", "How many tests that execution gas covers."),
     ("..._vs_human_pct", "Change compared with the human original, in %. Filled in for incorrect versions too, "
@@ -148,12 +150,13 @@ def _numbers(rows: list[dict]) -> list[dict]:
 def _progress(cfg: Config, df) -> list[tuple[str, int, str]]:
     from .common import LIST_VERSION
     from .filter_repos import queue_list
-    from .queue import all_claims
+    from .queue import all_claims, download_failed
     ids = {r["repo_id"] for r in queue_list(cfg)}
     claims = [c for k, c in all_claims(cfg).items() if k in ids]
     count = {s: sum(c.get("status") == s for c in claims) for s in ("done", "claimed")}
     # skipped by an older version of the agent = not started (same rule as `team`)
-    count["skipped"] = sum(c.get("status") == "skipped" and not (cfg.use_list and c.get("list") != LIST_VERSION)
+    count["skipped"] = sum(c.get("status") == "skipped" and not download_failed(c)
+                           and not (cfg.use_list and c.get("list") != LIST_VERSION)
                            for c in claims)
     n = cfg.list_contracts()
     of_repos = f"of {len(ids)} on the list"

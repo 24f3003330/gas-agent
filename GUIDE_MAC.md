@@ -166,7 +166,7 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 
 The agent sends its prompts to these apps by itself. You only install them and sign in once. The last two need Node.js (step 1d).
 
-1. **Claude Code**: https://code.claude.com/docs. Run `claude`, sign in, then type `/exit`.
+1. **Claude Code**: https://code.claude.com/docs. Then run `claude auth login`. The agent always uses this login. It ignores API keys and other services (such as OpenRouter) that you set up for Claude Code, and does not change those settings.
 2. **Codex** (ChatGPT):
    ```bash
    npm install -g @openai/codex
@@ -359,7 +359,7 @@ To add another model (for example a local model through Ollama), add its key to 
 | `this study needs Foundry 0.3.0` | Do step 1c again, then open a new window. |
 | `needs Node.js` | Do step 1d, open a new window, and run again. |
 | `HTTP 503` or `SKIPPED for now` | The model is overloaded. The run carries on without it. Run `python agent.py run` again later: it only asks for what is missing. |
-| `is not signed in` | Run `claude`, `codex login` or `grok login` once, then `ping` again. |
+| `is not signed in` | Run `claude auth login`, `codex login` or `grok login` once, then `ping` again. |
 | `not supported` or `not available` from Codex or Grok | Your plan does not include that model in the app. Tell the team, so you decide together what to use instead. |
 | `HTTP 401` / `403` from a model | The key in `.env` is wrong or expired |
 | Claude or ChatGPT says out of credit / quota | Add balance in the provider's console; finished work is kept |

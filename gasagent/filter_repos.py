@@ -12,12 +12,18 @@ FIELDS = ["repo_id", "full_name", "url", "stars", "commit", "commit_date", "stat
           "tests_passed", "tests_failed", "minutes", "include"]
 
 
+# Some repos name their submodules by SSH address, which only works for people with an SSH key on GitHub.
+HTTPS = ["-c", "url.https://github.com/.insteadOf=git@github.com:",
+         "-c", "url.https://github.com/.insteadOf=ssh://git@github.com/"]
+DOWNLOAD_FAILED = ("clone failed: ", "submodules failed: ", "pinned commit not found: ")
+
+
 def clone(cfg: Config, url: str, dest: Path, commit: str = "") -> tuple[bool, str]:
     """Clone `url` into `dest` and check out `commit` (with submodules at that commit)."""
     fresh = not (dest / ".git").exists()
     if fresh:
         dest.parent.mkdir(parents=True, exist_ok=True)
-        code, _, err = run(["git", "clone", "--depth", "1", url, str(dest)], timeout=600)
+        code, _, err = run(["git", *HTTPS, "clone", "--depth", "1", url, str(dest)], timeout=600)
         if code != 0:
             remove_tree(dest)
             return False, "clone failed: " + first_error(err)
@@ -29,11 +35,12 @@ def clone(cfg: Config, url: str, dest: Path, commit: str = "") -> tuple[bool, st
             return False, "pinned commit not found: " + first_error(err)
     elif not fresh:
         return True, ""
-    code, _, err = run(["git", "submodule", "update", "--init", "--recursive", "--depth", "1"],
+    code, _, err = run(["git", *HTTPS, "submodule", "update", "--init", "--recursive", "--depth", "1"],
                        cwd=dest, timeout=1200)
     if code != 0:
         # some repos pin submodule commits that a shallow fetch cannot reach
-        code, _, err = run(["git", "submodule", "update", "--init", "--recursive"], cwd=dest, timeout=1800)
+        code, _, err = run(["git", *HTTPS, "submodule", "update", "--init", "--recursive"], cwd=dest,
+                           timeout=1800)
         if code != 0:
             return False, "submodules failed: " + first_error(err)
     return True, ""
@@ -144,7 +151,7 @@ def filter_one(cfg: Config, c: dict, delete_failed: bool = True) -> dict:
     """Build + test one candidate (skipped if already done). Saves data/repos/<id>.json."""
     old = read_json(cfg.repo_json(c["repo_id"]))
     listed = cfg.use_list and any(r["repo_id"] == c["repo_id"] for r in cfg.list_repos())
-    if old and not (listed and old.get("forge") != cfg.forge_version()):
+    if old and not old.get("reason", "").startswith(DOWNLOAD_FAILED) and not (listed and old.get("forge") != cfg.forge_version()):
         return old
     log(f"checking {c['full_name']} @ {c.get('commit', '')[:8]} ...")
     row = check_repo(cfg, c)
