@@ -10,9 +10,5 @@
   "human+opt-grok_app": {
     "problem": "grok_app: answer thrown away, because Grok Build used a tool (search_tool, todo_write)",
     "time": "2026-12-22 20:58"
-  },
-  "gen-gptoss": {
-    "problem": "gptoss: HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kn9a3ja8fjz8e03aj5vrt7am` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9612, please reduce your message size and try again. Need more tokens? Upgrade to Dev T",
-    "time": "2026-12-22 22:59"
   }
 }
