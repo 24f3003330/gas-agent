@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "jamiew__webring3__WebRing",
+    "repo_id": "jamiew__webring3",
+    "full_name": "jamiew/webring3",
+    "commit": "4418dbb2ae7b358c6171eceb3227232ca24fd6bb",
+    "contract": "WebRing",
+    "path": "src/WebRing.sol",
+    "lines": 57,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "WebRingTest",
+    "baseline_tests": 9,
+    "include": "yes",
+    "list": 3
+  }
+]

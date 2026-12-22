@@ -1,0 +1,42 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/WebRing.t.sol:WebRingTest::testConsoleLog()": {
+      "ok": true,
+      "gas": 3313
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testFailCannotJoinTwice()": {
+      "ok": true,
+      "gas": 147239
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testFailNullCannotJoin()": {
+      "ok": true,
+      "gas": 7958
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testIndexOf()": {
+      "ok": true,
+      "gas": 160861
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testJoinAndLeave()": {
+      "ok": true,
+      "gas": 117299
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testJoinEmitsEvent()": {
+      "ok": true,
+      "gas": 165
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testLeaveEmitsEvent()": {
+      "ok": true,
+      "gas": 209
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testNullTokenIdIsOK()": {
+      "ok": true,
+      "gas": 124638
+    },
+    "src/test/WebRing.t.sol:WebRingTest::testWebsiteInfo()": {
+      "ok": true,
+      "gas": 181142
+    }
+  }
+}

@@ -1,0 +1,17 @@
+pragma solidity 0.8.10;
+
+contract WebRing {
+    struct Website { address webmaster; uint256 id; address contractAddr; uint256 tokenId; }
+    mapping (uint256 => Website) public websites;   // public state variable (getter)
+    mapping (address => uint256) public owners;   // public state variable (getter)
+    uint256 public websitesCount;   // public state variable (getter)
+    event JoinWebRing (address indexed who, uint256 id, address contractAddr, uint256 tokenId);
+    event LeaveWebRing (address indexed who);
+    function join(address contractAddr, uint256 tokenId) public;
+    function leave() public;
+    function indexOf(address who) public view returns (uint256);
+    function myIndex() public view returns (uint256);
+    function websiteInfo(address who) public returns (uint256, address, uint256);
+    function myInfo() public returns (uint256, address, uint256);
+    function contractAddressFor(address who) public view returns (address);
+}

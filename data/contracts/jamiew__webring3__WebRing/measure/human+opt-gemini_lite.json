@@ -1,0 +1,40 @@
+{
+  "cid": "jamiew__webring3__WebRing",
+  "repo_id": "jamiew__webring3",
+  "contract": "WebRing",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "754d2460f0e51471",
+  "lines": 57,
+  "measured_at": "2026-12-22 23:28:40",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 9,
+  "tests_passed": 9,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/WebRing.t.sol:WebRingTest::testLeaveEmitsEvent()": 209,
+    "src/test/WebRing.t.sol:WebRingTest::testFailNullCannotJoin()": 7958,
+    "src/test/WebRing.t.sol:WebRingTest::testIndexOf()": 160131,
+    "src/test/WebRing.t.sol:WebRingTest::testJoinEmitsEvent()": 165,
+    "src/test/WebRing.t.sol:WebRingTest::testNullTokenIdIsOK()": 123908,
+    "src/test/WebRing.t.sol:WebRingTest::testFailCannotJoinTwice()": 146509,
+    "src/test/WebRing.t.sol:WebRingTest::testConsoleLog()": 3313,
+    "src/test/WebRing.t.sol:WebRingTest::testWebsiteInfo()": 180338,
+    "src/test/WebRing.t.sol:WebRingTest::testJoinAndLeave()": 116601
+  },
+  "deploy_gas": 399806,
+  "deploy_size": 1636,
+  "functions": {
+    "indexOf(address)": 2592,
+    "join(address,uint256)": 157204,
+    "leave()": 42228,
+    "myIndex()": 393,
+    "websiteInfo(address)": 11242,
+    "websitesCount()": 307
+  },
+  "seconds": 0.6
+}
