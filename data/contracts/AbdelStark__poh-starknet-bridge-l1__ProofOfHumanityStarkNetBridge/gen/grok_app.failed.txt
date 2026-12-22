@@ -1,1 +1,0 @@
-I'll inspect the interfaces and any existing contract layout so the bridge matches the required signatures exactly.
