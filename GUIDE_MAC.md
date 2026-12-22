@@ -8,8 +8,8 @@ This agent runs the whole study, shared by a team of up to 4 (or more) people:
 2. **run --n 10** (everyone, any time): claims the next 10 repos nobody has taken, and for each one:
    - builds it at the pinned commit and runs its tests,
    - takes the contracts named in the list (up to 4 per repo),
-   - has a separate model (gpt-oss-120b on Groq, not one of the three compared models) write a plain-English spec of each contract (no code),
-   - has **ChatGPT, Gemini and Claude** rewrite each contract from that spec,
+   - has a separate model (gpt-oss-120b on Groq, not one of the five compared models) write a plain-English spec of each contract (no code),
+   - has **ChatGPT, Grok, Gemini and two Claude models (Sonnet 5.6 and Haiku 5.5)** rewrite each contract from that spec,
    - puts each version into the repo, runs the repo's own tests, and records gas (deployment and per test) plus pass/fail,
    - has each model optimize the human code and its own code, and measures again,
    - pushes the results to the shared repository.
@@ -175,7 +175,9 @@ If a model answers **"model not found"**, run `python agent.py models gemini` (o
 |---|---|---|
 | `chatgpt_web` (default) | whatever chatgpt.com's free plan uses that day | Free. Write down the model name shown in the chat. |
 | `gemini` | `gemini-3.5-flash-lite` | The model Google offers new free-tier users (try `gemini-3.5-flash` if your key has it) |
-| `claude_web` (default) | whatever claude.ai's free plan uses that day | Free. Write down the model name shown in the chat. |
+| `grok_web` (default) | whatever grok.com's free plan uses that day | Free. Write down the model name shown in the chat. |
+| `claude_web` (default) | Sonnet 5.6 on claude.ai | Free. Choose it in the model menu. |
+| `claude_haiku_web` (default) | Haiku 5.5 on claude.ai | Free. Choose it in the model menu. |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |
 | `claude` (paid option) | `claude-haiku-5-5` (Anthropic API) | Anthropic's cheapest current model, same price as gpt-6-luna |
 
@@ -185,17 +187,18 @@ Claude's current models don't accept a custom temperature, so the agent sends no
 
 ### Free option: copy-paste mode
 
-ChatGPT and Claude are used through their free chat websites. This is already set in `config.toml`:
+ChatGPT, Grok and both Claude models are used through their free chat websites. This is already set in `config.toml`:
    ```toml
-   generators  = ["chatgpt_web", "gemini", "claude_web"]
-   optimizers  = ["chatgpt_web", "gemini", "claude_web"]
+   generators  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
+   optimizers  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
    ```
 
-1. Make free accounts at chatgpt.com and claude.ai.
-2. Run `python agent.py run --n 10` as usual. For these two models the agent saves each prompt instead of sending it.
-3. When the run has done everything it can by itself, it asks for these answers in the same window. It first asks which model the website says it is using (this is saved with every answer for your paper). Then it puts a prompt on your clipboard. Open a **new chat** at chatgpt.com (or claude.ai), paste it, wait for the full answer, click the answer's Copy button, and press Enter in the window of the agent. Repeat. Step 6 has the details.
+1. Make free accounts at chatgpt.com, grok.com and claude.ai.
+2. Run `python agent.py run --n 10` as usual. For these four models the agent saves each prompt instead of sending it.
+3. When the run has done everything it can by itself, it asks for these answers in the same window. It first asks which model each website is using (this is saved with every answer for your paper). For Claude, open **two tabs** of claude.ai and choose Sonnet 5.6 in one and Haiku 5.5 in the other. Then it puts a prompt on your clipboard. Paste it into a **new chat** in every tab, then copy the answers back one by one. Step 6 has the details.
+4. Check the model menu again in every new chat. Both Claude models share one free message limit, so claude.ai will probably be the first website to stop you. Type `s` for that model and go on with the others.
 
-Be aware: this is about 700 pastes per model for the whole team (about 180 per person, spread over several days because the free chat plans have daily message limits). The free websites also choose the model version themselves and can't be set to a temperature, so note the date and the model shown in the chat for your paper. Always start a new chat for each prompt so earlier answers don't influence the next one.
+Be aware: this is about 700 pastes per model for the whole team (about 2,800 for the four websites, 700 per person, spread over many days because the free chat plans have daily message limits). The free websites also choose the model version themselves and can't be set to a temperature, so note the date and the model shown in the chat for your paper. Always start a new chat for each prompt so earlier answers don't influence the next one.
 
 A free middle ground for ChatGPT: `gptoss` in `config.toml` is OpenAI's open-weight model gpt-oss-120b on Groq's free tier. It is made by OpenAI but it is not ChatGPT, so only use it if your supervisor accepts that.
 
@@ -230,24 +233,23 @@ python agent.py run --n 10
 This:
 1. pulls the latest state from the team repository,
 2. **claims the next 10 free repos** under your name (if two people claim at the same moment, git refuses one and the agent simply takes the next ones). A small file, `data/queue/next.txt`, points to the next repo nobody has claimed, so the agent starts looking there. Repos that were given back or abandoned are handed out first. The pointer is only a hint: the claim files decide who has a repo, so nobody can get the same one,
-3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates (Gemini automatically, ChatGPT/Claude as copy-paste prompts), measures gas, optimizes, measures again,
+3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates (Gemini automatically, the other four as copy-paste prompts), measures gas, optimizes, measures again,
 4. pushes your results and the repo's status after every repo,
 5. prints the values it got for these repos at the end: tests passed, deployment gas and test gas of every version.
 
 **The run waits for you where it needs you.** It first does everything it can by itself. Then, in the same window, it asks for the answers it could not get:
 
-1. **ChatGPT and Claude first.** It puts a prompt on your clipboard. Paste it into a new chat, copy the answer, and press Enter. Repeat.
-2. The run uses those answers, measures them, and asks for the next ones (the "optimize" prompts).
-3. **Gemini last.** The run always tries the Gemini API first. Only the prompts it did not answer are left for you, to run at https://aistudio.google.com. **Choose the same model as in `config.toml` and set the temperature to 0.2**, so these answers are comparable with the ones from the API.
-4. Only when these repos are finished does it go on to new ones.
+1. **One prompt, all websites at once.** Most prompts are the same for every model. The run puts a prompt on your clipboard and names the websites. Open them in separate tabs, paste the prompt into a **new chat** in each, press Enter in the agent's window, and let them all write at the same time.
+2. **Then copy the answers one by one**, in the order the run asks for them, and press Enter after each. The run warns you if you press Enter without copying a new answer.
+3. **Gemini only when needed.** The run always tries the Gemini API first. Only the prompts it did not answer are left for you, to run at https://aistudio.google.com. **Choose the same model as in `config.toml` and set the temperature to 0.2**, so these answers are comparable with the ones from the API.
+4. The run uses the answers, measures them, and asks for the next ones (the "optimize" prompts). Only when these repos are finished does it go on to new ones.
 
-Type `s` to skip a prompt and `q` to stop. Everything is saved, and `python agent.py run` continues where you stopped. Pick any `--n` you like: with `--n 1` you finish one repo at a time.
+Type `s` to skip (the run does not ask for it again until the next `run`), `p` to copy the prompt again, and `q` to stop. Everything is saved, and `python agent.py run` continues where you stopped. Pick any `--n` you like: with `--n 1` you finish one repo at a time.
 
 You can also paste outside a run:
 ```bash
-python agent.py paste chatgpt_web     # at chatgpt.com
-python agent.py paste claude_web      # at claude.ai
-python agent.py paste gemini          # at aistudio.google.com, only what the API did not answer
+python agent.py paste                 # everything that is waiting, all websites together
+python agent.py paste claude_web      # only one model
 python agent.py run                   # continues your unfinished repos
 ```
 A repo is marked `done` when every step is finished.
@@ -321,9 +323,13 @@ Each program needs about 3 requests per compared model (generate, optimize the h
 | Groq (specs) | automatic, free | ~235 requests | ~59, under a day |
 | Gemini | automatic, free (~240/day per key) | ~700 requests | ~180, about a day |
 | ChatGPT | copy-paste at chatgpt.com | ~700 pastes | ~180 pastes |
-| Claude | copy-paste at claude.ai | ~700 pastes | ~180 pastes |
+| Grok | copy-paste at grok.com | ~700 pastes | ~180 pastes |
+| Claude Sonnet 5.6 | copy-paste at claude.ai | ~700 pastes | ~180 pastes |
+| Claude Haiku 5.5 | copy-paste at claude.ai | ~700 pastes | ~180 pastes |
 
-At about a minute per paste (most of it waiting for the answer), that is roughly **6 hours of pasting per person**, spread over a few weeks because the free chat plans limit how many messages you can send per day. Everything else runs by itself. Cost: **$0**.
+That is about 700 answers per person to paste back. Two of the three prompts per program are the same for all models, so you copy those once for all websites. If each answer takes about half a minute of your time, it is roughly **6 hours per person**; this is an estimate, nobody has timed it. The free chat plans limit how many messages you can send, so spread it over a few weeks. Everything else runs by itself. Cost: **$0**.
+
+Repos that were finished with fewer models are completed first: the next `run` asks for the missing models before it claims new repos.
 
 ---
 
@@ -339,7 +345,7 @@ At about a minute per paste (most of it waiting for the answer), that is roughly
 | `min_lines` / `max_lines` (*) | 40 / 600 | Contract size range. |
 | `ai_cutoff` (*) | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
 | `min_stars` (*) | 3 | Lower it to find more pre-cutoff repos. |
-| `generators` / `optimizers` | chatgpt, gemini, claude | Which models to compare. |
+| `generators` / `optimizers` | chatgpt_web, grok_web, claude_web, claude_haiku_web, gemini | Which models to compare. |
 | `optimize_ai` | `"self"` | `"all"` lets every model optimize every model's code (3 times more calls). |
 | `temperature` | 0.2 | Same for every model. |
 

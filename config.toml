@@ -51,11 +51,12 @@ max_retries = 6
 # The spec writer is deliberately NOT one of the compared models, so no model gets a spec
 # written in its own words. Groq's Llama is free.
 spec_writer = "groq"
-# The three compared models. ChatGPT and Claude run through their free chat websites by
-# copy-paste (python agent.py paste chatgpt_web / claude_web). To use the paid APIs instead,
-# change "chatgpt_web" to "chatgpt" and "claude_web" to "claude" (see GUIDE.md).
-generators  = ["chatgpt_web", "gemini", "claude_web"]
-optimizers  = ["chatgpt_web", "gemini", "claude_web"]
+# The five compared models: ChatGPT, Grok, Claude Sonnet 5.6 (claude_web), Claude Haiku 5.5
+# (claude_haiku_web) and Gemini. All but Gemini run through their free chat websites by copy-paste,
+# which `python agent.py run` asks for by itself. To use the paid APIs of ChatGPT or Claude
+# instead, change "chatgpt_web" to "chatgpt" or "claude_haiku_web" to "claude" (see GUIDE.md).
+generators  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
+optimizers  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
 # How AI-written code gets optimized:
 #   "self" = each model optimizes its own code
 #   "all"  = every optimizer optimizes every model's code (3x more calls)
@@ -95,7 +96,8 @@ rpm = 30
 rpd = 0
 
 # Free alternatives: copy-paste through the chat websites (no API key, no cost, but you
-# paste every prompt by hand with: python agent.py paste chatgpt_web).
+# paste every prompt by hand when `run` asks for it). "choose" is the model to pick in the
+# website's menu; without it you are asked which model the website shows.
 [providers.chatgpt_web]
 kind = "manual"
 base_url = "https://chatgpt.com"
@@ -105,6 +107,19 @@ model = "chatgpt.com (free account)"
 kind = "manual"
 base_url = "https://claude.ai"
 model = "claude.ai (free account)"
+choose = "Sonnet 5.6"
+
+# The second Claude: same website and account, another model in its menu.
+[providers.claude_haiku_web]
+kind = "manual"
+base_url = "https://claude.ai"
+model = "claude.ai (free account), Haiku"
+choose = "Haiku 5.5"
+
+[providers.grok_web]
+kind = "manual"
+base_url = "https://grok.com"
+model = "grok.com (free account)"
 
 # Groq: free. Writes the specs (Llama), and can run OpenAI's open-weight model gpt-oss
 # as a free stand-in for ChatGPT (it is an OpenAI model, but not ChatGPT itself).

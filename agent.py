@@ -3,9 +3,8 @@
 TEAM USE (the normal way, see GUIDE.md):
     python agent.py check                 check tools and API keys
     python agent.py run --n 10            claim the next 10 free repos, process them, push the results
-    python agent.py paste chatgpt_web     paste prompts/answers for the free chat websites
-    python agent.py paste claude_web
-    python agent.py paste gemini          run Gemini prompts in Google AI Studio when the API gives no answer
+    python agent.py paste                 paste waiting prompts/answers outside a run, all websites together
+    python agent.py paste claude_web      the same for one model
     python agent.py run                   continue your unfinished repos (after pasting)
     python agent.py team                  who is doing what, how far the list is
     python agent.py report                combine everyone's results -> reports/study-report.xlsx (+ CSV, charts)
@@ -145,7 +144,7 @@ def main() -> None:
     ap.add_argument("command", choices=["check", "ping", "models", "build-list", "run", "team", "release", "paste",
                                         "report", "dryrun", "collect", "filter", "pick", "spec", "generate",
                                         "measure", "optimize", "all", "status"])
-    ap.add_argument("target", nargs="?", help="paste: which copy-paste provider (e.g. chatgpt_web)")
+    ap.add_argument("target", nargs="?", help="paste: one model (e.g. chatgpt_web); default: all")
     ap.add_argument("--config", default=str(HERE / "config.toml"))
     ap.add_argument("--models", help="comma-separated providers for generate/optimize (default: config)")
     ap.add_argument("--force", action="store_true", help="measure: re-measure versions already measured")
@@ -198,8 +197,6 @@ def main() -> None:
             log(f"(using local data only: {e})")
     if c == "paste":
         from gasagent.paste import paste
-        if not a.target:
-            sys.exit("usage: python agent.py paste chatgpt_web   (or claude_web, gemini)")
         return paste(cfg, a.target)
     if c == "dryrun":
         cfg, only = dry_run_config(cfg, a.repos)

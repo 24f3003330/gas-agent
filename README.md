@@ -1,7 +1,7 @@
 # Gas comparison agent
 
 Compares the gas use of human-written Solidity with versions regenerated and optimized by
-ChatGPT, Gemini and Claude. Human code comes from GitHub repos pinned to their last commit before
+ChatGPT, Grok, Gemini and Claude (Sonnet 5.6 and Haiku 5.5). Human code comes from GitHub repos pinned to their last commit before
 30 Nov 2022 (pre-AI), measured with each repo's own Foundry tests. A team shares the work through
 this git repository: everyone claims the next repos from a shared list and pushes results.
 
@@ -11,7 +11,7 @@ this git repository: everyone claims the next repos from a shared list and pushe
 python agent.py check             # tools and keys
 python agent.py dryrun            # test the pipeline with no API use
 python agent.py run --n 10        # claim the next 10 repos, process, push results
-python agent.py paste chatgpt_web # copy-paste prompts for the free chat websites (also claude_web, gemini)
+python agent.py paste             # copy-paste prompts outside a run (a run asks for them by itself)
 python agent.py team              # team progress
 python agent.py report            # one Excel file (reports/study-report.xlsx) + CSV tables and charts
 python agent.py release           # give your unfinished repos back

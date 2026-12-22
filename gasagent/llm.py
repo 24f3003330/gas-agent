@@ -63,6 +63,7 @@ class Provider:
     rpd: int
     send_temperature: bool = True
     max_tokens_field: str = "max_tokens"
+    choose: str = ""   # chat website: the model to pick in its menu ("" = whatever the free plan gives)
 
     @property
     def label(self) -> str:
@@ -103,7 +104,7 @@ class LLM:
                 api_key_env=p.get("api_key_env", ""), model=p.get("model", p.get("kind", "echo")),
                 rpm=int(p.get("rpm", 0)), rpd=int(p.get("rpd", 0)),
                 send_temperature=bool(p.get("send_temperature", True)),
-                max_tokens_field=p.get("max_tokens_field", "max_tokens"))
+                max_tokens_field=p.get("max_tokens_field", "max_tokens"), choose=p.get("choose", ""))
 
     def get(self, name: str) -> Provider:
         if name not in self.providers:

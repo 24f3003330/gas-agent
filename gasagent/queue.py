@@ -301,6 +301,13 @@ def process_repo(cfg: Config, cand: dict) -> tuple[str, str, list]:
     return "claimed", "waiting for: " + _summarize(missing), paths
 
 
+def model_added(cfg: Config, repo_id: str) -> bool:
+    """True if a finished repo has no version yet by a model that was added to config.toml later."""
+    return any(m.startswith(("generate:", "optimize:"))
+               for c in read_json(cfg.picked_json(repo_id), []) if cfg.list_contracts_has(c["cid"])
+               for m in missing_work(cfg, c))
+
+
 def api_skipped(cfg: Config, repo_id: str) -> bool:
     """True if a model that did not answer a prompt of this repo may be asked again now."""
     from .llm import LLM
@@ -313,19 +320,10 @@ def api_skipped(cfg: Config, repo_id: str) -> bool:
     return False
 
 
-def paste_order(cfg: Config) -> list[list[str]]:
-    """Who gets pasted answers first: the spec writer, then the chat websites, then the APIs that failed (Gemini)."""
-    from .llm import LLM
-    llm = LLM(cfg)
-    l = cfg["llm"]
-    names = list(dict.fromkeys([*l["generators"], *l["optimizers"]]))
-    chat = [n for n in names if llm.get(n).kind == "manual"]
-    return [[l["spec_writer"]], chat, [n for n in names if n not in chat]]
-
-
 def parked_prompts(cfg: Config, cands: list[dict]) -> list[list[tuple[str, int]]]:
     """Prompts of these repos that wait for a pasted answer, as [(provider, how many)] in pasting order."""
     from .llm import LLM
+    from .paste import paste_order
     llm = LLM(cfg)
     cids = cids_of(cfg, cands)
     groups = [[(n, len(llm.parked(n, cids))) for n in group] for group in paste_order(cfg)]
@@ -380,14 +378,8 @@ def work_on(cfg: Config, me: str, todo: list[dict]) -> list[dict]:
     while left:
         list_parked(cfg, left)
         saved, stop = 0, False
-        # one group at a time: Gemini is only asked for when nothing is waiting for ChatGPT and Claude,
-        # and its API has had another chance by then
-        for group in parked_prompts(cfg, left):
-            for name, _ in group:
-                n, stop = paste_prompts(cfg, name, cids_of(cfg, left))
-                saved += n
-                if stop:
-                    break
+        for group in parked_prompts(cfg, left):  # missing specs first, then all compared models together
+            saved, stop = paste_prompts(cfg, [name for name, _ in group], cids_of(cfg, left))
             if saved or stop:
                 break
         if not saved:
@@ -411,7 +403,8 @@ def run_queue(cfg: Config, n: int) -> None:
             if c.get("worker") == me and rid in by_id and (
                 c.get("status") == "claimed"
                 # finished with an older version: measure again with the right Foundry, add listed contracts
-                or (cfg.use_list and c.get("status") == "done" and c.get("list") != LIST_VERSION))]
+                or (cfg.use_list and c.get("status") == "done" and (
+                    c.get("list") != LIST_VERSION or model_added(cfg, rid))))]
     if not has_npm() and any(c.get("packages") == "yes" for c in by_id.values()):
         log("Node.js is not installed here, so repos that need it are left for teammates who have it.")
     seen: list[dict] = []
