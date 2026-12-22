@@ -243,6 +243,7 @@ def _gas_sheet(wb, cfg: Config, name: str, title: str, subtitle: str, column: st
     """One row per contract, one column per version: the gas itself, or why there is none."""
     from openpyxl.utils import get_column_letter
     ws, top = _sheet(wb, name, title, subtitle, note)
+    top += 1
     written, optimizing = cfg["llm"]["generators"], cfg["llm"]["optimizers"]
     label = lambda m: TITLES.get(m, m)  # noqa: E731
     itself = [m for m in written if m in optimizing]
@@ -274,6 +275,9 @@ def _gas_sheet(wb, cfg: Config, name: str, title: str, subtitle: str, column: st
             names[cid] = (x["repo_id"].replace("__", "/", 1), x["contract"])
     done = lambda cid: sum(v in got.get(cid, {}) for v in versions[:main])  # noqa: E731
     order = sorted(names, key=lambda c: (-done(c), names[c]))
+
+    _put(ws, 3 + bool(note), 1, f"Interim results: {sum(done(c) > 0 for c in names)} of {len(names)} contracts started, "
+                                f"{sum(done(c) == main for c in names)} with all {main} versions tried.", bold=True)
 
     def cell(cid, v):
         """(the gas or the reason there is none, colour)"""
