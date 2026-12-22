@@ -280,6 +280,7 @@ def set_claim(cfg: Config, repo_id: str, status: str, note: str = "") -> None:
 # ------------------------------------------------------------------ what is still missing
 def missing_work(cfg: Config, row: dict) -> list[str]:
     """Steps still open for one contract (empty list = finished)."""
+    from .generate import has_output
     from .measure import variants
     d = cfg.contract_dir(row["cid"])
     out = []
@@ -287,7 +288,7 @@ def missing_work(cfg: Config, row: dict) -> list[str]:
         return ["spec"]
     l = cfg["llm"]
     for g in l["generators"]:
-        if not ((d / "gen" / f"{g}.sol").exists() or (d / "gen" / f"{g}.failed.txt").exists()):
+        if not has_output(d / "gen" / f"{g}.sol"):
             out.append(f"generate:{g}")
     for v, _ in variants(d):
         if not (d / "measure" / f"{v}.json").exists():
@@ -305,8 +306,7 @@ def missing_work(cfg: Config, row: dict) -> list[str]:
                     continue
                 if not m.get("fully_correct"):
                     continue
-            f = d / "opt" / f"{b}__by__{o}.sol"
-            if not (f.exists() or f.with_suffix(".failed.txt").exists()):
+            if not has_output(d / "opt" / f"{b}__by__{o}.sol"):
                 out.append(f"optimize:{b} by {o}")
     return list(dict.fromkeys(out))
 

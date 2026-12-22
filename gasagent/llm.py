@@ -176,6 +176,9 @@ class LLM:
             return echo
         key = self.cache_key(p, messages)
         hit = read_json(self.dir / f"{key}.json")
+        if hit and p.kind == "app" and "```solidity code block" in messages[-1]["content"] \
+                and apps.only_announced(hit["response"]):
+            hit = None  # saved by an older version of the agent; not an answer
         if hit:
             return hit["response"]
         if p.kind == "manual":

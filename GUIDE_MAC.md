@@ -194,7 +194,7 @@ If a model answers **"model not found"**, run `python agent.py models gemini_lit
 |---|---|---|
 | `chatgpt_app` (default) | `gpt-6-luna` through Codex | The model OpenAI names for free accounts |
 | `gemini_lite` (default) | `gemini-3.5-flash-lite` (Gemini API) | Google's free tier. The bigger `gemini-3.5-flash` was overloaded too often. |
-| `grok_app` (default) | the app's own choice | `ping` shows its name. Write the same name in `config.toml` for the whole team before you start. |
+| `grok_app` (default) | `grok-4.7` through Grok Build | What the app chose for the first account we tested. It also gets the sentence "You have no tools and no access to files ..." (in `gasagent/apps.py`), because otherwise it only says that it will look at the files. |
 | `claude_sonnet` (default) | `claude-sonnet-5-6` through Claude Code | |
 | `claude_haiku` (default) | `claude-haiku-5-5` through Claude Code | |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |

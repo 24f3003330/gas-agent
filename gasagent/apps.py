@@ -48,6 +48,16 @@ GROK_DENY = ("Bash", "Read", "Edit", "Write", "Grep", "WebFetch", "MCPTool")
 GROK_OFF = "run_terminal_cmd,read_file,grep,list_dir,search_replace,web_search,web_fetch,todo_write,search_tool,use_tool,Agent"
 
 
+# Grok expects to work in a project and otherwise only announces that it will look at the files.
+NO_TOOLS = ("You have no tools and no access to files. Everything you need is in this message. "
+            "Do not say what you are going to do: answer now, with the complete file.")
+
+
+def only_announced(text: str) -> bool:
+    """True for "I'll inspect the interfaces ...": a short text without any code instead of an answer."""
+    return len(text) < 600 and "```" not in text and "pragma solidity" not in text
+
+
 class AppError(Exception):
     """kind: "stop" (not signed in, plan limit: leave the app alone in this run), "busy" or "failed"."""
 
@@ -62,6 +72,17 @@ def find(app: str) -> str | None:
 
 def ask(app: str, model: str, system: str, prompt: str) -> tuple[str, str, dict | None]:
     """Returns (answer, the model that answered as far as the app says, token usage)."""
+    if app == "grok":
+        system = f"{system} {NO_TOOLS}"
+    answer = _ask(app, model, system, prompt)
+    if "```solidity code block" in prompt and only_announced(answer[0]):  # once more, with a reminder
+        answer = _ask(app, model, system, f"{prompt}\n\n{NO_TOOLS}")
+        if only_announced(answer[0]):
+            raise AppError("failed", f"{TITLES[app]} gave no code: {' '.join(answer[0].split())[:200]}")
+    return answer
+
+
+def _ask(app: str, model: str, system: str, prompt: str) -> tuple[str, str, dict | None]:
     exe = find(app)
     if not exe:
         raise AppError("stop", f"{TITLES[app]} is not installed: {HELP[app]}")

@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 
 from . import prompts
+from .apps import only_announced
 from .common import Config, log, read_json, write_json
 from .llm import LLM, ManualPending, Provider, ProviderBusy, ProviderError, QuotaExhausted, paste_site
 from .solidity import extract_code, imports, pragma_line
@@ -115,8 +116,21 @@ def _save_code(path: Path, answer: str) -> bool:
     return False
 
 
-def _has_output(path: Path) -> bool:
-    return path.exists() or path.with_suffix(".failed.txt").exists()
+def has_output(path: Path) -> bool:
+    """True if a model's answer for this version is saved, with or without usable code."""
+    if path.exists():
+        return True
+    failed = path.with_suffix(".failed.txt")
+    if not failed.exists():
+        return False
+    if not only_announced(failed.read_text(encoding="utf-8")):
+        return True
+    # saved by an older version of the agent: the model only said what it was going to do, so ask it again
+    base, _, optimizer = path.stem.partition("__by__")
+    variant = f"{base}+opt-{optimizer}" if optimizer else f"gen-{base}"
+    failed.unlink()
+    (path.parent.parent / "measure" / f"{variant}.json").unlink(missing_ok=True)
+    return False
 
 
 # ------------------------------------------------------------------ specs
@@ -162,7 +176,7 @@ def generate(cfg: Config, models: list[str] | None = None, only: set[str] | None
                 continue
             d = cfg.contract_dir(r["cid"])
             out = d / "gen" / f"{p.name}.sol"
-            if _has_output(out):
+            if has_output(out):
                 continue
             if not (d / "spec.md").exists():
                 missing_spec += 1
@@ -213,7 +227,7 @@ def optimize(cfg: Config, models: list[str] | None = None, include_incorrect: bo
             continue
         d = cfg.contract_dir(r["cid"])
         out = d / "opt" / f"{base}__by__{p.name}.sol"
-        if _has_output(out) or not path.exists():
+        if has_output(out) or not path.exists():
             continue
         if base != "human" and not include_incorrect:
             m = read_json(d / "measure" / f"{base}.json")
@@ -245,7 +259,7 @@ def optimize(cfg: Config, models: list[str] | None = None, include_incorrect: bo
 
 def _report_left(cfg, rows, provs, sub):
     for p in provs:
-        left = sum(1 for r in rows if not _has_output(cfg.contract_dir(r["cid"]) / sub / f"{p.name}.sol"))
+        left = sum(1 for r in rows if not has_output(cfg.contract_dir(r["cid"]) / sub / f"{p.name}.sol"))
         if left:
             log(f"{p.name}: {left} contracts left (run again later, finished work is kept)")
         else:

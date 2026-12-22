@@ -87,7 +87,7 @@ model = "gpt-6-luna"
 [providers.grok_app]
 kind = "app"
 app = "grok"
-model = ""
+model = "grok-4.7"
 
 # ChatGPT through the OpenAI API. NOT free: pay-as-you-go, about $1 for the whole study
 # with gpt-6-luna (more with bigger models, see GUIDE.md). https://platform.openai.com/api-keys
