@@ -9,7 +9,7 @@ This agent runs the whole study, shared by a team of up to 4 (or more) people:
    - builds it at the pinned commit and runs its tests,
    - takes the contracts named in the list (up to 4 per repo),
    - has a separate model (Qwen on Groq, not one of the five compared models) write a plain-English spec of each contract (no code),
-   - has **ChatGPT, Grok, Gemini and two Claude models (Sonnet 5.6 and Haiku 5.5)** rewrite each contract from that spec,
+   - has **ChatGPT, GPT-OSS (on Groq), Gemini and two Claude models (Sonnet 5.6 and Haiku 5.5)** rewrite each contract from that spec,
    - puts each version into the repo, runs the repo's own tests, and records gas (deployment and per test) plus pass/fail,
    - has each model optimize the human code and its own code, and measures again,
    - pushes the results to the shared repository.
@@ -26,7 +26,7 @@ Every stage saves its work as it goes. If it stops (rate limit, crash, laptop cl
 | Groq (writes the specs) | Free tier |
 | **Claude Sonnet and Haiku** | No API key. They run through **Claude Code**, signed in with your own Claude account, and use the limits of your plan. |
 | **ChatGPT** | No API key. It runs through **Codex**, OpenAI's own command line app, signed in with your ChatGPT account. OpenAI says little about what the Free plan allows here, so test it with `ping` (step 3). |
-| **Grok** | No API key. It runs through **Grok Build**, xAI's own command line app, signed in with your Grok account. The free plan has a small limit that xAI does not publish. |
+| **GPT-OSS 120B** (on Groq) | Free tier, with the same `GROQ_API_KEY` as the specs. It is an open model made by OpenAI, not ChatGPT. |
 
 Nobody has to paste anything. If a free plan turns out to be too small, the paid API is the other way: `chatgpt` and `claude` are ready in `config.toml` (they need a key in `.env` and prepaid credit).
 
@@ -158,13 +158,13 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 |---|---|---|
 | `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Not needed, leave it empty. Only used if you switch the list off and search GitHub yourself. Git never signs in with it. |
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey | Free tier. |
-| `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Used for the specs. |
+| `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Needed for the specs and for one of the five models (`gptoss`). |
 | `OPENAI_API_KEY` | https://platform.openai.com/api-keys | Optional: only if you switch ChatGPT to the paid API. |
 | `ANTHROPIC_API_KEY` | https://platform.claude.com (API keys page) | Optional: only if you switch Claude to the paid API. |
 
-### The apps for Claude, ChatGPT and Grok
+### The apps for Claude and ChatGPT
 
-The agent sends its prompts to these apps by itself. You only install them and sign in once. The last two need Node.js (step 1d).
+The agent sends its prompts to these apps by itself. You only install them and sign in once. Codex needs Node.js (step 1d).
 
 1. **Claude Code**: https://code.claude.com/docs. Then run `claude auth login`. The agent always uses this login. It ignores API keys and other services (such as OpenRouter) that you set up for Claude Code, and does not change those settings.
 2. **Codex** (ChatGPT):
@@ -172,13 +172,8 @@ The agent sends its prompts to these apps by itself. You only install them and s
    npm install -g @openai/codex
    codex login
    ```
-3. **Grok Build** (xAI's Grok; not the same as Groq, which writes the specs):
-   ```bash
-   npm install -g @xai-official/grok
-   grok login
-   ```
 
-These apps are coding agents. The agent starts them in an empty folder with their file, command and web tools switched off, and throws an answer away if a tool was used anyway. That way no model can look up the human code it is compared with. If you have your own instruction file for Codex (`AGENTS.md` in the `.codex` folder) or Grok (`AGENTS.md` in the `.grok` folder), rename it while you work on the study, because it would change the answers.
+These apps are coding agents. The agent starts them in an empty folder with their file, command and web tools switched off, and throws an answer away if a tool was used anyway. That way no model can look up the human code it is compared with. If you have your own instruction file for Codex (`AGENTS.md` in the `.codex` folder), rename it while you work on the study, because it would change the answers.
 
 Check everything:
 ```bash
@@ -194,8 +189,7 @@ If a model answers **"model not found"**, run `python agent.py models gemini_lit
 |---|---|---|
 | `chatgpt_app` (default) | `gpt-6-luna` through Codex | The model OpenAI names for free accounts |
 | `gemini_lite` (default) | `gemini-3.5-flash-lite` (Gemini API) | Google's free tier. The bigger `gemini-3.5-flash` was overloaded too often. |
-| `gptoss` (option) | `openai/gpt-oss-120b` through Groq's free API | An open model by OpenAI (not ChatGPT). Uses the same `GROQ_API_KEY` as the specs, which a different model (Qwen) writes. |
-| `grok_app` (default) | `grok-4.7` through Grok Build | What the app chose for the first account we tested. It also gets the sentence "You have no tools and no access to files ..." (in `gasagent/apps.py`), because otherwise it only says that it will look at the files. |
+| `gptoss` (default) | `openai/gpt-oss-120b` through Groq's free API | An open model by OpenAI (not ChatGPT). Uses the same `GROQ_API_KEY` as the specs, which a different model (Qwen) writes. |
 | `claude_sonnet` (default) | `claude-sonnet-5-6` through Claude Code | |
 | `claude_haiku` (default) | `claude-haiku-5-5` through Claude Code | |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |
@@ -322,7 +316,7 @@ Each program needs about 3 requests per compared model (generate, optimize the h
 | Groq (specs) | automatic, free | ~235 requests | ~59, under a day |
 | Gemini | automatic, free (~240/day per key) | ~700 requests | ~180, about a day |
 | ChatGPT | automatic, Codex | ~700 requests | ~180 |
-| Grok | automatic, Grok Build | ~700 requests | ~180 |
+| GPT-OSS (Groq) | automatic, free | ~700 requests | ~180 |
 | Claude Sonnet 5.6 | automatic, Claude Code | ~700 requests | ~180 |
 | Claude Haiku 5.5 | automatic, Claude Code | ~700 requests | ~180 |
 
@@ -344,7 +338,7 @@ Repos that were finished with fewer models are completed first: the next `run` a
 | `min_lines` / `max_lines` (*) | 40 / 600 | Contract size range. |
 | `ai_cutoff` (*) | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
 | `min_stars` (*) | 3 | Lower it to find more pre-cutoff repos. |
-| `generators` / `optimizers` | chatgpt_app, grok_app, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
+| `generators` / `optimizers` | chatgpt_app, gptoss, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
 | `ask_to_paste` | false | `true` = `run` asks you to paste answers Gemini did not give. |
 | `optimize_ai` | `"self"` | `"all"` lets every model optimize every model's code (3 times more calls). |
 | `temperature` | 0.2 | Same for every model. |
@@ -361,8 +355,8 @@ To add another model (for example a local model through Ollama), add its key to 
 | `this study needs Foundry 0.3.0` | Do step 1c again, then open a new window. |
 | `needs Node.js` | Do step 1d, open a new window, and run again. |
 | `HTTP 503` or `SKIPPED for now` | The model is overloaded. The run carries on without it. Run `python agent.py run` again later: it only asks for what is missing. |
-| `is not signed in` | Run `claude auth login`, `codex login` or `grok login` once, then `ping` again. |
-| `not supported` or `not available` from Codex or Grok | Your plan does not include that model in the app. Tell the team, so you decide together what to use instead. |
+| `is not signed in` | Run `claude auth login` or `codex login` once, then `ping` again. |
+| `not supported` or `not available` from Codex | Your plan does not include that model in the app. Tell the team, so you decide together what to use instead. |
 | `HTTP 401` / `403` from a model | The key in `.env` is wrong or expired |
 | Claude or ChatGPT says out of credit / quota | Add balance in the provider's console; finished work is kept |
 | `paste` doesn't copy anything | On a Mac the helper uses the built-in `pbcopy`/`pbpaste`. Make sure you clicked the chat's Copy button before pressing Enter. |

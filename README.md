@@ -1,7 +1,7 @@
 # Gas comparison agent
 
 Compares the gas use of human-written Solidity with versions regenerated and optimized by
-ChatGPT, Grok, Gemini and Claude (Sonnet 5.6 and Haiku 5.5). Human code comes from GitHub repos pinned to their last commit before
+ChatGPT, GPT-OSS (on Groq), Gemini and Claude (Sonnet 5.6 and Haiku 5.5). Human code comes from GitHub repos pinned to their last commit before
 30 Nov 2022 (pre-AI), measured with each repo's own Foundry tests. A team shares the work through
 this git repository: everyone claims the next repos from a shared list and pushes results.
 

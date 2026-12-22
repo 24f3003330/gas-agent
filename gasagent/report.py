@@ -44,6 +44,7 @@ def build_table(cfg: Config, only: set[str] | None = None):
     rows = []
     listed = {c["cid"] for c in cfg.list_contracts()}
     compared = {"human", "none", *cfg["llm"]["generators"], *cfg["llm"]["optimizers"]}
+    known = {"human", "none", *cfg["providers"]}
     for d in sorted((cfg.data / "contracts").glob("*")):
         mdir = d / "measure"
         if not mdir.exists() or (only is not None and d.name not in only):
@@ -58,6 +59,8 @@ def build_table(cfg: Config, only: set[str] | None = None):
             r["deploy_gas"] = r.get("deploy_gas") or None
         answers = read_json(d / "answers.json", {})
         for v, rec in recs.items():
+            if not {rec["source"], rec["optimizer"]} <= known:
+                continue  # by a model that was removed from config.toml; its files stay in the repository
             base_name = v.partition("+opt-")[0]
             base = recs.get(base_name) if "+opt-" in v else None
             row = {k: rec.get(k) for k in ("cid", "repo_id", "contract", "variant", "source", "optimizer",
