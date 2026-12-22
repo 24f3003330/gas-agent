@@ -69,6 +69,11 @@ class Config:
         rows = read_csv(self.path.parent / "list" / "contracts.csv")
         return [r for r in rows if repo_id is None or r["repo_id"] == repo_id]
 
+    def list_contracts_has(self, cid: str) -> bool:
+        if not hasattr(self, "_listed_cids"):
+            self._listed_cids = {r["cid"] for r in self.list_contracts()}
+        return cid in self._listed_cids
+
     def list_repo(self, repo_id: str) -> dict:
         """The list row of one repo ({} if it is not on the list)."""
         return next((r for r in self.list_repos() if r["repo_id"] == repo_id), {})

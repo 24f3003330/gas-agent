@@ -192,13 +192,8 @@ ChatGPT and Claude are used through their free chat websites. This is already se
    ```
 
 1. Make free accounts at chatgpt.com and claude.ai.
-2. Run `python agent.py run --n 10` as usual. For these two models the agent saves each prompt instead of sending it, and prints `prompts are waiting`.
-3. Run the helper and follow it:
-   ```bash
-   python agent.py paste chatgpt_web
-   ```
-   It first asks which model the website says it is using (this is saved with every answer for your paper). Then it puts a prompt on your clipboard. Open a **new chat** at chatgpt.com, press Cmd+V, wait for the full answer, click the answer's Copy button, and press Enter in Terminal. Repeat. Do the same with `python agent.py paste claude_web` at claude.ai.
-4. Run `python agent.py run` again; it picks up the pasted answers.
+2. Run `python agent.py run --n 10` as usual. For these two models the agent saves each prompt instead of sending it.
+3. When the run has done everything it can by itself, it asks for these answers in the same window. It first asks which model the website says it is using (this is saved with every answer for your paper). Then it puts a prompt on your clipboard. Open a **new chat** at chatgpt.com (or claude.ai), paste it, wait for the full answer, click the answer's Copy button, and press Enter in the window of the agent. Repeat. Step 6 has the details.
 
 Be aware: this is about 700 pastes per model for the whole team (about 180 per person, spread over several days because the free chat plans have daily message limits). The free websites also choose the model version themselves and can't be set to a temperature, so note the date and the model shown in the chat for your paper. Always start a new chat for each prompt so earlier answers don't influence the next one.
 
@@ -236,15 +231,26 @@ This:
 1. pulls the latest state from the team repository,
 2. **claims the next 10 free repos** under your name (if two people claim at the same moment, git refuses one and the agent simply takes the next ones). A small file, `data/queue/next.txt`, points to the next repo nobody has claimed, so the agent starts looking there. Repos that were given back or abandoned are handed out first. The pointer is only a hint: the claim files decide who has a repo, so nobody can get the same one,
 3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates (Gemini automatically, ChatGPT/Claude as copy-paste prompts), measures gas, optimizes, measures again,
-4. pushes your results and the repo's status after every repo.
+4. pushes your results and the repo's status after every repo,
+5. prints the values it got for these repos at the end: tests passed, deployment gas and test gas of every version.
 
-Pick any `--n` you like. For the copy-paste models, the repos wait until you paste the answers:
+**The run waits for you where it needs you.** It first does everything it can by itself. Then, in the same window, it asks for the answers it could not get:
+
+1. **ChatGPT and Claude first.** It puts a prompt on your clipboard. Paste it into a new chat, copy the answer, and press Enter. Repeat.
+2. The run uses those answers, measures them, and asks for the next ones (the "optimize" prompts).
+3. **Gemini last.** The run always tries the Gemini API first. Only the prompts it did not answer are left for you, to run at https://aistudio.google.com. **Choose the same model as in `config.toml` and set the temperature to 0.2**, so these answers are comparable with the ones from the API.
+4. Only when these repos are finished does it go on to new ones.
+
+Type `s` to skip a prompt and `q` to stop. Everything is saved, and `python agent.py run` continues where you stopped. Pick any `--n` you like: with `--n 1` you finish one repo at a time.
+
+You can also paste outside a run:
 ```bash
 python agent.py paste chatgpt_web     # at chatgpt.com
 python agent.py paste claude_web      # at claude.ai
+python agent.py paste gemini          # at aistudio.google.com, only what the API did not answer
 python agent.py run                   # continues your unfinished repos
 ```
-`run` always finishes your own unfinished repos before it claims new ones. A repo needs two rounds of pasting: first the "generate" prompts, then, after `run` has measured them, the "optimize" prompts. A repo is marked `done` when every step is finished.
+A repo is marked `done` when every step is finished.
 
 See the whole team's progress:
 ```bash
@@ -263,6 +269,8 @@ contracts picked so far: 96
 Good to know:
 - **Can't continue for a while?** Run `python agent.py release` to give your unfinished repos back to the team.
 - **Forgot?** A claim with no progress for 3 days (`stale_hours` in `config.toml`) is automatically taken over by the next person who runs `run`. Everything you already pushed is kept and reused.
+- **Gemini is overloaded** (`HTTP 503`), out of quota, or you have no Gemini key: the agent tries once more after 10 seconds, then saves the prompt, prints `SKIPPED for now` and carries on with everything that doesn't need that answer. After 2 skipped prompts in a row it leaves the Gemini API alone for 10 minutes. Nothing is lost and it doesn't count against Gemini; the prompt waits for you at the end. Another model never answers in Gemini's place, because that would mix up the comparison. The same goes for the specs: if Groq fails, you can run them in the Groq playground.
+- **Which answers were pasted?** The end of each run says how many came automatically and how many were pasted. The columns `answer_from` and `answer_model` in `results.csv` show it for every version, and `contracts.csv` shows what is still missing and why.
 - **A free quota ran out** (e.g. Gemini's daily limit): the agent prints `STOP gemini for this run`, keeps going with the rest, and those repos stay `claimed` until a later `run`.
 - **Don't edit files under `data/` by hand**; the agent commits them. Settings in `config.toml` are shared: change them only together, before you start, so everyone runs the same study.
 
@@ -346,6 +354,7 @@ To add another model (for example a local model through Ollama), add its key to 
 | `'forge' not found` | Open a new Terminal, or set the full path in `config.toml`: `forge = "/Users/YOU/.foundry/bin/forge"` |
 | `this study needs Foundry 0.3.0` | Do step 1c again, then open a new window. |
 | `needs Node.js` | Do step 1d, open a new window, and run again. |
+| `HTTP 503` or `SKIPPED for now` | The model is overloaded. The run carries on and asks you for that answer at the end, or run `python agent.py run` again later: it only asks for what is missing. |
 | `HTTP 401` / `403` from a model | The key in `.env` is wrong or expired |
 | Claude or ChatGPT says out of credit / quota | Add balance in the provider's console; finished work is kept |
 | `paste` doesn't copy anything | On a Mac the helper uses the built-in `pbcopy`/`pbpaste`. Make sure you clicked the chat's Copy button before pressing Enter. |

@@ -301,41 +301,140 @@ def process_repo(cfg: Config, cand: dict) -> tuple[str, str, list]:
     return "claimed", "waiting for: " + _summarize(missing), paths
 
 
+def api_skipped(cfg: Config, repo_id: str) -> bool:
+    """True if a model that did not answer a prompt of this repo may be asked again now."""
+    from .llm import LLM
+    llm = LLM(cfg)
+    for c in read_json(cfg.picked_json(repo_id), []):
+        for what in read_json(cfg.data / "contracts" / c["cid"] / "unanswered.json", {}):
+            who = cfg["llm"]["spec_writer"] if what == "spec" else what.split("+opt-")[-1].removeprefix("gen-")
+            if who in cfg["providers"] and llm.may_ask(llm.get(who)):
+                return True
+    return False
+
+
+def paste_order(cfg: Config) -> list[list[str]]:
+    """Who gets pasted answers first: the spec writer, then the chat websites, then the APIs that failed (Gemini)."""
+    from .llm import LLM
+    llm = LLM(cfg)
+    l = cfg["llm"]
+    names = list(dict.fromkeys([*l["generators"], *l["optimizers"]]))
+    chat = [n for n in names if llm.get(n).kind == "manual"]
+    return [[l["spec_writer"]], chat, [n for n in names if n not in chat]]
+
+
+def parked_prompts(cfg: Config, cands: list[dict]) -> list[list[tuple[str, int]]]:
+    """Prompts of these repos that wait for a pasted answer, as [(provider, how many)] in pasting order."""
+    from .llm import LLM
+    llm = LLM(cfg)
+    cids = cids_of(cfg, cands)
+    groups = [[(n, len(llm.parked(n, cids))) for n in group] for group in paste_order(cfg)]
+    return [g for g in ([x for x in group if x[1]] for group in groups) if g]
+
+
+def cids_of(cfg: Config, cands: list[dict]) -> set[str]:
+    return {c["cid"] for r in cands for c in read_json(cfg.picked_json(r["repo_id"]), [])}
+
+
+def list_parked(cfg: Config, cands: list[dict]) -> None:
+    from .llm import LLM
+    llm = LLM(cfg)
+    cids = cids_of(cfg, cands)
+    for group in parked_prompts(cfg, cands):
+        for name, n in group:
+            log(f"{n} {name} prompts are waiting for paste:")
+            for _, what in llm.parked(name, cids)[:12]:
+                print(f"             {what}")
+            if n > 12:
+                print(f"             ... and {n - 12} more")
+
+
+def work_on(cfg: Config, me: str, todo: list[dict]) -> list[dict]:
+    """Finish these repos: do everything that works by itself, then wait for pasted answers, and repeat.
+
+    Returns the repos that are still not finished (the person stopped, or a model gave no answer).
+    """
+    from .paste import can_ask, paste_prompts
+
+    def one_pass(cands: list[dict]) -> list[dict]:
+        unfinished = []
+        for i, cand in enumerate(cands, 1):
+            log(f"===== [{i}/{len(cands)}] {cand['full_name']} =====")
+            status, note, paths = process_repo(cfg, cand)
+            set_claim(cfg, cand["repo_id"], status, note)
+            commit_and_push(cfg, paths + [claim_file(cfg, cand["repo_id"])],
+                            f"{me}: {cand['full_name']} {status}")
+            log(f"  -> {status}: {note}")
+            if status == "claimed":
+                unfinished.append(cand)
+        return unfinished
+
+    left = one_pass(todo)
+    if left and not can_ask():  # nobody at the keyboard: ask a model that failed once more, then stop
+        again = [c for c in left if api_skipped(cfg, c["repo_id"])]
+        if again:
+            log(f"going back once to {len(again)} repos where a model did not answer")
+            done = {c["repo_id"] for c in again} - {c["repo_id"] for c in one_pass(again)}
+            left = [c for c in left if c["repo_id"] not in done]
+        return left
+    while left:
+        list_parked(cfg, left)
+        saved, stop = 0, False
+        # one group at a time: Gemini is only asked for when nothing is waiting for ChatGPT and Claude,
+        # and its API has had another chance by then
+        for group in parked_prompts(cfg, left):
+            for name, _ in group:
+                n, stop = paste_prompts(cfg, name, cids_of(cfg, left))
+                saved += n
+                if stop:
+                    break
+            if saved or stop:
+                break
+        if not saved:
+            break
+        log("using the pasted answers ...")
+        left = one_pass(left)
+        if stop:
+            break
+    return left
+
+
 def run_queue(cfg: Config, n: int) -> None:
     ensure_repo(cfg)
     cfg.require_forge()
     me = worker_name(cfg)
     sync(cfg)
     from .filter_repos import has_npm, queue_list
+    from .report import show_results
     by_id = {c["repo_id"]: c for c in queue_list(cfg)}
     mine = [rid for rid, c in all_claims(cfg).items()
             if c.get("worker") == me and rid in by_id and (
                 c.get("status") == "claimed"
                 # finished with an older version: measure again with the right Foundry, add listed contracts
                 or (cfg.use_list and c.get("status") == "done" and c.get("list") != LIST_VERSION))]
-    if mine:
-        log(f"{me}: continuing {len(mine)} unfinished repos first")
-    new = claim(cfg, max(0, n - len(mine)), me) if n > len(mine) else []
-    if new:
-        log(f"{me}: claimed {len(new)} new repos: " + ", ".join(c["full_name"] for c in new))
-    todo = [by_id[r] for r in mine] + new
     if not has_npm() and any(c.get("packages") == "yes" for c in by_id.values()):
         log("Node.js is not installed here, so repos that need it are left for teammates who have it.")
-    if not todo:
+    seen: list[dict] = []
+    left: list[dict] = []
+    if mine:
+        log(f"{me}: continuing {len(mine)} unfinished repos first")
+        seen = [by_id[r] for r in mine]
+        list_parked(cfg, seen)
+        left = work_on(cfg, me, seen)
+    if not left and n > len(mine):  # new repos only when the earlier ones are finished
+        new = claim(cfg, n - len(mine), me)
+        if new:
+            log(f"{me}: claimed {len(new)} new repos: " + ", ".join(c["full_name"] for c in new))
+            seen = seen + new
+            left = work_on(cfg, me, new)
+    if not seen:
         log("Nothing left to claim. Everything in the list is done or being worked on.")
         return
-    waiting = 0
-    for i, cand in enumerate(todo, 1):
-        log(f"===== [{i}/{len(todo)}] {cand['full_name']} =====")
-        status, note, paths = process_repo(cfg, cand)
-        set_claim(cfg, cand["repo_id"], status, note)
-        commit_and_push(cfg, paths + [claim_file(cfg, cand["repo_id"])],
-                        f"{me}: {cand['full_name']} {status}")
-        log(f"  -> {status}: {note}")
-        waiting += status == "claimed"
-    if waiting:
-        log(f"{waiting} repos are waiting (for copy-paste answers or a daily quota). "
-            "Paste the answers (python agent.py paste chatgpt_web / claude_web), then run again.")
+    show_results(cfg, [c["repo_id"] for c in seen])
+    if left:
+        list_parked(cfg, left)
+        log(f"{len(left)} repos are not finished yet. Run 'python agent.py run' again to continue with them; "
+            "new repos come after that. (To give them back to the team: python agent.py release)")
 
 
 def release(cfg: Config) -> None:

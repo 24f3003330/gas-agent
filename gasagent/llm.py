@@ -25,6 +25,29 @@ class ProviderError(Exception):
     pass
 
 
+class ProviderBusy(ProviderError):
+    """The provider is overloaded or unreachable (HTTP 5xx, timeout). Skip this prompt, try it again later."""
+
+
+# An overloaded model: wait 10, 20, 40, 80 s between 5 tries (Gemini: only 2 tries, see PASTE_SITES), then skip
+# the prompt. After 2 skipped prompts in a row the model is left alone for 10 minutes, so an outage does not
+# hold up the rest of the run.
+BUSY_TRIES, FIRST_WAIT, MAX_WAIT = 5, 10, 120
+PAUSE_AFTER, PAUSE_SECONDS = 2, 600
+
+
+# When this API gives no answer, the same prompt can be run by hand on the provider's own website, with the
+# same model. The prompt is then saved and waits for the person, like the prompts for ChatGPT and Claude.
+# (name, address, how often the API is tried before the prompt is left to the person)
+PASTE_SITES = {"generativelanguage.googleapis.com": ("Google AI Studio", "https://aistudio.google.com", 2),
+               "api.groq.com": ("the Groq playground", "https://console.groq.com/playground", BUSY_TRIES)}
+
+
+def paste_site(p: "Provider") -> tuple[str, str, int] | None:
+    """The entry of PASTE_SITES for an API provider, if it has one."""
+    return next((site for host, site in PASTE_SITES.items() if host in p.base_url), None)
+
+
 class ManualPending(Exception):
     """A copy-paste provider: the prompt was saved, the answer is not pasted in yet."""
 
@@ -67,7 +90,12 @@ class LLM:
         self.dir.mkdir(parents=True, exist_ok=True)
         self.usage_dir.mkdir(parents=True, exist_ok=True)
         self.last_call: dict[str, float] = {}
-        self.exhausted: set[str] = set()
+        self.job = ""   # what the current prompt is for, e.g. "<contract> gen-gemini"
+        # shared by all stages and repos of one run, so each of them does not have to find out again
+        state = cfg.__dict__.setdefault("llm_state", {"exhausted": set(), "busy": {}, "paused_until": {}})
+        self.exhausted: set[str] = state["exhausted"]
+        self.busy: dict[str, int] = state["busy"]                  # prompts skipped in a row
+        self.paused_until: dict[str, float] = state["paused_until"]
         self.providers = {}
         for name, p in cfg["providers"].items():
             self.providers[name] = Provider(
@@ -87,7 +115,7 @@ class LLM:
         for n in names:
             p = self.get(n)
             ok, why = p.available()
-            if ok:
+            if ok or paste_site(p):  # without a key, its prompts are run by hand
                 out.append(p)
             else:
                 log(f"skipping provider {n}: {why}")
@@ -114,11 +142,26 @@ class LLM:
                           sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:32]
 
+    def may_ask(self, p: Provider) -> bool:
+        """False while a provider is left alone (quota used up, or overloaded a moment ago)."""
+        return p.name not in self.exhausted and time.time() >= self.paused_until.get(p.name, 0)
+
     def cached(self, p: Provider, messages: list[dict]) -> str | None:
         hit = read_json(self.dir / f"{self.cache_key(p, messages)}.json")
         return hit["response"] if hit else None
 
-    def chat(self, p: Provider, messages: list[dict], echo: str = "") -> str:
+    def origin(self, p: Provider, messages: list[dict]) -> dict:
+        """Where the saved answer to a prompt came from: the API, or pasted by hand from a website."""
+        hit = read_json(self.dir / f"{self.cache_key(p, messages)}.json")
+        if not hit:
+            return {}
+        params = hit.get("params") or {}
+        return {"answer_from": "pasted by hand" if params.get("manual") else "API",
+                "model": params.get("model_shown") or hit.get("model", ""),
+                "time": params.get("pasted_at") or hit.get("time", "")}
+
+    def chat(self, p: Provider, messages: list[dict], echo: str = "", by_hand: bool = True) -> str:
+        """by_hand = when the API gives no answer, save the prompt so it can be run by hand (see paste_site)."""
         if p.kind == "echo":
             return echo
         key = self.cache_key(p, messages)
@@ -127,8 +170,28 @@ class LLM:
             return hit["response"]
         if p.kind == "manual":
             return self._manual(p, key, messages)
+        if not (by_hand and paste_site(p)):
+            return self._api(p, key, messages)
+        text = self._pasted(p, key, messages)
+        if text is not None:
+            return text
+        try:
+            ok, why = p.available()
+            if not ok:
+                raise ProviderBusy(why)
+            text = self._api(p, key, messages)
+        except (ProviderError, QuotaExhausted):
+            self._save_prompt(p, key, messages)
+            raise
+        (self.manual_dir(p) / f"{key}.prompt.md").unlink(missing_ok=True)  # no need to run it by hand any more
+        return text
+
+    def _api(self, p: Provider, key: str, messages: list[dict]) -> str:
         if p.name in self.exhausted:
-            raise QuotaExhausted(p.name)
+            raise QuotaExhausted(f"{p.name}: already stopped earlier in this run")
+        if time.time() < self.paused_until.get(p.name, 0):
+            raise ProviderBusy(f"{p.name} is overloaded; leaving it alone until "
+                               + time.strftime("%H:%M", time.localtime(self.paused_until[p.name])))
         if p.rpd and self.used_today(p) >= p.rpd:
             self.exhausted.add(p.name)
             raise QuotaExhausted(f"{p.name}: daily cap of {p.rpd} requests reached (config rpd)")
@@ -145,19 +208,31 @@ class LLM:
             headers["Authorization"] = f"Bearer {p.api_key()}"
         url = f"{p.base_url}/chat/completions"
 
-        delay = 10.0
-        for attempt in range(l["max_retries"] + 1):
+        delay = FIRST_WAIT
+        busy = 0
+        attempt = -1
+        while attempt < l["max_retries"]:
+            attempt += 1
             self._throttle(p)
             t0 = time.time()
             try:
                 r = requests.post(url, headers=headers, json=body, timeout=300)
             except requests.RequestException as e:
-                log(f"  {p.name}: network error {e.__class__.__name__}, retrying")
-                time.sleep(delay); delay = min(delay * 2, 300)
+                # a timeout already took 5 minutes, so it counts as two tries
+                busy += 2 if isinstance(e, requests.Timeout) else 1
+                delay = self._wait_busy(p, busy, delay, e.__class__.__name__)
+                continue
+            if r.status_code >= 500:
+                busy += 1
+                delay = self._wait_busy(p, busy, delay, f"HTTP {r.status_code}", _retry_after(r))
                 continue
             self._count(p)
             if r.status_code == 200:
-                data = r.json()
+                self.busy[p.name] = 0
+                try:
+                    data = r.json()
+                except ValueError:
+                    raise ProviderError(f"{p.name}: answer is not JSON: {r.text[:200]}")
                 try:
                     text = data["choices"][0]["message"]["content"] or ""
                 except (KeyError, IndexError, TypeError):
@@ -171,13 +246,17 @@ class LLM:
                     p.max_tokens_field = "max_completion_tokens"
                 log(f"  {p.name}: adjusted request parameters for this model, retrying")
                 continue
-            if r.status_code == 429 or r.status_code >= 500:
+            if r.status_code == 429:
                 wait = _retry_after(r) or delay
                 low = r.text.lower()
-                if r.status_code == 429 and any(w in low for w in ("per day", "daily", "quota", "requests per day")) \
-                        and attempt >= 1:
+                # Google says "quota" for the per-minute limit too; only the daily one can't be waited out
+                if any(w in low for w in ("per day", "perday", "daily")) and attempt >= 1:
                     self.exhausted.add(p.name)
                     raise QuotaExhausted(f"{p.name}: {r.text[:200]}")
+                if paste_site(p):
+                    busy += 1
+                    delay = self._wait_busy(p, busy, delay, "HTTP 429 (too many requests)", _retry_after(r))
+                    continue
                 log(f"  {p.name}: HTTP {r.status_code}, waiting {int(wait)}s (attempt {attempt + 1})")
                 time.sleep(wait); delay = min(delay * 2, 300)
                 continue
@@ -187,6 +266,24 @@ class LLM:
             raise ProviderError(f"{p.name}: HTTP {r.status_code}: {r.text[:300]}")
         self.exhausted.add(p.name)
         raise QuotaExhausted(f"{p.name}: still rate limited after {l['max_retries']} retries")
+
+    def _wait_busy(self, p: Provider, tries: int, delay: float, why: str, asked: float | None = None) -> float:
+        """Wait before the next try and return the wait after that, or give up on this prompt."""
+        site = paste_site(p)
+        most = site[2] if site else BUSY_TRIES
+        if tries >= most:
+            self._give_up(p, f"{why}, gave up")
+        wait = min(asked or delay, MAX_WAIT)
+        log(f"  {p.name}: {why}, waiting {int(wait)}s (try {tries} of {most})")
+        time.sleep(wait)
+        return min(delay * 2, MAX_WAIT)
+
+    def _give_up(self, p: Provider, why: str) -> None:
+        self.busy[p.name] = self.busy.get(p.name, 0) + 1
+        if self.busy[p.name] >= PAUSE_AFTER:
+            self.paused_until[p.name] = time.time() + PAUSE_SECONDS
+            log(f"  {p.name} is not answering; leaving it alone for {PAUSE_SECONDS // 60} minutes and carrying on")
+        raise ProviderBusy(f"{p.name}: {why}")
 
     def _store(self, p, key, messages, text, usage, seconds, params=None):
         write_json(self.dir / f"{key}.json", {
@@ -232,10 +329,13 @@ class LLM:
                 raise QuotaExhausted(f"{p.name}: out of credit ({e.message})")
             raise ProviderError(f"{p.name}: {e.message}")
         except anthropic.APIStatusError as e:
+            if e.status_code >= 500:  # the SDK has already retried
+                self._give_up(p, f"HTTP {e.status_code}")
             raise ProviderError(f"{p.name}: HTTP {e.status_code}: {e.message}")
         except anthropic.APIConnectionError as e:
-            raise ProviderError(f"{p.name}: connection failed ({e})")
+            self._give_up(p, f"connection failed ({e})")
         self._count(p)
+        self.busy[p.name] = 0
         if resp.stop_reason == "refusal":
             text = "(the model declined this request)"
         else:
@@ -252,6 +352,14 @@ class LLM:
         return d
 
     def _manual(self, p: Provider, key: str, messages: list[dict]) -> str:
+        text = self._pasted(p, key, messages)
+        if text is not None:
+            return text
+        self._save_prompt(p, key, messages)
+        raise ManualPending(p.name)
+
+    def _pasted(self, p: Provider, key: str, messages: list[dict]) -> str | None:
+        """The answer pasted by hand, if there is one."""
         d = self.manual_dir(p)
         answer = d / f"{key}.answer.md"
         if answer.exists() and answer.read_text(encoding="utf-8").strip():
@@ -259,9 +367,40 @@ class LLM:
             meta = read_json(d / f"{key}.meta.json", {})
             self._store(p, key, messages, text, None, 0, {"model": p.model, "manual": True, **meta})
             return text
+        return None
+
+    def _save_prompt(self, p: Provider, key: str, messages: list[dict]) -> None:
         prompt = "\n\n".join(m["content"] for m in messages)
+        d = self.manual_dir(p)
         (d / f"{key}.prompt.md").write_text(prompt, encoding="utf-8")
-        raise ManualPending(p.name)
+        if self.job:
+            for old in d.glob("*.for.txt"):  # an older prompt for the same version is out of date
+                k = old.name[:-len(".for.txt")]
+                if k != key and old.read_text(encoding="utf-8") == self.job and not (d / f"{k}.answer.md").exists():
+                    old.unlink()
+                    (d / f"{k}.prompt.md").unlink(missing_ok=True)
+            (d / f"{key}.for.txt").write_text(self.job, encoding="utf-8")
+
+    def parked(self, name: str, cids: set[str] | None = None) -> list[tuple[str, str]]:
+        """Prompts of one provider that wait for a pasted answer: [(key, "<contract> <version>")], in work order.
+
+        cids = only prompts for these contracts. Prompts saved by an older agent have no note about what they
+        are for; they are only returned (with "") if there are no others.
+        """
+        d = self.cfg.cache / "manual" / name
+        out = []
+        for f in d.glob("*.prompt.md"):
+            k = f.name[:-len(".prompt.md")]
+            answer = d / f"{k}.answer.md"
+            if not (answer.exists() and answer.stat().st_size) and not (self.dir / f"{k}.json").exists():
+                what = d / f"{k}.for.txt"
+                out.append((k, what.read_text(encoding="utf-8") if what.exists() else ""))
+        named = [x for x in out if x[1]]
+        if cids is not None:
+            out = [x for x in named if x[1].split(" ")[0] in cids]
+        elif named:
+            out = named
+        return sorted(out, key=lambda x: x[1])
 
     def _throttle(self, p: Provider) -> None:
         if not p.rpm:

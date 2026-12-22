@@ -38,13 +38,14 @@ def _func_gas(rec, ref):
     return sum(a[f] for f in common), sum(b[f] for f in common)
 
 
-def build_table(cfg: Config):
+def build_table(cfg: Config, only: set[str] | None = None):
+    """One row per version. only = contract ids to include (default: all)."""
     import pandas as pd
     rows = []
     listed = {c["cid"] for c in cfg.list_contracts()}
     for d in sorted((cfg.data / "contracts").glob("*")):
         mdir = d / "measure"
-        if not mdir.exists():
+        if not mdir.exists() or (only is not None and d.name not in only):
             continue
         recs = {f.stem: read_json(f) for f in mdir.glob("*.json")}
         human = recs.get("human")
@@ -52,6 +53,7 @@ def build_table(cfg: Config):
             continue
         # never compare gas measured with two different Foundry versions
         recs = {v: r for v, r in recs.items() if r.get("forge") == human.get("forge")}
+        answers = read_json(d / "answers.json", {})
         for v, rec in recs.items():
             base_name = v.partition("+opt-")[0]
             base = recs.get(base_name) if "+opt-" in v else None
@@ -72,8 +74,22 @@ def build_table(cfg: Config):
                 row["base_variant"] = base_name
                 row["deploy_vs_base_pct"] = _pct(rec.get("deploy_gas"), base.get("deploy_gas"))
                 row["exec_vs_base_pct"] = _pct(bn, bo)
+            row.update(_origin(cfg, rec, answers.get(v)))
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+def _origin(cfg: Config, rec: dict, saved: dict | None) -> dict:
+    """How the model's answer behind a version was collected (for an optimized version: the optimizing model)."""
+    who = rec["optimizer"] if rec["optimizer"] != "none" else rec["source"]
+    if who == "human":
+        return {"answer_from": "", "answer_model": ""}
+    if saved:
+        return {"answer_from": saved["answer_from"], "answer_model": saved["model"]}
+    # collected before this was written down: only the chat websites were pasted then
+    kind = cfg["providers"].get(who, {}).get("kind", "openai" if who in cfg["providers"] else "")
+    return {"answer_from": {"manual": "pasted by hand", "openai": "API", "anthropic": "API"}.get(kind, ""),
+            "answer_model": ""}
 
 
 def summarize(df):
@@ -245,6 +261,66 @@ def report(cfg: Config) -> None:
                  "median_deploy_vs_human_pct", "median_exec_vs_human_pct"]].to_string(index=False))
 
 
+def _plain_name(variant: str) -> str:
+    base, _, opt = variant.partition("+opt-")
+    name = "human original" if base == "human" else f"{base.removeprefix('gen-')} rewrite"
+    return f"{'human code' if base == 'human' else name}, optimized by {opt}" if opt else name
+
+
+def _versus(pct) -> str:
+    return "" if pct is None or pct != pct else f" ({pct:+.1f}% vs human)"
+
+
+def show_results(cfg: Config, repo_ids: list[str]) -> None:
+    """Print the measured values of some repos in plain words (at the end of every run)."""
+    rows = [c for r in repo_ids for c in read_json(cfg.picked_json(r), [])
+            if not cfg.use_list or cfg.list_contracts_has(c["cid"])]
+    df = build_table(cfg, {c["cid"] for c in rows})
+    print("\n" + "=" * 78 + "\nThese are the values I got:")
+    for c in rows:
+        print(f"\n{c['full_name']}, contract {c['contract']}")
+        mine = df[df["cid"] == c["cid"]] if len(df) else df
+        order = lambda v: (v != "human", "+opt-" in v, v)  # noqa: E731
+        for v in sorted(mine.to_dict("records"), key=lambda v: order(v["variant"])):
+            name = f"  {_plain_name(v['variant']):<48} "
+            if v["status"] == "no_code":
+                print(name + "the answer had no usable code")
+            elif not v["compiled"]:
+                print(name + "does not compile")
+            else:
+                line = f"{v['tests_passed']} of {v['tests_total']} tests passed"
+                if v["fully_correct"]:
+                    human = v["variant"] == "human"
+                    for label, key, pct in (("deploy gas", "deploy_gas", "deploy_vs_human_pct"),
+                                            ("test gas", "exec_gas", "exec_vs_human_pct")):
+                        g = v[key]
+                        if g is not None and g == g:
+                            line += f", {label} {int(g):,}" + ("" if human else _versus(v[pct]))
+                else:
+                    line += ", so its gas is not compared"
+                print(name + line)
+        w = _waiting(cfg, c)
+        if w["waiting_for"]:
+            print(f"  still missing: {w['waiting_for']}")
+        if w["no_answer_because"]:
+            print(f"  no answer: {w['no_answer_because']}")
+    if not rows:
+        print("  nothing yet")
+    counts: dict[str, dict[str, int]] = {}
+    for c in rows:
+        for what, a in read_json(cfg.data / "contracts" / c["cid"] / "answers.json", {}).items():
+            who = cfg["llm"]["spec_writer"] + " (specs)" if what == "spec" else what.split("+opt-")[-1].removeprefix("gen-")
+            n = counts.setdefault(who, {})
+            n[a["answer_from"]] = n.get(a["answer_from"], 0) + 1
+    if counts:
+        print("\nWhere the answers came from:")
+        for who, n in sorted(counts.items()):
+            print(f"  {who:<20} " + ", ".join(f"{k} {'automatically' if how == 'API' else 'pasted by hand'}"
+                                             for how, k in sorted(n.items())))
+    print("\nTest gas is the gas of the tests that pass in both versions, added up. All results: python agent.py report")
+    print("=" * 78)
+
+
 def _workbook(cfg: Config, everything, df, s, made, models) -> None:
     out = write_workbook(cfg, everything, df, s, made, models)
     if out:
@@ -258,7 +334,17 @@ def overview_rows(cfg: Config) -> tuple[list[dict], list[dict]]:
     for r in repos:
         c = claims.get(r["repo_id"], {})
         r["worker"], r["queue_status"], r["queue_note"] = c.get("worker", ""), c.get("status", ""), c.get("note", "")
-    return repos, cfg.all_contracts()
+    return repos, [{**c, **_waiting(cfg, c)} for c in cfg.all_contracts()]
+
+
+def _waiting(cfg: Config, c: dict) -> dict:
+    """What is still missing for one contract, and what the model said when it did not answer."""
+    from .queue import missing_work
+    if cfg.use_list and not cfg.list_contracts_has(c["cid"]):
+        return {"waiting_for": "", "no_answer_because": ""}  # no longer worked on
+    notes = read_json(cfg.data / "contracts" / c["cid"] / "unanswered.json", {})
+    return {"waiting_for": ", ".join(missing_work(cfg, c)),
+            "no_answer_because": "; ".join(f"{k}: {v['problem']} ({v['time']})" for k, v in notes.items())}
 
 
 def _write_overview(cfg: Config) -> None:

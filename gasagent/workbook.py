@@ -24,6 +24,7 @@ FORMATS = {
 }
 WIDTHS = {"cid": 44, "repo_id": 32, "full_name": 32, "contract": 26, "url": 44, "commit": 14, "commit_date": 14,
           "variant": 32, "group": 24, "path": 40, "test_contracts": 40, "reason": 40, "queue_note": 40,
+          "answer_from": 16, "answer_model": 26, "waiting_for": 40, "no_answer_because": 60,
           "source_model": 24, "optimizer_model": 24, "base_variant": 22}
 
 CHARTS = [
@@ -52,6 +53,9 @@ COLUMNS = [
     ("func_vs_human_pct", "Change in the summed median gas of the contract's functions, from the gas report. "
                           "Extra detail, not used in the summary."),
     ("on_list", "yes if the contract is on the study's verified list. Rows with no are left out of the summary."),
+    ("answer_from", "API, or pasted by hand from the model's website (chatgpt.com, claude.ai, Google AI Studio). For an "
+                    "optimized version this is about the optimizing model."),
+    ("answer_model", "The model that answered. For pasted answers, the name the person read on the website."),
     ("worker", "Who processed the repo."),
 ]
 
@@ -272,7 +276,9 @@ def _readme_sheet(wb, cfg: Config, note):
         ("Repos", "Same as repos.csv, followed by the repos on the list that have no results yet "
                   "(queue_status = not started)."),
         ("Contracts", "Same as contracts.csv, followed by the contracts on the list that have not been picked up yet. "
-                      "The first column says whether each one is measured."),
+                      "The first column says whether each one is measured. waiting_for lists what is still missing, and "
+                      "no_answer_because says why a model has not answered yet. That is not counted as a failure "
+                      "of the model."),
     ])
     r = part(r, "The numbers", [
         ("Correct (passes all tests)", "The version compiles and passes every test that the human version passes. "

@@ -5,6 +5,7 @@ TEAM USE (the normal way, see GUIDE.md):
     python agent.py run --n 10            claim the next 10 free repos, process them, push the results
     python agent.py paste chatgpt_web     paste prompts/answers for the free chat websites
     python agent.py paste claude_web
+    python agent.py paste gemini          run Gemini prompts in Google AI Studio when the API gives no answer
     python agent.py run                   continue your unfinished repos (after pasting)
     python agent.py team                  who is doing what, how far the list is
     python agent.py report                combine everyone's results -> reports/study-report.xlsx (+ CSV, charts)
@@ -83,7 +84,8 @@ def cmd_ping(cfg: Config) -> None:
             print(f"[--]   {p.name:<11} copy-paste provider, nothing to test")
             continue
         try:
-            ans = llm.chat(p, [{"role": "user", "content": "Reply with the single word: pong"}], echo="pong")
+            ans = llm.chat(p, [{"role": "user", "content": "Reply with the single word: pong"}], echo="pong",
+                           by_hand=False)
             print(f"[ok]   {p.name:<11} {ans.strip()[:40]!r}")
         except (QuotaExhausted, ProviderError) as e:
             print(f"[FAIL] {p.name:<11} {str(e)[:200]}")
@@ -197,7 +199,7 @@ def main() -> None:
     if c == "paste":
         from gasagent.paste import paste
         if not a.target:
-            sys.exit("usage: python agent.py paste chatgpt_web   (or claude_web)")
+            sys.exit("usage: python agent.py paste chatgpt_web   (or claude_web, gemini)")
         return paste(cfg, a.target)
     if c == "dryrun":
         cfg, only = dry_run_config(cfg, a.repos)
@@ -205,6 +207,7 @@ def main() -> None:
             " so every gas difference should be 0)")
         pick.pick(cfg, only); generate.make_specs(cfg, only); generate.generate(cfg, only=only)
         measure.measure(cfg, only=only); generate.optimize(cfg, only=only); measure.measure(cfg, only=only)
+        report.show_results(cfg, sorted(only))
         report.report(cfg)
         return
     if c == "collect" or (c == "all" and not cfg.use_list and not cfg.candidates_csv.exists()):

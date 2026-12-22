@@ -1,11 +1,12 @@
 """Stages 3 and 5: write specs, regenerate contracts with LLMs, and optimize contracts."""
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 from . import prompts
-from .common import Config, log, read_json
-from .llm import LLM, ManualPending, Provider, ProviderError, QuotaExhausted
+from .common import Config, log, read_json, write_json
+from .llm import LLM, ManualPending, Provider, ProviderBusy, ProviderError, QuotaExhausted, paste_site
 from .solidity import extract_code, imports, pragma_line
 
 
@@ -27,7 +28,11 @@ def _msgs(user: str) -> list[dict]:
 
 
 class _Runner:
-    """Calls one provider, keeps going past errors, stops a provider when its quota is gone."""
+    """Calls one provider, keeps going past errors, stops a provider when its quota is gone.
+
+    A prompt without an answer is only skipped: nothing is saved for it, so the next `run` asks again and
+    the model is not marked as having failed the contract. The reason is kept in unanswered.json.
+    """
 
     def __init__(self, llm: LLM):
         self.llm = llm
@@ -35,28 +40,69 @@ class _Runner:
         self.stopped: set[str] = set()
         self.calls = 0
         self.pending: dict[str, int] = {}
+        self.by_hand: dict[str, int] = {}   # prompts of an API that gave no answer, saved for `paste`
 
-    def ask(self, p: Provider, user: str, echo: str = "") -> str | None:
+    def ask(self, p: Provider, user: str, echo: str = "", job: tuple[Path, str] | None = None) -> str | None:
+        """job = (contract folder, name of the version), to remember why it is missing."""
         if p.name in self.stopped:
             return None
+        problem = ""
+        self.llm.job = f"{job[0].name} {job[1]}" if job else ""
         try:
             fresh = self.llm.cached(p, _msgs(user)) is None
             text = self.llm.chat(p, _msgs(user), echo=echo)
             self.calls += fresh and p.kind != "echo"
             self.errors[p.name] = 0
+            if job:
+                _remember(*job, "")
+                if p.kind != "echo":
+                    origin = self.llm.origin(p, _msgs(user))
+                    if origin:
+                        f = job[0] / "answers.json"
+                        write_json(f, {**read_json(f, {}), job[1]: origin})
             return text
         except ManualPending:
             self.pending[p.name] = self.pending.get(p.name, 0) + 1
         except QuotaExhausted as e:
-            log(f"  STOP {p.name} for this run: {e}")
-            self.stopped.add(p.name)
+            if paste_site(p):  # keep going, so that every open prompt is saved for `paste`
+                if not self.by_hand.get(p.name):
+                    log(f"  STOP {p.name} for this run: {e}")
+                self.by_hand[p.name] = self.by_hand.get(p.name, 0) + 1
+            else:
+                log(f"  STOP {p.name} for this run: {e}")
+                self.stopped.add(p.name)
+            problem = str(e)
+        except ProviderBusy as e:
+            log(f"  SKIPPED for now{': ' + job[0].name + ' ' + job[1] if job else ''} ({e}). The prompt is kept.")
+            if paste_site(p):
+                self.by_hand[p.name] = self.by_hand.get(p.name, 0) + 1
+            problem = str(e)
         except ProviderError as e:
             log(f"  error: {e}")
+            problem = str(e)
             self.errors[p.name] = self.errors.get(p.name, 0) + 1
-            if self.errors[p.name] >= 3:
+            if paste_site(p):
+                self.by_hand[p.name] = self.by_hand.get(p.name, 0) + 1
+            elif self.errors[p.name] >= 3:
                 log(f"  STOP {p.name}: 3 errors in a row (check the model name in config.toml)")
                 self.stopped.add(p.name)
+        if job and problem:
+            _remember(*job, problem)
         return None
+
+
+def _remember(d: Path, what: str, problem: str) -> None:
+    """Keep the reason why a version is still missing in unanswered.json; problem "" = answered now."""
+    f = d / "unanswered.json"
+    notes = read_json(f, {})
+    if problem:
+        notes[what] = {"problem": problem[:300], "time": time.strftime("%Y-%m-%d %H:%M")}
+    elif notes.pop(what, None) is None:
+        return
+    if notes:
+        write_json(f, notes)
+    else:
+        f.unlink(missing_ok=True)
 
 
 def _save_code(path: Path, answer: str) -> bool:
@@ -78,7 +124,7 @@ def make_specs(cfg: Config, only: set[str] | None = None) -> None:
     llm = LLM(cfg)
     writer = llm.get(cfg["llm"]["spec_writer"])
     ok, why = writer.available()
-    if not ok:
+    if not ok and not paste_site(writer):
         raise SystemExit(f"spec_writer '{writer.name}' unusable: {why}")
     run = _Runner(llm)
     rows = contracts(cfg, only)
@@ -89,7 +135,8 @@ def make_specs(cfg: Config, only: set[str] | None = None) -> None:
         code = (d / "original.sol").read_text(encoding="utf-8")
         echo = f"(dry run spec for {r['contract']})"
         text = run.ask(writer, prompts.SPEC.format(
-            name=r["contract"], code=code, extra=prompts.SPEC_INTERNALS if _internals(r) else ""), echo=echo)
+            name=r["contract"], code=code, extra=prompts.SPEC_INTERNALS if _internals(r) else ""), echo=echo,
+            job=(d, "spec"))
         if text is None:
             if writer.name in run.stopped:
                 break
@@ -128,7 +175,7 @@ def generate(cfg: Config, models: list[str] | None = None, only: set[str] | None
                 skeleton=(d / "interface.txt").read_text(encoding="utf-8"),
                 spec=(d / "spec.md").read_text(encoding="utf-8"),
                 extra=prompts.GENERATE_INTERNALS.format(kind=KINDS[r["kind"]]) if _internals(r) else "")
-            ans = run.ask(p, user, echo=f"```solidity\n{orig}```")
+            ans = run.ask(p, user, echo=f"```solidity\n{orig}```", job=(d, f"gen-{p.name}"))
             if ans is None:
                 continue
             ok = _save_code(out, ans)
@@ -178,7 +225,8 @@ def optimize(cfg: Config, models: list[str] | None = None, include_incorrect: bo
                 continue
         code = path.read_text(encoding="utf-8")
         ans = run.ask(p, prompts.OPTIMIZE.format(
-            name=r["contract"], code=code, extra=prompts.OPTIMIZE_INTERNALS if _internals(r) else ""), echo=f"```solidity\n{code}```")
+            name=r["contract"], code=code, extra=prompts.OPTIMIZE_INTERNALS if _internals(r) else ""), echo=f"```solidity\n{code}```",
+            job=(d, f"{base}+opt-{p.name}"))
         if ans is None:
             continue
         ok = _save_code(out, ans)
@@ -206,4 +254,6 @@ def _report_left(cfg, rows, provs, sub):
 
 def _report_manual(run: "_Runner") -> None:
     for name, n in run.pending.items():
-        log(f"{name}: {n} prompts are waiting for you to paste answers. Run: python agent.py paste {name}")
+        log(f"{name}: {n} prompts are waiting for you to paste answers")
+    for name, n in run.by_hand.items():
+        log(f"{name}: {n} prompts got no answer. You can run them in {paste_site(run.llm.get(name))[0]}")
