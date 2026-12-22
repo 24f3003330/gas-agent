@@ -2,9 +2,9 @@
   "repo_id": "maple-labs__xMPL",
   "full_name": "maple-labs/xMPL",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "skipped",
   "claimed_at": "2026-12-22T17:01:35Z",
-  "updated_at": "2026-12-22T17:01:35Z",
-  "note": "taken over from Akhila636636 (stale)",
+  "updated_at": "2026-12-22T17:10:09Z",
+  "note": "build failed: Error: can't install missing solc 0.8.7 in offline mode",
   "list": 3
 }

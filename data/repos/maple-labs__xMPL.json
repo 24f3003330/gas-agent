@@ -6,7 +6,7 @@
   "commit": "13c098b067ebb5b69fbbdcd257e79d03fa05756c",
   "commit_date": "2022-05-27T07:52:47-04:00",
   "status": "fail",
-  "reason": "submodules failed: and the repository exists. | fatal: clone of 'git@github.com:maple-labs/contract-test-utils.git' into submodule path 'C:/research/gas-agent/work/repos/maple-labs__xMPL/modules/contract-test-utils' failed | Failed to clone 'modules/contract-test-utils' a second time, aborting",
+  "reason": "build failed: Error: can't install missing solc 0.8.7 in offline mode",
   "tests_passed": 0,
   "tests_failed": 0,
   "include": "no",
