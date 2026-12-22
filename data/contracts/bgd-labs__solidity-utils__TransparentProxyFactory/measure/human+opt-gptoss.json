@@ -1,0 +1,23 @@
+{
+  "cid": "bgd-labs__solidity-utils__TransparentProxyFactory",
+  "repo_id": "bgd-labs__solidity-utils",
+  "contract": "TransparentProxyFactory",
+  "variant": "human+opt-gptoss",
+  "source": "human",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "cda18fbe12215104",
+  "lines": 87,
+  "measured_at": "2026-12-22 23:25:24",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (2527): Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires \"view\". | --> src/contracts/transparent-proxy/TransparentProxyFactory.sol:74:25:",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}

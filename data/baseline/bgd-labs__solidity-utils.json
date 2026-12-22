@@ -1,0 +1,50 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/EmergencyConsumer.t.sol:EmergencyConsumerTest::testEmergency()": {
+      "ok": true,
+      "gas": 33157
+    },
+    "test/EmergencyConsumer.t.sol:EmergencyConsumerTest::testGetChainlinkEmergencyOracle()": {
+      "ok": true,
+      "gas": 2481
+    },
+    "test/EmergencyConsumer.t.sol:EmergencyConsumerTest::testGetEmergencyCount()": {
+      "ok": true,
+      "gas": 2407
+    },
+    "test/EmergencyConsumer.t.sol:EmergencyConsumerTest::testUpdateCLEmergencyOracleInternal()": {
+      "ok": true,
+      "gas": 8024
+    },
+    "test/OwnableWithGuardian.t.sol:TestOfOwnableWithGuardian::testConstructorLogic()": {
+      "ok": true,
+      "gas": 10595
+    },
+    "test/OwnableWithGuardian.t.sol:TestOfOwnableWithGuardian::testGuardianUpdate()": {
+      "ok": true,
+      "gas": 12132
+    },
+    "test/OwnableWithGuardian.t.sol:TestOfOwnableWithGuardian::testGuardianUpdateNoAccess()": {
+      "ok": true,
+      "gas": 11157
+    },
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministic()": {
+      "ok": true,
+      "gas": 579825
+    },
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicProxyAdmin()": {
+      "ok": true,
+      "gas": 413128
+    },
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicWithDeterministicProxy()": {
+      "ok": true,
+      "gas": 586625
+    },
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateProxyAdmin()": {
+      "ok": true,
+      "gas": 406193
+    }
+  }
+}

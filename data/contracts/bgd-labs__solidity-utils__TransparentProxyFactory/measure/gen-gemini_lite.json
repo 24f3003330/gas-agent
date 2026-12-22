@@ -1,0 +1,33 @@
+{
+  "cid": "bgd-labs__solidity-utils__TransparentProxyFactory",
+  "repo_id": "bgd-labs__solidity-utils",
+  "contract": "TransparentProxyFactory",
+  "variant": "gen-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "2cfce2acf462376f",
+  "lines": 88,
+  "measured_at": "2026-12-22 23:21:34",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministic()": 579835,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicWithDeterministicProxy()": 581901,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateProxyAdmin()": 406193,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicProxyAdmin()": 408394
+  },
+  "deploy_gas": 1690797,
+  "deploy_size": 7631,
+  "functions": {
+    "createDeterministic(address,address,bytes,bytes32)": 578781,
+    "createDeterministicProxyAdmin(address,bytes32)": 421256,
+    "predictCreateDeterministic(address,address,bytes,bytes32)": 12742,
+    "predictCreateDeterministicProxyAdmin(bytes32)": 1551
+  },
+  "seconds": 1.4
+}

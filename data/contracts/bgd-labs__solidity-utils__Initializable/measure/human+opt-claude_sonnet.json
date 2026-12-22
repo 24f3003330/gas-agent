@@ -1,0 +1,23 @@
+{
+  "cid": "bgd-labs__solidity-utils__Initializable",
+  "repo_id": "bgd-labs__solidity-utils",
+  "contract": "Initializable",
+  "variant": "human+opt-claude_sonnet",
+  "source": "human",
+  "optimizer": "claude_sonnet",
+  "forge": "0.3.0",
+  "code_sha": "bf8c014bc343cd7f",
+  "lines": 61,
+  "measured_at": "2026-12-22 23:25:30",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7858): Expected pragma, import directive or contract/interface/library/struct/enum/constant/function/error definition. | --> src/contracts/transparent-proxy/Initializable.sol:1:1:",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.1
+}

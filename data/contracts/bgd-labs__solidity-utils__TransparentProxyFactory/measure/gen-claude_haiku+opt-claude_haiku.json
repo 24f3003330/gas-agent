@@ -1,0 +1,33 @@
+{
+  "cid": "bgd-labs__solidity-utils__TransparentProxyFactory",
+  "repo_id": "bgd-labs__solidity-utils",
+  "contract": "TransparentProxyFactory",
+  "variant": "gen-claude_haiku+opt-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "claude_haiku",
+  "forge": "0.3.0",
+  "code_sha": "00621656e8e37a75",
+  "lines": 61,
+  "measured_at": "2026-12-22 23:25:14",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministic()": 579769,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicWithDeterministicProxy()": 580922,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateProxyAdmin()": 406193,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicProxyAdmin()": 407481
+  },
+  "deploy_gas": 1698326,
+  "deploy_size": 9418,
+  "functions": {
+    "createDeterministic(address,address,bytes,bytes32)": 578781,
+    "createDeterministicProxyAdmin(address,bytes32)": 421256,
+    "predictCreateDeterministic(address,address,bytes,bytes32)": 12676,
+    "predictCreateDeterministicProxyAdmin(bytes32)": 638
+  },
+  "seconds": 1.5
+}

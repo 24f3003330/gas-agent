@@ -1,0 +1,32 @@
+[
+  {
+    "cid": "bgd-labs__solidity-utils__TransparentProxyFactory",
+    "repo_id": "bgd-labs__solidity-utils",
+    "full_name": "bgd-labs/solidity-utils",
+    "commit": "9d4d041562f7ac2918e216e2e7c74172afe3d2af",
+    "contract": "TransparentProxyFactory",
+    "path": "src/contracts/transparent-proxy/TransparentProxyFactory.sol",
+    "lines": 84,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "TestTransparentProxyFactory",
+    "baseline_tests": 4,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "bgd-labs__solidity-utils__Initializable",
+    "repo_id": "bgd-labs__solidity-utils",
+    "full_name": "bgd-labs/solidity-utils",
+    "commit": "9d4d041562f7ac2918e216e2e7c74172afe3d2af",
+    "contract": "Initializable",
+    "path": "src/contracts/transparent-proxy/Initializable.sol",
+    "lines": 49,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "TestTransparentProxyFactory",
+    "baseline_tests": 4,
+    "include": "yes",
+    "list": 3
+  }
+]

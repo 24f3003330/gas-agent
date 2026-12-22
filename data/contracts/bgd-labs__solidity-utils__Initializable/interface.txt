@@ -1,0 +1,11 @@
+pragma solidity ^0.8.2;
+import '../oz-common/Address.sol';
+
+abstract contract Initializable {
+    event Initialized(uint8 version);
+    constructor();
+    modifier initializer();
+    modifier reinitializer(uint8 version);
+    modifier onlyInitializing();
+    function _disableInitializers() internal virtual;
+}

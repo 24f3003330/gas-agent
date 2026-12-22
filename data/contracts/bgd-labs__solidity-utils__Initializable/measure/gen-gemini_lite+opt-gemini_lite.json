@@ -1,0 +1,28 @@
+{
+  "cid": "bgd-labs__solidity-utils__Initializable",
+  "repo_id": "bgd-labs__solidity-utils",
+  "contract": "Initializable",
+  "variant": "gen-gemini_lite+opt-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "a89c09bb1b103ed6",
+  "lines": 45,
+  "measured_at": "2026-12-22 23:25:27",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministic()": 579841,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicWithDeterministicProxy()": 586641,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateProxyAdmin()": 406193,
+    "test/TransparentProxyFactory.t.sol:TestTransparentProxyFactory::testCreateDeterministicProxyAdmin()": 413128
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.4
+}

@@ -1,0 +1,15 @@
+{
+  "repo_id": "bgd-labs__solidity-utils",
+  "full_name": "bgd-labs/solidity-utils",
+  "url": "https://github.com/bgd-labs/solidity-utils",
+  "stars": "11",
+  "commit": "9d4d041562f7ac2918e216e2e7c74172afe3d2af",
+  "commit_date": "2022-11-15T18:09:54+01:00",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 11,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.3,
+  "forge": "0.3.0"
+}
