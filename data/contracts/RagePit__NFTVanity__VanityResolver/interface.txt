@@ -1,0 +1,13 @@
+pragma solidity ^0.8.6;
+import {ERC721} from "solmate/tokens/ERC721.sol";
+import {VanityWallet} from "./VanityWallet.sol";
+
+error VanityCreationError();
+contract VanityResolver is ERC721("Vanity Wallets", "VAN") {
+    mapping(uint => VanityWallet) public idToVanity;   // public state variable (getter)
+    uint public totalSupply;   // public state variable (getter)
+    function mint(bytes32 salt) public payable returns(VanityWallet vanity);
+    function tokenURI(uint id) public override view returns(string memory);
+    function transferFrom(address from, address to, uint id) public override virtual;
+    function getExpectedAddress(bytes32 salt) external view returns(address);
+}

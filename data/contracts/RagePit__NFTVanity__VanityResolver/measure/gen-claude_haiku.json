@@ -1,0 +1,23 @@
+{
+  "cid": "RagePit__NFTVanity__VanityResolver",
+  "repo_id": "RagePit__NFTVanity",
+  "contract": "VanityResolver",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "151b93035f2d5825",
+  "lines": 43,
+  "measured_at": "2026-12-22 22:33:19",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7398): Explicit type conversion not allowed from non-payable \"address\" to \"contract VanityWallet\", which has a payable fallback function. | --> src/VanityResolver.sol:18:18:",
+  "tests_total": 13,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.9
+}

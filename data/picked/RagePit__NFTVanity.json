@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "RagePit__NFTVanity__VanityResolver",
+    "repo_id": "RagePit__NFTVanity",
+    "full_name": "RagePit/NFTVanity",
+    "commit": "039eec478a048dc051f321f5d0b3de435734ddaa",
+    "contract": "VanityResolver",
+    "path": "src/VanityResolver.sol",
+    "lines": 40,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "VanityResolverTest;VanityWalletTest",
+    "baseline_tests": 13,
+    "include": "yes",
+    "list": 3
+  }
+]

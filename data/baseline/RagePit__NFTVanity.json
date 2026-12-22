@@ -1,0 +1,66 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testExpectedMintAddress()": {
+      "ok": true,
+      "gas": 392941
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testFailMintDuplicateSalt()": {
+      "ok": true,
+      "gas": 1040441752
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testMint()": {
+      "ok": true,
+      "gas": 387648
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testOwnership()": {
+      "ok": true,
+      "gas": 388820
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testSafeTransferAndCall()": {
+      "ok": true,
+      "gas": 436036
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testTotalSupply()": {
+      "ok": true,
+      "gas": 388519
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testTransferAndCall()": {
+      "ok": true,
+      "gas": 434641
+    },
+    "src/test/VanityResolver.t.sol:VanityResolverTest::testTransferAndCallNotOwner()": {
+      "ok": true,
+      "gas": 404721
+    },
+    "src/test/VanityWallet.t.sol:VanityWalletTest::testCall()": {
+      "ok": true,
+      "gas": 42838
+    },
+    "src/test/VanityWallet.t.sol:VanityWalletTest::testCallNotOwner()": {
+      "ok": true,
+      "gas": 21607
+    },
+    "src/test/VanityWallet.t.sol:VanityWalletTest::testEmptyCall()": {
+      "ok": true,
+      "gas": 16741
+    },
+    "src/test/VanityWallet.t.sol:VanityWalletTest::testSendEther()": {
+      "ok": true,
+      "gas": 17391
+    },
+    "src/test/VanityWallet.t.sol:VanityWalletTest::testStaticCall()": {
+      "ok": true,
+      "gas": 20673
+    },
+    "src/test/utils/ExampleContract.sol:ExampleContract::testStaticCall()": {
+      "ok": true,
+      "gas": 236
+    },
+    "src/test/utils/ExampleContract.sol:ExampleContract::testStore(uint256)": {
+      "ok": true,
+      "gas": 22290
+    }
+  }
+}
