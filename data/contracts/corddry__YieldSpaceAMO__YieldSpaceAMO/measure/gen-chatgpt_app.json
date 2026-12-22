@@ -1,0 +1,23 @@
+{
+  "cid": "corddry__YieldSpaceAMO__YieldSpaceAMO",
+  "repo_id": "corddry__YieldSpaceAMO",
+  "contract": "YieldSpaceAMO",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "04b30726259dac0f",
+  "lines": 131,
+  "measured_at": "2026-12-22 20:43:04",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7407): Type struct DataTypes.Balances memory is not implicitly convertible to expected type tuple(,uint256,). | --> src/YieldSpaceAMO.sol:73:31:",
+  "tests_total": 37,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 6.2
+}

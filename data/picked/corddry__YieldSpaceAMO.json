@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "corddry__YieldSpaceAMO__YieldSpaceAMO",
+    "repo_id": "corddry__YieldSpaceAMO",
+    "full_name": "corddry/YieldSpaceAMO",
+    "commit": "6c5354da07c8f024b88bdfc65490353253afb109",
+    "contract": "YieldSpaceAMO",
+    "path": "src/YieldSpaceAMO.sol",
+    "lines": 274,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "YieldSpaceAMO_WithDebt;YieldSpaceAMO_WithLiquidityAddedToAMM;YieldSpaceAMO_WithMatureFyFrax;YieldSpaceAMO_WithRatesIncreased;YieldSpaceAMO_WithSeriesAdded;YieldSpaceAMO_WithTwoSeriesAdded;YieldSpaceAMO_ZeroState",
+    "baseline_tests": 37,
+    "include": "yes",
+    "list": 3
+  }
+]

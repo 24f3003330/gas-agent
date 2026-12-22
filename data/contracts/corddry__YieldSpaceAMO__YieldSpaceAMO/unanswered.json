@@ -1,0 +1,30 @@
+{
+  "gen-grok_app": {
+    "problem": "grok_app: Internal error: { \"message\": \"The model did not answer within 300s, the headless retry deadline.\", \"error_kind\": \"retry_deadline\" }",
+    "time": "2026-12-22 20:42"
+  },
+  "gen-claude_sonnet": {
+    "problem": "claude_sonnet: already stopped earlier in this run",
+    "time": "2026-12-22 20:42"
+  },
+  "gen-claude_haiku": {
+    "problem": "claude_haiku: already stopped earlier in this run",
+    "time": "2026-12-22 20:42"
+  },
+  "gen-gemini_lite": {
+    "problem": "gemini_lite: HTTP 503, gave up",
+    "time": "2026-12-22 20:43"
+  },
+  "human+opt-grok_app": {
+    "problem": "grok_app: answer thrown away, because Grok Build used a tool (search_tool, todo_write)",
+    "time": "2026-12-22 20:58"
+  },
+  "human+opt-claude_sonnet": {
+    "problem": "claude_sonnet: already stopped earlier in this run",
+    "time": "2026-12-22 20:58"
+  },
+  "human+opt-claude_haiku": {
+    "problem": "claude_haiku: already stopped earlier in this run",
+    "time": "2026-12-22 20:58"
+  }
+}

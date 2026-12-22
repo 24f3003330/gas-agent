@@ -1,0 +1,50 @@
+pragma solidity 0.8.13;
+import {Owned} from "./utils/Owned.sol";
+import {IFrax} from "./interfaces/IFrax.sol";
+import {ILadle} from "vault-interfaces/ILadle.sol";
+import {IPool} from "yieldspace-interfaces/IPool.sol";
+import {IFYToken} from "vault-interfaces/IFYToken.sol";
+import {ICauldron} from "vault-interfaces/ICauldron.sol";
+import {IFraxAMOMinter} from "./interfaces/IFraxAMOMinter.sol";
+import {CastU256U128} from "yield-utils-v2/contracts/cast/CastU256U128.sol";
+import {CastU128I128} from "yield-utils-v2/contracts/cast/CastU128I128.sol";
+
+contract YieldSpaceAMO is Owned {
+    using CastU256U128 for uint256;
+    using CastU128I128 for uint128;
+    bytes6 public constant FRAX_ILK_ID = 0x313800000000;
+    struct Series { bytes12 vaultId; IFYToken fyToken; IPool pool; uint96 maturity; }
+    address public timelockAddress;   // public state variable (getter)
+    address public custodianAddress;   // public state variable (getter)
+    ILadle public ladle;   // public state variable (getter)
+    ICauldron public immutable cauldron;   // public state variable (getter)
+    address public immutable fraxJoin;   // public state variable (getter)
+    mapping(bytes6 => Series) public series;   // public state variable (getter)
+    uint256 public currentAMOmintedFRAX;   // public state variable (getter)
+    uint256 public currentAMOmintedFyFRAX;   // public state variable (getter)
+    constructor( address _ownerAddress, address _amoMinterAddress, address _yieldLadle, address _yieldFraxJoin, address _frax ) Owned(_ownerAddress);
+    function showAllocations(bytes6 seriesId) public view returns (uint256[6] memory);
+    function fraxValue(bytes6 seriesId, uint256 fyFraxAmount) public view returns (uint256 fraxAmount);
+    function currentFrax() public view returns (uint256 fraxAmount);
+    function dollarBalances() public view returns (uint256 valueAsFrax, uint256 valueAsCollateral);
+    function seriesIterator() external view returns (bytes6[] memory seriesIterator_);
+    function addSeries( bytes6 seriesId, IFYToken fyToken, IPool pool ) public onlyByOwnGov;
+    function removeSeries(bytes6 seriesId, uint256 seriesIndex) public onlyByOwnGov;
+    function mintFyFrax(bytes6 seriesId, uint128 fraxAmount) public onlyByOwnGov returns (uint128 fyFraxMinted);
+    function burnFyFrax(bytes6 seriesId, uint128 fyFraxAmount) public onlyByOwnGov returns (uint256 fraxAmount, uint128 fyFraxStored);
+    function increaseRates( bytes6 seriesId, uint128 fraxAmount, uint128 minFraxReceived ) public onlyByOwnGov returns (uint256 fraxReceived);
+    function decreaseRates( bytes6 seriesId, uint128 fraxAmount, uint128 minFyFraxReceived ) public onlyByOwnGov returns (uint256 fraxReceived, uint256 fyFraxStored);
+    function addLiquidityToAMM( bytes6 seriesId, uint128 fraxAmount, uint128 fyFraxAmount, uint256 minRatio, uint256 maxRatio ) public onlyByOwnGov returns (uint256 fraxUsed, uint256 poolMinted);
+    function removeLiquidityFromAMM( bytes6 seriesId, uint256 poolAmount, uint256 minRatio, uint256 maxRatio ) public onlyByOwnGov returns (uint256 fraxReceived, uint256 fyFraxStored);
+    function setAMOMinter(IFraxAMOMinter _amoMinter) external onlyByOwnGov;
+    function setLadle(ILadle _ladle) external onlyByOwnGov;
+    function execute( address to, uint256 value, bytes calldata data ) external onlyByOwnGov returns (bool, bytes memory);
+    event LiquidityAdded(uint256 fraxUsed, uint256 poolMinted);
+    event LiquidityRemoved(uint256 fraxReceived, uint256 poolBurned);
+    event RatesIncreased(uint256 fraxUsed, uint256 fraxReceived);
+    event RatesDecreased(uint256 fraxUsed, uint256 fraxReceived);
+    event AMOMinterSet(address amoMinterAddress);
+    event LadleSet(address ladleAddress);
+    event SeriesAdded(bytes6 seriesId);
+    event SeriesRemoved(bytes6 seriesId);
+}

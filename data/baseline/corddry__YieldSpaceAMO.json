@@ -1,0 +1,154 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithDebt::testUnit_burnFyFrax_repay()": {
+      "ok": true,
+      "gas": 207600
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithDebt::testUnit_burnFyFrax_store()": {
+      "ok": true,
+      "gas": 243553
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_addLiquidity()": {
+      "ok": true,
+      "gas": 189569
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_addLiquidityToAMM_secondPool()": {
+      "ok": true,
+      "gas": 348627
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_addLiquidity_preExistingFrax()": {
+      "ok": true,
+      "gas": 213053
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_addLiquidity_preExistingFraxAndFyFrax()": {
+      "ok": true,
+      "gas": 220790
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_addLiquidity_preExistingFyFrax()": {
+      "ok": true,
+      "gas": 217212
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_increaseRates()": {
+      "ok": true,
+      "gas": 590380
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithLiquidityAddedToAMM::testUnit_increaseRates_PreExistingFyFrax()": {
+      "ok": true,
+      "gas": 514717
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithMatureFyFrax::testUnit_burnFyFrax_mature()": {
+      "ok": true,
+      "gas": 185364
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithRatesIncreased::testReverts_removeLiquidity_SeriesNotFound()": {
+      "ok": true,
+      "gas": 19058
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithRatesIncreased::testUnit_checkViewFnsAtMaturity()": {
+      "ok": true,
+      "gas": 280776
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithRatesIncreased::testUnit_decreaseRates()": {
+      "ok": true,
+      "gas": 405904
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithRatesIncreased::testUnit_removeLiquidityFromAMM()": {
+      "ok": true,
+      "gas": 348805
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithSeriesAdded::testReverts_removeSeries_OutstandingFyTokenBal()": {
+      "ok": true,
+      "gas": 78403
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithSeriesAdded::testReverts_removeSeries_OutstandingPoolBal()": {
+      "ok": true,
+      "gas": 171258
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithSeriesAdded::testUnit_addSeries_addsAdditional()": {
+      "ok": true,
+      "gas": 3919205
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithSeriesAdded::testUnit_removeSeries()": {
+      "ok": true,
+      "gas": 38505
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithTwoSeriesAdded::testReverts_removeSeries_IndexMismatch()": {
+      "ok": true,
+      "gas": 3847433
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithTwoSeriesAdded::testUnit_addLiquidityToAMM_FraxOnly()": {
+      "ok": true,
+      "gas": 358726
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_WithTwoSeriesAdded::testUnit_mintFyFrax()": {
+      "ok": true,
+      "gas": 246039
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_addLiquidityToAMM_SeriesNotFound()": {
+      "ok": true,
+      "gas": 19421
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_addLiquidityTo_NotOwner()": {
+      "ok": true,
+      "gas": 16784
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_addSeries_MismatchedFyToken()": {
+      "ok": true,
+      "gas": 3824110
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_addSeries_MismatchedPool()": {
+      "ok": true,
+      "gas": 3822598
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_burnFyFrax_NotOwner()": {
+      "ok": true,
+      "gas": 16719
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_burnFyFrax_SeriesNotFound()": {
+      "ok": true,
+      "gas": 21483
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_decreaseRates_NotOwner()": {
+      "ok": true,
+      "gas": 16720
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_decreaseRates_SeriesNotFound()": {
+      "ok": true,
+      "gas": 21523
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_increaseRates_NotOwner()": {
+      "ok": true,
+      "gas": 16807
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_increaseRates_SeriesNotFound()": {
+      "ok": true,
+      "gas": 19151
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_mintFyFrax_NotOwner()": {
+      "ok": true,
+      "gas": 16764
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_mintFyFrax_SeriesNotFound()": {
+      "ok": true,
+      "gas": 21471
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_removeLiquidityFromAMM_SeriesNotFound()": {
+      "ok": true,
+      "gas": 19026
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_removeLiquidityTo_NotOwner()": {
+      "ok": true,
+      "gas": 16442
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testReverts_removeSeries_SeriesNotFound()": {
+      "ok": true,
+      "gas": 21248
+    },
+    "test/YieldSpaceAMO.t.sol:YieldSpaceAMO_ZeroState::testUnit_addSeries()": {
+      "ok": true,
+      "gas": 4021540
+    }
+  }
+}

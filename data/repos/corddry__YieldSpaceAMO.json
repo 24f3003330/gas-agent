@@ -1,0 +1,15 @@
+{
+  "repo_id": "corddry__YieldSpaceAMO",
+  "full_name": "corddry/YieldSpaceAMO",
+  "url": "https://github.com/corddry/YieldSpaceAMO",
+  "stars": "1",
+  "commit": "6c5354da07c8f024b88bdfc65490353253afb109",
+  "commit_date": "2022-05-25",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 37,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.1,
+  "forge": "0.3.0"
+}
