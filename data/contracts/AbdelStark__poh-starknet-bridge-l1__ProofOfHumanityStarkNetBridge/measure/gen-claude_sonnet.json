@@ -1,0 +1,32 @@
+{
+  "cid": "AbdelStark__poh-starknet-bridge-l1__ProofOfHumanityStarkNetBridge",
+  "repo_id": "AbdelStark__poh-starknet-bridge-l1",
+  "contract": "ProofOfHumanityStarkNetBridge",
+  "variant": "gen-claude_sonnet",
+  "source": "claude_sonnet",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "0dc2406551d17af5",
+  "lines": 55,
+  "measured_at": "2026-12-22 21:57:39",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsNotRegistered()": 15550,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersMustOnlyBeSetOnce()": 12885,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2RequireL2ParametersToBeSet()": 381637,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testRegisterToL2WhenUserIsRegistered()": 21344,
+    "test/ProofOfHumanityStarkNetBridge.t.sol:ProofOfHumanityStarkNetBridgeTest::testConfigureL2ParametersOnlyCallableByOwner()": 380282
+  },
+  "deploy_gas": 425227,
+  "deploy_size": 1933,
+  "functions": {
+    "configureL2Parameters(uint256,uint256)": 68419,
+    "registerToL2(uint256)": 28720
+  },
+  "seconds": 2.9
+}

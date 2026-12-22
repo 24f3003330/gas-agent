@@ -33,5 +33,45 @@
     "answer_from": "API",
     "model": "gemini-3.5-flash-lite",
     "time": "2026-12-22 20:30:58"
+  },
+  "gen-grok_app": {
+    "answer_from": "Grok Build",
+    "model": "grok-4.7",
+    "time": "2026-12-22 21:57:13"
+  },
+  "gen-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 21:57:26"
+  },
+  "gen-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 21:57:36"
+  },
+  "human+opt-grok_app": {
+    "answer_from": "Grok Build",
+    "model": "grok-4.7",
+    "time": "2026-12-22 21:57:47"
+  },
+  "human+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 21:58:02"
+  },
+  "gen-claude_sonnet+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 21:58:17"
+  },
+  "human+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 21:58:33"
+  },
+  "gen-claude_haiku+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-22 21:58:46"
   }
 }
