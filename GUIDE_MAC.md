@@ -8,7 +8,7 @@ This agent runs the whole study, shared by a team of up to 4 (or more) people:
 2. **run --n 10** (everyone, any time): claims the next 10 repos nobody has taken, and for each one:
    - builds it at the pinned commit and runs its tests,
    - takes the contracts named in the list (up to 4 per repo),
-   - has a separate model (gpt-oss-120b on Groq, not one of the five compared models) write a plain-English spec of each contract (no code),
+   - has a separate model (Qwen on Groq, not one of the five compared models) write a plain-English spec of each contract (no code),
    - has **ChatGPT, Grok, Gemini and two Claude models (Sonnet 5.6 and Haiku 5.5)** rewrite each contract from that spec,
    - puts each version into the repo, runs the repo's own tests, and records gas (deployment and per test) plus pass/fail,
    - has each model optimize the human code and its own code, and measures again,
@@ -158,13 +158,13 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 |---|---|---|
 | `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Not needed, leave it empty. Only used if you switch the list off and search GitHub yourself. Git never signs in with it. |
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey | Free tier. |
-| `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Used for the specs. |
+| `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Needed for the specs and for one of the five models (`gptoss`). |
 | `OPENAI_API_KEY` | https://platform.openai.com/api-keys | Optional: only if you switch ChatGPT to the paid API. |
 | `ANTHROPIC_API_KEY` | https://platform.claude.com (API keys page) | Optional: only if you switch Claude to the paid API. |
 
-### The apps for Claude, ChatGPT and Grok
+### The apps for Claude and ChatGPT
 
-The agent sends its prompts to these apps by itself. You only install them and sign in once. The last two need Node.js (step 1d).
+The agent sends its prompts to these apps by itself. You only install them and sign in once. Codex needs Node.js (step 1d).
 
 1. **Claude Code**: https://code.claude.com/docs. Then run `claude auth login`. The agent always uses this login. It ignores API keys and other services (such as OpenRouter) that you set up for Claude Code, and does not change those settings.
 2. **Codex** (ChatGPT):
@@ -172,7 +172,7 @@ The agent sends its prompts to these apps by itself. You only install them and s
    npm install -g @openai/codex
    codex login
    ```
-3. **Grok Build**:
+3. Only if you add xAI's Grok (`grok_app`) to the models yourself, **Grok Build**. Groq, which we use, is another company and needs no app:
    ```bash
    npm install -g @xai-official/grok
    grok login
@@ -194,7 +194,8 @@ If a model answers **"model not found"**, run `python agent.py models gemini_lit
 |---|---|---|
 | `chatgpt_app` (default) | `gpt-6-luna` through Codex | The model OpenAI names for free accounts |
 | `gemini_lite` (default) | `gemini-3.5-flash-lite` (Gemini API) | Google's free tier. The bigger `gemini-3.5-flash` was overloaded too often. |
-| `grok_app` (default) | `grok-4.7` through Grok Build | What the app chose for the first account we tested. It also gets the sentence "You have no tools and no access to files ..." (in `gasagent/apps.py`), because otherwise it only says that it will look at the files. |
+| `gptoss` (default) | `openai/gpt-oss-120b` through Groq's free API | An open model by OpenAI (not ChatGPT). Uses the same `GROQ_API_KEY` as the specs, which a different model (Qwen) writes. |
+| `grok_app` (option) | `grok-4.7` through Grok Build | What the app chose for the first account we tested. It also gets the sentence "You have no tools and no access to files ..." (in `gasagent/apps.py`), because otherwise it only says that it will look at the files. |
 | `claude_sonnet` (default) | `claude-sonnet-5-6` through Claude Code | |
 | `claude_haiku` (default) | `claude-haiku-5-5` through Claude Code | |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |
@@ -208,9 +209,7 @@ Claude's current models don't accept a custom temperature, so the agent sends no
 
 With `ask_to_paste = true` in `config.toml`, `run` stops when Gemini gives no answer and asks you to run the prompt at https://aistudio.google.com and paste the answer. With `false` it leaves Gemini for later and carries on. `python agent.py paste` does the same outside a run.
 
-Results collected earlier by pasting (`chatgpt_web`, `claude_web`) and with the bigger Gemini model (`gemini`) stay in the repository, but the reports leave them out, because those models are no longer in `generators`.
-
-A free middle ground for ChatGPT: `gptoss` in `config.toml` is OpenAI's open-weight model gpt-oss-120b on Groq's free tier. It is made by OpenAI but it is not ChatGPT, so only use it if your supervisor accepts that.
+Results collected earlier by pasting (`chatgpt_web`, `claude_web`) and with the bigger Gemini model (`gemini`) stay in the repository, but only the Results sheet shows them (`compared` = no), because those models are no longer in `generators`.
 
 ---
 
@@ -266,6 +265,7 @@ contracts picked so far: 96
 ```
 
 Good to know:
+- **`--n 3` means 3 repos in total.** Your unfinished repos count too and come first, starting with the one you haven't worked on for longest. New repos are claimed only when all of these get finished and there is room left.
 - **Can't continue for a while?** Run `python agent.py release` to give your unfinished repos back to the team.
 - **Forgot?** A claim with no progress for 3 days (`stale_hours` in `config.toml`) is automatically taken over by the next person who runs `run`. Everything you already pushed is kept and reused.
 - **Gemini is overloaded** (`HTTP 503`), out of quota, or you have no Gemini key: the agent tries once more after 10 seconds, then saves the prompt, prints `SKIPPED for now` and carries on with everything that doesn't need that answer. After 2 skipped prompts in a row it leaves the Gemini API alone for 10 minutes. Nothing is lost and it doesn't count against Gemini; the prompt waits for you at the end. Another model never answers in Gemini's place, because that would mix up the comparison. The same goes for the specs: if Groq fails, you can run them in the Groq playground.
@@ -281,9 +281,9 @@ Anyone can make the combined tables and charts from everyone's pushed results:
 ```bash
 python agent.py report
 ```
-**The one file to present or share is `reports/study-report.xlsx`.** It holds everything below in one Excel workbook: a Summary sheet with the headline numbers, the three charts, a README sheet on how each number is measured, and the full tables (Groups, Results, Repos, Contracts). Close it in Excel before you run `report` again, because Windows locks open files.
+**The one file to present or share is `reports/study-report.xlsx`.** It holds everything below in one Excel workbook: two gas sheets (one row per contract, one column per version), a Summary sheet with the headline numbers, the three charts, a README sheet on how each number is measured, and the full tables (Groups, Results, Repos, Contracts). Close it in Excel before you run `report` again, because Windows locks open files.
 
-The same file is in the team repository as **`results/study-report.xlsx`**, so anyone can download it from GitHub. Every `run` and every `report` updates it from everyone's pushed results. On your own computer, open the one in `reports/`: git cannot update the shared one while Excel has it open.
+The same file is in the team repository as **`results/study-report.xlsx`**, so anyone can download it from GitHub. `run` updates it after every repo, and `report` does too, from everyone's pushed results. On your own computer, open the one in `reports/`: git cannot update the shared one while Excel has it open.
 
 Everything goes into `reports/` (on your PC only, made fresh each time, so run `report` again after a `git pull` to get the newest numbers):
 
@@ -344,7 +344,7 @@ Repos that were finished with fewer models are completed first: the next `run` a
 | `min_lines` / `max_lines` (*) | 40 / 600 | Contract size range. |
 | `ai_cutoff` (*) | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
 | `min_stars` (*) | 3 | Lower it to find more pre-cutoff repos. |
-| `generators` / `optimizers` | chatgpt_app, grok_app, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
+| `generators` / `optimizers` | chatgpt_app, gptoss, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
 | `ask_to_paste` | false | `true` = `run` asks you to paste answers Gemini did not give. |
 | `optimize_ai` | `"self"` | `"all"` lets every model optimize every model's code (3 times more calls). |
 | `temperature` | 0.2 | Same for every model. |

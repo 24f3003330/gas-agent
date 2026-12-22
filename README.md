@@ -10,7 +10,7 @@ this git repository: everyone claims the next repos from a shared list and pushe
 ```
 python agent.py check             # tools and keys
 python agent.py dryrun            # test the pipeline with no API use
-python agent.py run --n 10        # claim the next 10 repos, process, push results
+python agent.py run --n 10        # work on 10 repos (your unfinished ones first, then new ones), push results
 python agent.py paste             # optional: paste answers Gemini did not give
 python agent.py team              # team progress
 python agent.py report            # one Excel file (reports/study-report.xlsx) + CSV tables and charts

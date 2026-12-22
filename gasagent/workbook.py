@@ -15,6 +15,9 @@ from .common import Config, log
 FILE_NAME = "study-report.xlsx"
 FONT = "Arial"
 BLUE, INK2, HEAD, WARN = "1F5FA8", "666666", "E8F0FA", "FFE699"
+FAILS, HUMAN = "FCE4D6", "E2EFDA"       # cell colours on the two gas sheets
+TITLES = {"chatgpt_app": "ChatGPT", "chatgpt": "ChatGPT", "gptoss": "GPT-OSS (Groq)", "claude_sonnet": "Claude Sonnet",
+          "claude_haiku": "Claude Haiku", "gemini_lite": "Gemini Flash-Lite", "gemini": "Gemini Flash", "grok_app": "Grok (xAI)"}
 GAS_PCT = '+0.0"%";-0.0"%";0.0"%"'      # the CSV files store 12.5 for 12.5%
 RATE = "0.0%"                            # the CSV files store 0.125 for 12.5%
 
@@ -55,6 +58,8 @@ COLUMNS = [
     ("func_vs_human_pct", "Change in the summed median gas of the contract's functions, from the gas report. "
                           "Extra detail, not used in the summary."),
     ("on_list", "yes if the contract is on the study's verified list. Rows with no are left out of the summary."),
+    ("compared", "yes if the models behind this version are the ones in config.toml. Rows with no are from an earlier "
+                 "choice of models and are left out of the gas sheets, the summary and the charts."),
     ("answer_from", "API, the maker's own app (Claude Code, Codex, Grok Build), or pasted by hand from the model's website. For an "
                     "optimized version this is about the optimizing model."),
     ("answer_model", "The model that answered. For pasted answers, the name the person read on the website."),
@@ -234,6 +239,83 @@ def _summary_sheet(wb, cfg: Config, df, s, models, note):
          color=INK2)
 
 
+def _gas_sheet(wb, cfg: Config, name: str, title: str, subtitle: str, column: str, res, note) -> None:
+    """One row per contract, one column per version: the gas itself, or why there is none."""
+    from openpyxl.utils import get_column_letter
+    ws, top = _sheet(wb, name, title, subtitle, note)
+    written, optimizing = cfg["llm"]["generators"], cfg["llm"]["optimizers"]
+    label = lambda m: TITLES.get(m, m)  # noqa: E731
+    itself = [m for m in written if m in optimizing]
+    blocks = [("Human code", [("human", "Original")]),
+              ("Written by AI", [(f"gen-{m}", label(m)) for m in written]),
+              ("Human code, optimized by", [(f"human+opt-{m}", label(m)) for m in optimizing]),
+              ("AI code, optimized by the same AI", [(f"gen-{m}+opt-{m}", label(m)) for m in itself])]
+    main = 1 + len(written) + len(optimizing)
+    first = ["Repo", "Contract", "Filled in"]
+    versions = [v for _, vs in blocks for v, _ in vs]
+
+    got: dict[str, dict] = {}
+    for x in res.to_dict("records") if len(res) else []:
+        got.setdefault(x["cid"], {})[x["variant"]] = x
+    from .common import LIST_VERSION
+    from .queue import all_claims, download_failed
+    repos = {r["repo_id"]: r["full_name"] for r in cfg.list_repos()}
+    names = {c["cid"]: (repos.get(c["repo_id"], c["repo_id"]), c["contract"]) for c in cfg.list_contracts()}
+    repo_of = {c["cid"]: c["repo_id"] for c in cfg.list_contracts()}
+    empty = {}  # what an empty cell says, per repo
+    for rid, claim in all_claims(cfg).items():
+        if claim.get("status") == "claimed":
+            empty[rid] = "in progress"
+        elif claim.get("status") == "skipped" and not download_failed(claim) and claim.get("list") == LIST_VERSION:
+            empty[rid] = "skipped"
+    for cid, vs in got.items():
+        if not cfg.use_list:
+            x = next(iter(vs.values()))
+            names[cid] = (x["repo_id"].replace("__", "/", 1), x["contract"])
+    done = lambda cid: sum(v in got.get(cid, {}) for v in versions[:main])  # noqa: E731
+    order = sorted(names, key=lambda c: (-done(c), names[c]))
+
+    def cell(cid, v):
+        """(the gas or the reason there is none, colour)"""
+        x = got.get(cid, {}).get(v)
+        if x is None:
+            base = got.get(cid, {}).get(v.partition("+opt-")[0]) if v.startswith("gen-") and "+opt-" in v else None
+            if base is not None and not base["fully_correct"]:
+                return "not optimized", None  # its own code fails tests, so it is not optimized
+            return empty.get(repo_of.get(cid), "not run"), None
+        if x["status"] == "no_code":
+            return "no code", FAILS
+        if not x["compiled"]:
+            return "doesn't compile", FAILS
+        if not x["fully_correct"]:
+            return f"fails tests ({x['tests_passed']}/{x['tests_total']})", FAILS
+        gas = _clean(x[column])
+        return ("no deploy gas" if gas is None else gas), HUMAN if v == "human" else None
+
+    c = len(first) + 1
+    for head, vs in blocks:
+        for i in range(len(vs)):
+            _put(ws, top, c + i, head if i == 0 else None, bold=True, color=BLUE, fill=HEAD)
+        c += len(vs)
+    for c, head in enumerate(first + [h for _, vs in blocks for _, h in vs], 1):
+        _put(ws, top + 1, c, head, bold=True, fill=HEAD, align="left" if c <= len(first) else "right")
+        ws.column_dimensions[get_column_letter(c)].width = {1: 34, 2: 30, 3: 11}.get(c, 19)
+    for r, cid in enumerate(order, top + 2):
+        link = _put(ws, r, 1, names[cid][0], color="0563C1")
+        link.hyperlink = f"https://github.com/{names[cid][0]}"
+        link.font = link.font.copy(underline="single")
+        _put(ws, r, 2, names[cid][1])
+        _put(ws, r, 3, f"{done(cid)} of {main}")
+        for c, v in enumerate(versions, len(first) + 1):
+            value, fill = cell(cid, v)
+            number = not isinstance(value, str)
+            _put(ws, r, c, value, fmt="#,##0" if number else None, fill=fill, align="right",
+                 color="191919" if number or fill else INK2)
+    ws.freeze_panes = ws.cell(top + 2, len(first) + 2)
+    ws.auto_filter.ref = f"A{top + 1}:{get_column_letter(len(first) + len(versions))}{top + 1 + len(order)}"
+    ws.print_title_rows = f"{top}:{top + 1}"
+
+
 def _charts_sheet(wb, made: list[Path], note):
     from openpyxl.drawing.image import Image
     from openpyxl.worksheet.pagebreak import Break
@@ -273,6 +355,13 @@ def _readme_sheet(wb, cfg: Config, note):
 
     r = part(r, "The sheets", [
         ("Summary", "Progress and the headline numbers."),
+        ("Deployment gas", "One row per contract and one column per version: the human code, the code written by each "
+                           "model, the human code optimized by each model, and each model's code optimized by itself."),
+        ("Execution gas", "The same table for the gas of the tests. In both, 'Filled in' counts the human code plus the "
+                          "two columns of every model. 'not run' = not started. 'in progress' = someone is "
+                          "working on the repo. 'not optimized' = the model's own "
+                          "code fails tests, so it is not optimized. 'no deploy gas' = Foundry reports none, for "
+                          "example for a library or an abstract contract."),
         ("Charts", "The three charts of the study."),
         ("Groups", "Same as summary.csv: one row per group of versions."),
         ("Results", "Same as results.csv: one row per version of each contract."),
@@ -317,6 +406,11 @@ def write_workbook(cfg: Config, res, df, s, made: list[Path], models: dict) -> P
     note = getattr(cfg, "test_note", "")
     wb = Workbook()
     wb.remove(wb.active)
+    how = ("Gas is shown for versions that pass all tests; other cells say why there is none (see README). "
+           "Contracts with the most results come first.")
+    _gas_sheet(wb, cfg, "Deployment gas", "Deployment gas of every version", how, "deploy_gas", res, note)
+    _gas_sheet(wb, cfg, "Execution gas", "Execution gas of every version (all tests of the contract added up)", how,
+               "exec_gas", res, note)
     _summary_sheet(wb, cfg, df, s, models, note)
     _charts_sheet(wb, made, note)
     _readme_sheet(wb, cfg, note)

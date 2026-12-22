@@ -12,6 +12,8 @@ same moment, git rejects the second push and that person simply claims different
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import shutil
 import time
@@ -87,7 +89,7 @@ def commit_and_push(cfg: Config, paths: list, message: str) -> bool:
     raise GitError("git push kept failing: " + err.strip()[:300])
 
 
-def publish_report(cfg: Config) -> None:
+def publish_report(cfg: Config, quiet: bool = False) -> None:
     """Build the reports from everyone's results and push the Excel file, so the team sees it on GitHub.
 
     Git cannot merge two Excel files. So if a teammate pushed first, the commit is taken back and the file is
@@ -100,7 +102,8 @@ def publish_report(cfg: Config) -> None:
         for attempt in range(3):
             sync(cfg)
             before = made.stat().st_mtime_ns if made.exists() else 0
-            report(cfg)
+            with contextlib.redirect_stdout(io.StringIO()) if quiet else contextlib.nullcontext():
+                report(cfg)
             if not made.exists() or made.stat().st_mtime_ns == before:
                 return  # not made (a package is missing, or it is open in Excel); report() has said why
             shared.parent.mkdir(parents=True, exist_ok=True)
@@ -413,6 +416,8 @@ def work_on(cfg: Config, me: str, todo: list[dict]) -> list[dict]:
             log(f"  -> {status}: {note}")
             if status == "claimed":
                 unfinished.append(cand)
+            if i < len(cands):  # after the last one, run_queue does it
+                publish_report(cfg, quiet=True)
         return unfinished
 
     left = one_pass(todo)
@@ -457,8 +462,12 @@ def run_queue(cfg: Config, n: int) -> None:
         log("Node.js is not installed here, so repos that need it are left for teammates who have it.")
     seen: list[dict] = []
     left: list[dict] = []
+    # n counts all repos of this run. The unfinished ones come first, starting with the one not worked on for longest,
+    # so a repo that a model can't finish does not keep the others waiting.
+    waiting = len(mine)
+    mine = sorted(mine, key=lambda r: str(all_claims(cfg)[r].get("updated_at", "")))[:n]
     if mine:
-        log(f"{me}: continuing {len(mine)} unfinished repos first")
+        log(f"{me}: {waiting} of your repos are unfinished; they come before new ones. Working on {len(mine)} of them now")
         seen = [by_id[r] for r in mine]
         list_parked(cfg, seen)
         left = work_on(cfg, me, seen)

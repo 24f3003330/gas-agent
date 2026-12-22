@@ -58,8 +58,6 @@ def build_table(cfg: Config, only: set[str] | None = None):
             r["deploy_gas"] = r.get("deploy_gas") or None
         answers = read_json(d / "answers.json", {})
         for v, rec in recs.items():
-            if not {rec["source"], rec["optimizer"]} <= compared:
-                continue  # by a model that is no longer compared; its files stay in the repository
             base_name = v.partition("+opt-")[0]
             base = recs.get(base_name) if "+opt-" in v else None
             row = {k: rec.get(k) for k in ("cid", "repo_id", "contract", "variant", "source", "optimizer",
@@ -67,6 +65,8 @@ def build_table(cfg: Config, only: set[str] | None = None):
                                            "fully_correct", "lines", "deploy_gas", "deploy_size", "forge")}
             row["error"] = rec.get("error") or ""
             row["on_list"] = "yes" if row["cid"] in listed else "no"
+            # no = by a model that is not in config.toml (any more): kept in the tables, not in the summary
+            row["compared"] = "yes" if {rec["source"], rec["optimizer"]} <= compared else "no"
             row["group"] = GROUPS[(rec["source"] == "human", rec["optimizer"] != "none")]
             row["pass_rate"] = round(rec["tests_passed"] / rec["tests_total"], 3) if rec.get("tests_total") else 0
             new, old, n = _exec_gas(rec, human)
@@ -240,18 +240,21 @@ def report(cfg: Config) -> None:
     df["worker"] = df["repo_id"].map(lambda r: claims.get(r, {}).get("worker", ""))
     res = cfg.reports / "results.csv"
     df.to_csv(res, index=False)
+    everything = df
     if cfg.use_list and (df["on_list"] == "no").any():
         n = df[df["on_list"] == "no"]["cid"].nunique()
         log(f"{n} contracts are not on the verified list: they stay in results.csv (on_list = no) "
             "but are left out of the summary and charts")
-        everything = df
         df = df[df["on_list"] == "yes"]
-        if df.empty:
-            log("No measurements of listed contracts yet.")
-            _workbook(cfg, everything, df, None, [], models)
-            return
-    else:
-        everything = df
+    if (df["compared"] == "no").any():
+        n = (df["compared"] == "no").sum()
+        log(f"{n} versions are by models that are not in config.toml: they stay in results.csv (compared = no) "
+            "but are left out of the summary and charts")
+        df = df[df["compared"] == "yes"]
+    if df.empty:
+        log("No measurements of listed contracts yet.")
+        _workbook(cfg, everything, df, None, [], models)
+        return
     s = summarize(df)
     s.to_csv(cfg.reports / "summary.csv", index=False)
     made = charts(cfg, df)
@@ -282,6 +285,8 @@ def show_results(cfg: Config, repo_ids: list[str]) -> None:
     rows = [c for r in repo_ids for c in read_json(cfg.picked_json(r), [])
             if not cfg.use_list or cfg.list_contracts_has(c["cid"])]
     df = build_table(cfg, {c["cid"] for c in rows})
+    if len(df):
+        df = df[df["compared"] == "yes"]
     print("\n" + "=" * 78 + "\nThese are the values I got:")
     for c in rows:
         print(f"\n{c['full_name']}, contract {c['contract']}")
