@@ -2,6 +2,7 @@
 
 - list/repos.csv, contracts.csv   the verified list of repos and contracts, in processing order
 - data/queue/claims/<repo>.json   who is working on a repo, and its state
+- data/queue/next.txt             pointer to the next repo nobody has claimed (only a hint, see read_pointer)
 - data/repos, data/picked, data/baseline, data/contracts
                                   results, one file or folder per repo/contract
 
@@ -15,7 +16,7 @@ import os
 import time
 from datetime import datetime, timezone
 
-from .common import LIST_VERSION, Config, log, read_json, run, write_json
+from .common import FROM_ENV_FILE, LIST_VERSION, Config, log, read_json, run, write_json
 
 STATES = ("claimed", "done", "skipped", "released")
 
@@ -26,7 +27,11 @@ class GitError(Exception):
 
 # ------------------------------------------------------------------ git helpers
 def _git(cfg: Config, *args: str, timeout: int = 300):
-    return run(["git", *args], cwd=cfg.path.parent, timeout=timeout)
+    # The GITHUB_TOKEN in .env is only for searching GitHub. Git must not sign in with it: the GitHub CLI
+    # would use it instead of the person's own login, and it usually may not push to the team repo.
+    drop = FROM_ENV_FILE & {"GITHUB_TOKEN", "GH_TOKEN"}
+    env = {k: v for k, v in os.environ.items() if k not in drop}
+    return run(["git", *args], cwd=cfg.path.parent, timeout=timeout, env=env)
 
 
 def ensure_repo(cfg: Config) -> None:
@@ -110,15 +115,76 @@ def is_free(cfg: Config, claim: dict | None, me: str) -> bool:
     return False
 
 
+def pointer_file(cfg: Config):
+    return cfg.data / "queue" / "next.txt"
+
+
+def read_pointer(cfg: Config, repos: list[dict]) -> int:
+    """Position in the list of the next repo nobody has claimed yet.
+
+    This is only a hint for where to start looking. The claim files decide who owns a repo, so a wrong,
+    old or missing pointer can never give a repo to two people. If git had to merge two pointers, the file
+    has two lines (see .gitattributes) and the earlier one counts.
+    """
+    f = pointer_file(cfg)
+    at = {c["repo_id"]: i for i, c in enumerate(repos)}
+    at["END"] = len(repos)
+    found = []
+    for line in f.read_text(encoding="utf-8", errors="replace").splitlines() if f.exists() else []:
+        version, _, rid = line.strip().partition(" ")
+        if version == str(LIST_VERSION) and rid in at:
+            found.append(at[rid])
+    return min(found, default=0)
+
+
+def next_unclaimed(repos: list[dict], claimed, start: int = 0) -> int:
+    """First position from `start` on whose repo has no claim file (len(repos) if there is none)."""
+    return next((i for i in range(start, len(repos)) if repos[i]["repo_id"] not in claimed), len(repos))
+
+
+def write_pointer(cfg: Config, repos: list[dict], pos: int) -> None:
+    rid = repos[pos]["repo_id"] if pos < len(repos) else "END"
+    pointer_file(cfg).write_text(f"{LIST_VERSION} {rid}\n", encoding="utf-8")
+
+
+def choose(cfg: Config, repos: list[dict], claims: dict, start: int, n: int, me: str, skip_node: bool) -> list[dict]:
+    """The next n repos `me` can take."""
+    def usable(c: dict) -> bool:
+        return is_free(cfg, claims.get(c["repo_id"]), me) and not (skip_node and c.get("packages") == "yes")
+    # 1. repos that were claimed before and are free again (given back, or no progress for days)
+    pick = [c for c in repos if c["repo_id"] in claims and usable(c)][:n]
+    # 2. repos nobody has had, from the pointer on; then from the top, in case the pointer was too far ahead
+    for i in [*range(start, len(repos)), *range(start)]:
+        if len(pick) >= n:
+            break
+        if repos[i]["repo_id"] not in claims and usable(repos[i]):
+            pick.append(repos[i])
+    return pick
+
+
+def _lost_race(err: str) -> bool:
+    """True if a push failed only because somebody else pushed first."""
+    return any(s in err for s in ("fetch first", "non-fast-forward", "cannot lock ref", "stale info"))
+
+
+def _push_help(err: str) -> str:
+    if any(s in err for s in ("403", "Permission", "denied", "Authentication failed", "could not read Username")):
+        return ("\nGitHub did not accept your login for this repository. Check that you accepted the invite to the "
+                "team repo and that you are signed in to the right GitHub account.")
+    return ""
+
+
 def claim(cfg: Config, n: int, me: str) -> list[dict]:
     """Claim the next n free repos of the master list for `me`."""
     from .filter_repos import has_npm, queue_list
     skip_node = not has_npm()
+    problem = ""
     for attempt in range(6):
         sync(cfg)
         claims = all_claims(cfg)
-        pick = [c for c in queue_list(cfg) if is_free(cfg, claims.get(c["repo_id"]), me)
-                and not (skip_node and c.get("packages") == "yes")][:n]
+        repos = queue_list(cfg)
+        start = read_pointer(cfg, repos)
+        pick = choose(cfg, repos, claims, start, n, me, skip_node)
         if not pick:
             return []
         written = []
@@ -129,22 +195,33 @@ def claim(cfg: Config, n: int, me: str) -> list[dict]:
             write_json(f, {"repo_id": c["repo_id"], "full_name": c["full_name"], "worker": me,
                            "status": "claimed", "claimed_at": _now(), "updated_at": _now(), "note": note, "list": LIST_VERSION})
             written.append((f, old is not None))
+        # move the pointer to the next repo without a claim
+        written.append((pointer_file(cfg), pointer_file(cfg).exists()))
+        write_pointer(cfg, repos, next_unclaimed(repos, set(claims) | {c["repo_id"] for c in pick}, start))
         rels = [_rel(cfg, f) for f, _ in written]
         _git(cfg, "add", "--", *rels)
-        _git(cfg, "commit", "-q", "-m", f"claim: {me} takes {len(pick)} repos", "--", *rels)
-        code, _, err = _git(cfg, "push", "-q", timeout=600)
-        if code == 0:
-            return pick
-        # someone else pushed first: undo our claim commit and try again with fresh data
-        log("someone else claimed at the same moment, retrying ...")
-        _git(cfg, "reset", "-q", "--mixed", "HEAD~1")
+        code, out, err = _git(cfg, "commit", "-q", "-m", f"claim: {me} takes {len(pick)} repos", "--", *rels)
+        committed = code == 0
+        if committed:
+            code, out, err = _git(cfg, "push", "-q", timeout=600)
+            if code == 0:
+                return pick
+        # nothing was claimed: undo our files and our commit, so the next try starts with fresh data
+        problem = (err or out).strip()[:600]
+        _git(cfg, "reset", "-q", "--mixed", "HEAD~1" if committed else "HEAD")
         for f, existed in written:
             if existed:
                 _git(cfg, "checkout", "--", _rel(cfg, f))
             else:
                 f.unlink(missing_ok=True)
+        if not committed:
+            raise GitError(f"could not claim repos, git commit failed:\n{problem}")
+        if _push_help(problem):  # trying again won't help
+            raise GitError(f"could not claim repos, git push failed:\n{problem}{_push_help(problem)}")
+        log("someone else pushed at the same moment, retrying ..." if _lost_race(problem)
+            else f"git push failed, retrying ...\n{problem}")
         time.sleep(2 + attempt * 2)
-    raise GitError("could not claim repos after several tries; run again in a minute")
+    raise GitError(f"could not claim repos after several tries. Git's last message:\n{problem}")
 
 
 def set_claim(cfg: Config, repo_id: str, status: str, note: str = "") -> None:
@@ -298,6 +375,9 @@ def queue_status(cfg: Config) -> None:
     print(f"repos in the list: {total}")
     print(f"  done: {counts['done']}   skipped (don't build or no usable contract): {counts['skipped']}   "
           f"in progress: {counts['claimed']}   not started: {total - started}")
+    repos = queue_list(cfg)
+    pos = next_unclaimed(repos, all_claims(cfg), read_pointer(cfg, repos))
+    print(f"next unclaimed repo: {repos[pos]['full_name'] if pos < len(repos) else 'none left'}")
     print(f"contracts picked so far: {len(contracts(cfg))}")
     for who, st in sorted(people.items()):
         print(f"  {who:<16} " + "  ".join(f"{k}: {v}" for k, v in st.items()))

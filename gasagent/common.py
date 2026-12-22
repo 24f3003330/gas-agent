@@ -21,6 +21,9 @@ def log(msg: str) -> None:
     print(time.strftime("[%H:%M:%S] ") + msg, flush=True)
 
 
+FROM_ENV_FILE: set[str] = set()   # names that came from .env, not from the computer's own settings
+
+
 def load_env(path: Path) -> None:
     """Tiny .env loader (KEY=value lines). Real environment variables win."""
     if not path.exists():
@@ -33,6 +36,7 @@ def load_env(path: Path) -> None:
         key, val = key.strip(), val.strip().strip('"').strip("'")
         if val and key not in os.environ:
             os.environ[key] = val
+            FROM_ENV_FILE.add(key)
 
 
 class Config:

@@ -130,7 +130,7 @@ Your results, claims, keys and settings are kept.
    cd C:\research\gas-study
    git pull
    Expand-Archive -Force "$HOME\Downloads\gas-agent-update.zip" .
-   git add agent.py gasagent list requirements.txt README.md GUIDE.md GUIDE_MAC.md
+   git add .gitattributes agent.py gasagent list requirements.txt README.md GUIDE.md GUIDE_MAC.md
    git commit -m "agent uses the verified list"
    git push
    ```
@@ -157,7 +157,7 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 
 | Key | Where to get it | Notes |
 |---|---|---|
-| `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Not needed. Only used if you switch the list off and search GitHub yourself. |
+| `GITHUB_TOKEN` | https://github.com/settings/personal-access-tokens/new | Not needed, leave it empty. Only used if you switch the list off and search GitHub yourself. Git never signs in with it. |
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey | Free tier. |
 | `GROQ_API_KEY` | https://console.groq.com/keys | Free tier. Used for the specs. |
 | `OPENAI_API_KEY` | https://platform.openai.com/api-keys | Optional: only if you switch ChatGPT to the paid API. |
@@ -236,7 +236,7 @@ python agent.py run --n 10
 ```
 This:
 1. pulls the latest state from the team repository,
-2. **claims the next 10 free repos** under your name (if two people claim at the same moment, git refuses one and the agent simply takes the next ones),
+2. **claims the next 10 free repos** under your name (if two people claim at the same moment, git refuses one and the agent simply takes the next ones). A small file, `data/queue/next.txt`, points to the next repo nobody has claimed, so the agent starts looking there. Repos that were given back or abandoned are handed out first. The pointer is only a hint: the claim files decide who has a repo, so nobody can get the same one,
 3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates (Gemini automatically, ChatGPT/Claude as copy-paste prompts), measures gas, optimizes, measures again,
 4. pushes your results and the repo's status after every repo.
 
@@ -256,6 +256,7 @@ Example:
 ```
 repos in the list: 135
   done: 37   skipped (don't build or no usable contract): 0   in progress: 18   not started: 80
+next unclaimed repo: owner/name
 contracts picked so far: 96
   Akhila           done: 12  claimed: 5
   ...
@@ -355,5 +356,6 @@ To add another model (for example a local model through Ollama), add its key to 
 | A stage seems stuck | It may be waiting out a rate limit (it prints the wait). Ctrl+C is always safe. |
 | Want to start a stage over | Delete its output: e.g. `data/contracts/*/gen/groq.sol` to regenerate Groq's versions, or `data/contracts/*/measure/` to re-measure (or use `measure --force`). |
 | Disk full | Delete the `work/` folder. Repos are re-cloned at the pinned commit when needed. |
+| `could not claim repos` | The message shows what git said. `403` or `Permission denied` means GitHub did not accept your login for the team repo: accept the invite and sign in to the right GitHub account. Nothing was claimed, so it is safe to run again. |
 | `git pull failed` / `git push kept failing` | Run `git status`. If you changed files by hand, undo that (`git checkout -- <file>`), then run again. Make sure you can push: `git push` should work without errors. |
 | Someone has to stop for good | They run `python agent.py release`; their finished work stays. |

@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from gasagent.common import Config, load_env, log, read_csv, run, write_csv  # noqa: E402
+from gasagent.queue import GitError  # noqa: E402
 
 
 def cmd_check(cfg: Config) -> None:
@@ -231,5 +232,7 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
+    except GitError as e:
+        sys.exit(f"\nERROR: {e}\nFinished work is saved.")
     except KeyboardInterrupt:
         print("\nStopped. Finished work is saved; run the same command again to continue.")
