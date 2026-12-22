@@ -357,8 +357,10 @@ def _waiting(cfg: Config, c: dict) -> dict:
     if cfg.use_list and not cfg.list_contracts_has(c["cid"]):
         return {"waiting_for": "", "no_answer_because": ""}  # no longer worked on
     notes = read_json(cfg.data / "contracts" / c["cid"] / "unanswered.json", {})
+    asked = {"spec", *cfg["llm"]["generators"], *cfg["llm"]["optimizers"]}  # not the models we no longer compare
     return {"waiting_for": ", ".join(missing_work(cfg, c)),
-            "no_answer_because": "; ".join(f"{k}: {v['problem']} ({v['time']})" for k, v in notes.items())}
+            "no_answer_because": "; ".join(f"{k}: {v['problem']} ({v['time']})" for k, v in notes.items()
+                                           if k.split("+opt-")[-1].removeprefix("gen-") in asked)}
 
 
 def _write_overview(cfg: Config) -> None:
