@@ -43,6 +43,7 @@ def build_table(cfg: Config, only: set[str] | None = None):
     import pandas as pd
     rows = []
     listed = {c["cid"] for c in cfg.list_contracts()}
+    compared = {"human", "none", *cfg["llm"]["generators"], *cfg["llm"]["optimizers"]}
     for d in sorted((cfg.data / "contracts").glob("*")):
         mdir = d / "measure"
         if not mdir.exists() or (only is not None and d.name not in only):
@@ -55,6 +56,8 @@ def build_table(cfg: Config, only: set[str] | None = None):
         recs = {v: r for v, r in recs.items() if r.get("forge") == human.get("forge")}
         answers = read_json(d / "answers.json", {})
         for v, rec in recs.items():
+            if not {rec["source"], rec["optimizer"]} <= compared:
+                continue  # by a model that is no longer compared; its files stay in the repository
             base_name = v.partition("+opt-")[0]
             base = recs.get(base_name) if "+opt-" in v else None
             row = {k: rec.get(k) for k in ("cid", "repo_id", "contract", "variant", "source", "optimizer",
@@ -315,7 +318,7 @@ def show_results(cfg: Config, repo_ids: list[str]) -> None:
     if counts:
         print("\nWhere the answers came from:")
         for who, n in sorted(counts.items()):
-            print(f"  {who:<20} " + ", ".join(f"{k} {'automatically' if how == 'API' else 'pasted by hand'}"
+            print(f"  {who:<20} " + ", ".join(f"{k} {'pasted by hand' if how == 'pasted by hand' else 'automatically'}"
                                              for how, k in sorted(n.items())))
     print("\nTest gas is the gas of the tests that pass in both versions, added up. All results: python agent.py report")
     print("=" * 78)

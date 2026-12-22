@@ -24,10 +24,11 @@ Every stage saves its work as it goes. If it stops (rate limit, crash, laptop cl
 | GitHub API, Foundry, Python | Free |
 | Gemini (Google AI Studio) | Free tier |
 | Groq (writes the specs) | Free tier |
-| **ChatGPT** | OpenAI's API has **no free tier**. Two options: the API with a small prepaid balance (about $1 to $3 for the whole study with `gpt-6-luna`), or **free copy-paste** through chatgpt.com. |
-| **Claude** | Anthropic's API has **no free tier**. Two options: the API with a small prepaid balance (about $1 to $3 for the whole study with `claude-haiku-5-5`), or **free copy-paste** through claude.ai. |
+| **Claude Sonnet and Haiku** | No API key. They run through **Claude Code**, signed in with your own Claude account, and use the limits of your plan. |
+| **ChatGPT** | No API key. It runs through **Codex**, OpenAI's own command line app, signed in with your ChatGPT account. OpenAI says little about what the Free plan allows here, so test it with `ping` (step 3). |
+| **Grok** | No API key. It runs through **Grok Build**, xAI's own command line app, signed in with your Grok account. The free plan has a small limit that xAI does not publish. |
 
-**This setup uses the free copy-paste mode by default** (see "Free option: copy-paste mode" below), so the whole study costs nothing. The prices are estimates (about 700 requests per model for 235 contracts); you can set a spending limit in both consoles so it can never cost more than you allow.
+Nobody has to paste anything. If a free plan turns out to be too small, the paid API is the other way: `chatgpt` and `claude` are ready in `config.toml` (they need a key in `.env` and prepaid credit).
 
 ---
 
@@ -163,44 +164,53 @@ Paste each key after the `=` sign and save. **Never share or upload `.env`.**
 | `OPENAI_API_KEY` | https://platform.openai.com/api-keys | Optional: only if you switch ChatGPT to the paid API. |
 | `ANTHROPIC_API_KEY` | https://platform.claude.com (API keys page) | Optional: only if you switch Claude to the paid API. |
 
+### The apps for Claude, ChatGPT and Grok
+
+The agent sends its prompts to these apps by itself. You only install them and sign in once. The last two need Node.js (step 1d).
+
+1. **Claude Code**: https://code.claude.com/docs. Run `claude`, sign in, then type `/exit`.
+2. **Codex** (ChatGPT):
+   ```powershell
+   npm install -g @openai/codex
+   codex login
+   ```
+3. **Grok Build**:
+   ```powershell
+   npm install -g @xai-official/grok
+   grok login
+   ```
+
+These apps are coding agents. The agent starts them in an empty folder with their file, command and web tools switched off, and throws an answer away if a tool was used anyway. That way no model can look up the human code it is compared with. If you have your own instruction file for Codex (`AGENTS.md` in the `.codex` folder) or Grok (`AGENTS.md` in the `.grok` folder), rename it while you work on the study, because it would change the answers.
+
 Check everything:
 ```powershell
 python agent.py check
 python agent.py ping
 ```
-`check` shows which tools and keys were found. `ping` sends one tiny message to each API model (Gemini and Groq; the copy-paste models are skipped).
-If a model answers **"model not found"**, run `python agent.py models gemini` (or `groq`) to list the model names your key can use, then change `model = ...` in that `[providers.xxx]` block of `config.toml`. Model names change every few months. Decide on a change together, because everyone should use the same models.
+`check` shows which tools and keys were found. `ping` sends one tiny message to every model and shows which model answered.
+If a model answers **"model not found"**, run `python agent.py models gemini_lite` (or `groq`) to list the model names your key can use, then change `model = ...` in that `[providers.xxx]` block of `config.toml`. Model names change every few months. Decide on a change together, because everyone should use the same models.
 
 ### Which model versions are used
 
 | Name in results | Default model | Why |
 |---|---|---|
-| `chatgpt_web` (default) | whatever chatgpt.com's free plan uses that day | Free. Write down the model name shown in the chat. |
-| `gemini` | `gemini-3.5-flash-lite` | The model Google offers new free-tier users (try `gemini-3.5-flash` if your key has it) |
-| `grok_web` (default) | whatever grok.com's free plan uses that day | Free. Write down the model name shown in the chat. |
-| `claude_web` (default) | Sonnet 5.6 on claude.ai | Free. Choose it in the model menu. |
-| `claude_haiku_web` (default) | Haiku 5.5 on claude.ai | Free. Choose it in the model menu. |
+| `chatgpt_app` (default) | `gpt-6-luna` through Codex | The model OpenAI names for free accounts |
+| `gemini_lite` (default) | `gemini-3.5-flash-lite` (Gemini API) | Google's free tier. The bigger `gemini-3.5-flash` was overloaded too often. |
+| `grok_app` (default) | the app's own choice | `ping` shows its name. Write the same name in `config.toml` for the whole team before you start. |
+| `claude_sonnet` (default) | `claude-sonnet-5-6` through Claude Code | |
+| `claude_haiku` (default) | `claude-haiku-5-5` through Claude Code | |
 | `chatgpt` (paid option) | `gpt-6-luna` (OpenAI API) | OpenAI's cheapest current model |
 | `claude` (paid option) | `claude-haiku-5-5` (Anthropic API) | Anthropic's cheapest current model, same price as gpt-6-luna |
 
 To compare bigger models, change `model` to `gpt-6.2-sol` and `claude-sonnet-5-5` (both $2 / $10 per million tokens, roughly $20 to $35 each for the study). Report the exact model names in your paper; `results.csv` has them in the `source_model` and `optimizer_model` columns.
 
-Claude's current models don't accept a custom temperature, so the agent sends none to Claude (and to OpenAI models that reject it). Gemini gets `temperature = 0.2`. Mention this in your methods section.
+Claude's current models don't accept a custom temperature, so the agent sends none to Claude (and to OpenAI models that reject it). Gemini gets `temperature = 0.2`. The apps have no temperature setting, and they add a few lines of their own to each prompt (such as the date and the operating system). Mention this in your methods section.
 
-### Free option: copy-paste mode
+### Copy-paste (off by default)
 
-ChatGPT, Grok and both Claude models are used through their free chat websites. This is already set in `config.toml`:
-   ```toml
-   generators  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
-   optimizers  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
-   ```
+With `ask_to_paste = true` in `config.toml`, `run` stops when Gemini gives no answer and asks you to run the prompt at https://aistudio.google.com and paste the answer. With `false` it leaves Gemini for later and carries on. `python agent.py paste` does the same outside a run.
 
-1. Make free accounts at chatgpt.com, grok.com and claude.ai.
-2. Run `python agent.py run --n 10` as usual. For these four models the agent saves each prompt instead of sending it.
-3. When the run has done everything it can by itself, it asks for these answers in the same window. It first asks which model each website is using (this is saved with every answer for your paper). For Claude, open **two tabs** of claude.ai and choose Sonnet 5.6 in one and Haiku 5.5 in the other. Then it puts a prompt on your clipboard. Paste it into a **new chat** in every tab, then copy the answers back one by one. Step 6 has the details.
-4. Check the model menu again in every new chat. Both Claude models share one free message limit, so claude.ai will probably be the first website to stop you. Type `s` for that model and go on with the others.
-
-Be aware: this is about 700 pastes per model for the whole team (about 2,800 for the four websites, 700 per person, spread over many days because the free chat plans have daily message limits). The free websites also choose the model version themselves and can't be set to a temperature, so note the date and the model shown in the chat for your paper. Always start a new chat for each prompt so earlier answers don't influence the next one.
+Results collected earlier by pasting (`chatgpt_web`, `claude_web`) and with the bigger Gemini model (`gemini`) stay in the repository, but the reports leave them out, because those models are no longer in `generators`.
 
 A free middle ground for ChatGPT: `gptoss` in `config.toml` is OpenAI's open-weight model gpt-oss-120b on Groq's free tier. It is made by OpenAI but it is not ChatGPT, so only use it if your supervisor accepts that.
 
@@ -235,25 +245,12 @@ python agent.py run --n 10
 This:
 1. pulls the latest state from the team repository,
 2. **claims the next 10 free repos** under your name (if two people claim at the same moment, git refuses one and the agent simply takes the next ones). A small file, `data/queue/next.txt`, points to the next repo nobody has claimed, so the agent starts looking there. Repos that were given back or abandoned are handed out first. The pointer is only a hint: the claim files decide who has a repo, so nobody can get the same one,
-3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates (Gemini automatically, the other four as copy-paste prompts), measures gas, optimizes, measures again,
+3. for each repo: builds and tests it, takes its listed contracts, writes the specs (Groq), generates with all five models, measures gas, optimizes, measures again,
 4. pushes your results and the repo's status after every repo,
 5. prints the values it got for these repos at the end: tests passed, deployment gas and test gas of every version.
 
-**The run waits for you where it needs you.** It first does everything it can by itself. Then, in the same window, it asks for the answers it could not get:
+**You don't have to do anything while it runs.** When a model reaches the limit of your plan or gives no answer, the run leaves that model out, finishes everything else, and says what is still missing. Run `python agent.py run` again later (for example the next day): it asks only for what is missing and finishes those repos before it claims new ones.
 
-1. **One prompt, all websites at once.** Most prompts are the same for every model. The run puts a prompt on your clipboard and names the websites. Open them in separate tabs, paste the prompt into a **new chat** in each, press Enter in the agent's window, and let them all write at the same time.
-2. **Then copy the answers one by one**, in the order the run asks for them, and press Enter after each. The run warns you if you press Enter without copying a new answer.
-3. **Gemini only when needed.** The run always tries the Gemini API first. Only the prompts it did not answer are left for you, to run at https://aistudio.google.com. **Choose the same model as in `config.toml` and set the temperature to 0.2**, so these answers are comparable with the ones from the API.
-4. The run uses the answers, measures them, and asks for the next ones (the "optimize" prompts). Only when these repos are finished does it go on to new ones.
-
-Type `s` to skip (the run does not ask for it again until the next `run`), `p` to copy the prompt again, and `q` to stop. Everything is saved, and `python agent.py run` continues where you stopped. Pick any `--n` you like: with `--n 1` you finish one repo at a time.
-
-You can also paste outside a run:
-```powershell
-python agent.py paste                 # everything that is waiting, all websites together
-python agent.py paste claude_web      # only one model
-python agent.py run                   # continues your unfinished repos
-```
 A repo is marked `done` when every step is finished.
 
 See the whole team's progress:
@@ -324,12 +321,12 @@ Each program needs about 3 requests per compared model (generate, optimize the h
 |---|---|---|---|
 | Groq (specs) | automatic, free | ~235 requests | ~59, under a day |
 | Gemini | automatic, free (~240/day per key) | ~700 requests | ~180, about a day |
-| ChatGPT | copy-paste at chatgpt.com | ~700 pastes | ~180 pastes |
-| Grok | copy-paste at grok.com | ~700 pastes | ~180 pastes |
-| Claude Sonnet 5.6 | copy-paste at claude.ai | ~700 pastes | ~180 pastes |
-| Claude Haiku 5.5 | copy-paste at claude.ai | ~700 pastes | ~180 pastes |
+| ChatGPT | automatic, Codex | ~700 requests | ~180 |
+| Grok | automatic, Grok Build | ~700 requests | ~180 |
+| Claude Sonnet 5.6 | automatic, Claude Code | ~700 requests | ~180 |
+| Claude Haiku 5.5 | automatic, Claude Code | ~700 requests | ~180 |
 
-That is about 700 answers per person to paste back. Two of the three prompts per program are the same for all models, so you copy those once for all websites. If each answer takes about half a minute of your time, it is roughly **6 hours per person**; this is an estimate, nobody has timed it. The free chat plans limit how many messages you can send, so spread it over a few weeks. Everything else runs by itself. Cost: **$0**.
+How many days this takes depends on the limits of your plans, which the makers don't publish as a number of requests. Both Claude models share the limits of your Claude plan with everything else you do in Claude.
 
 Repos that were finished with fewer models are completed first: the next `run` asks for the missing models before it claims new repos.
 
@@ -347,7 +344,8 @@ Repos that were finished with fewer models are completed first: the next `run` a
 | `min_lines` / `max_lines` (*) | 40 / 600 | Contract size range. |
 | `ai_cutoff` (*) | `"2022-11-30"` | Only code committed before this date is used. `"2022-06-21"` (Copilot general availability) is stricter but leaves fewer repos. |
 | `min_stars` (*) | 3 | Lower it to find more pre-cutoff repos. |
-| `generators` / `optimizers` | chatgpt_web, grok_web, claude_web, claude_haiku_web, gemini | Which models to compare. |
+| `generators` / `optimizers` | chatgpt_app, grok_app, claude_sonnet, claude_haiku, gemini_lite | Which models to compare. |
+| `ask_to_paste` | false | `true` = `run` asks you to paste answers Gemini did not give. |
 | `optimize_ai` | `"self"` | `"all"` lets every model optimize every model's code (3 times more calls). |
 | `temperature` | 0.2 | Same for every model. |
 
@@ -363,7 +361,9 @@ To add another model (for example a local model through Ollama), add its key to 
 | `Filename too long` during clone | Run `git config --global core.longpaths true` and use a short folder like `C:\research` |
 | `this study needs Foundry 0.3.0` | Do step 1c again, then open a new window. |
 | `needs Node.js` | Do step 1d, open a new window, and run again. |
-| `HTTP 503` or `SKIPPED for now` | The model is overloaded. The run carries on and asks you for that answer at the end, or run `python agent.py run` again later: it only asks for what is missing. |
+| `HTTP 503` or `SKIPPED for now` | The model is overloaded. The run carries on without it. Run `python agent.py run` again later: it only asks for what is missing. |
+| `is not signed in` | Run `claude`, `codex login` or `grok login` once, then `ping` again. |
+| `not supported` or `not available` from Codex or Grok | Your plan does not include that model in the app. Tell the team, so you decide together what to use instead. |
 | `HTTP 401` / `403` from a model | The key in `.env` is wrong or expired |
 | Claude or ChatGPT says out of credit / quota | Add balance in the provider's console; finished work is kept |
 | `paste` doesn't copy anything | Make sure Python was installed with "tcl/tk" (default on Windows). Otherwise the helper shows the prompt file path; open it, paste it, and save the answer in a file with the same name ending `.answer.md`. |

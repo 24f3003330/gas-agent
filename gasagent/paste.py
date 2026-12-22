@@ -51,9 +51,9 @@ class _Clipboard:
             self.root.destroy()
 
 
-def can_ask() -> bool:
-    """True if a person can answer in this window."""
-    return bool(sys.stdin and sys.stdin.isatty())
+def can_ask(cfg: Config) -> bool:
+    """True if `run` may stop and ask for pasted answers: switched on in config.toml, and a person is there."""
+    return bool(cfg["llm"].get("ask_to_paste", False) and sys.stdin and sys.stdin.isatty())
 
 
 def paste(cfg: Config, provider: str | None) -> None:

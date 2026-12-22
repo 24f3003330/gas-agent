@@ -53,7 +53,7 @@ COLUMNS = [
     ("func_vs_human_pct", "Change in the summed median gas of the contract's functions, from the gas report. "
                           "Extra detail, not used in the summary."),
     ("on_list", "yes if the contract is on the study's verified list. Rows with no are left out of the summary."),
-    ("answer_from", "API, or pasted by hand from the model's website (chatgpt.com, grok.com, claude.ai, Google AI Studio). For an "
+    ("answer_from", "API, the maker's own app (Claude Code, Codex, Grok Build), or pasted by hand from the model's website. For an "
                     "optimized version this is about the optimizing model."),
     ("answer_model", "The model that answered. For pasted answers, the name the person read on the website."),
     ("worker", "Who processed the repo."),

@@ -368,7 +368,7 @@ def work_on(cfg: Config, me: str, todo: list[dict]) -> list[dict]:
         return unfinished
 
     left = one_pass(todo)
-    if left and not can_ask():  # nobody at the keyboard: ask a model that failed once more, then stop
+    if left and not can_ask(cfg):  # nobody at the keyboard: ask a model that failed once more, then stop
         again = [c for c in left if api_skipped(cfg, c["repo_id"])]
         if again:
             log(f"going back once to {len(again)} repos where a model did not answer")

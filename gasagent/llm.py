@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 import requests
 
+from . import apps
 from .common import Config, log, read_json, write_json
 
 
@@ -65,6 +66,8 @@ class Provider:
     max_tokens_field: str = "max_tokens"
     choose: str = ""   # chat website: the model to pick in its menu ("" = whatever the free plan gives)
 
+    app: str = ""      # kind "app": the command line app that runs this model (see apps.py)
+
     @property
     def label(self) -> str:
         """Name used in results tables, e.g. gemini(gemini-2.5-flash)."""
@@ -76,6 +79,9 @@ class Provider:
     def available(self) -> tuple[bool, str]:
         if self.kind in ("echo", "manual"):
             return True, ""
+        if self.kind == "app":
+            return (True, "") if apps.find(self.app) else (False, f"{apps.TITLES[self.app]} is not installed: "
+                                                                  f"{apps.HELP[self.app]}")
         if self.kind == "anthropic" and not self.api_key():
             return True, ""  # the Anthropic SDK can also use an `ant auth login` sign-in
         if self.api_key_env and not self.api_key():
@@ -101,10 +107,13 @@ class LLM:
         for name, p in cfg["providers"].items():
             self.providers[name] = Provider(
                 name=name, kind=p.get("kind", "openai"), base_url=p.get("base_url", "").rstrip("/"),
-                api_key_env=p.get("api_key_env", ""), model=p.get("model", p.get("kind", "echo")),
+                api_key_env=p.get("api_key_env", ""), model=p.get("model", "" if p.get("kind") == "app" else p.get("kind", "echo")),
                 rpm=int(p.get("rpm", 0)), rpd=int(p.get("rpd", 0)),
                 send_temperature=bool(p.get("send_temperature", True)),
-                max_tokens_field=p.get("max_tokens_field", "max_tokens"), choose=p.get("choose", ""))
+                max_tokens_field=p.get("max_tokens_field", "max_tokens"), choose=p.get("choose", ""),
+                app=p.get("app", ""))
+            if self.providers[name].kind == "app" and p.get("app") not in apps.TITLES:
+                raise SystemExit(f"config.toml [providers.{name}]: app must be one of {', '.join(apps.TITLES)}")
 
     def get(self, name: str) -> Provider:
         if name not in self.providers:
@@ -138,7 +147,7 @@ class LLM:
     # ------------------------------------------------------------ main call
     def cache_key(self, p: Provider, messages: list[dict]) -> str:
         l = self.cfg["llm"]
-        blob = json.dumps({"base": p.base_url, "model": p.model, "messages": messages,
+        blob = json.dumps({"base": p.base_url or p.app, "model": p.model, "messages": messages,
                            "temperature": l["temperature"], "max_tokens": l["max_tokens"]},
                           sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()[:32]
@@ -157,7 +166,7 @@ class LLM:
         if not hit:
             return {}
         params = hit.get("params") or {}
-        return {"answer_from": "pasted by hand" if params.get("manual") else "API",
+        return {"answer_from": "pasted by hand" if params.get("manual") else params.get("app") or "API",
                 "model": params.get("model_shown") or hit.get("model", ""),
                 "time": params.get("pasted_at") or hit.get("time", "")}
 
@@ -199,6 +208,8 @@ class LLM:
 
         if p.kind == "anthropic":
             return self._anthropic(p, key, messages)
+        if p.kind == "app":
+            return self._app(p, key, messages)
 
         l = self.cfg["llm"]
         body = {"model": p.model, "messages": messages, p.max_tokens_field: l["max_tokens"]}
@@ -344,6 +355,27 @@ class LLM:
         self._store(p, key, messages, text, resp.usage.model_dump() if resp.usage else None,
                     time.time() - t0, {"model": p.model, "max_tokens": self.cfg["llm"]["max_tokens"],
                                        "stop_reason": resp.stop_reason})
+        return text
+
+    # ------------------------------------------------------------ the maker's own command line app
+    def _app(self, p: Provider, key: str, messages: list[dict]) -> str:
+        system = "\n".join(m["content"] for m in messages if m["role"] == "system") or "Answer the question."
+        prompt = "\n\n".join(m["content"] for m in messages if m["role"] != "system")
+        self._throttle(p)
+        t0 = time.time()
+        try:
+            text, model, usage = apps.ask(p.app, p.model, system, prompt)
+        except apps.AppError as e:
+            if e.kind == "stop":
+                self.exhausted.add(p.name)
+                raise QuotaExhausted(f"{p.name}: {e}")
+            if e.kind == "busy":
+                self._give_up(p, str(e))
+            raise ProviderError(f"{p.name}: {e}")
+        self._count(p)
+        self.busy[p.name] = 0
+        self._store(p, key, messages, text, usage, time.time() - t0,
+                    {"app": apps.TITLES[p.app], "model_shown": model or f"{apps.TITLES[p.app]}'s default model"})
         return text
 
     # ------------------------------------------------------------ copy-paste through a free chat website

@@ -3,9 +3,8 @@
 TEAM USE (the normal way, see GUIDE.md):
     python agent.py check                 check tools and API keys
     python agent.py run --n 10            claim the next 10 free repos, process them, push the results
-    python agent.py paste                 paste waiting prompts/answers outside a run, all websites together
-    python agent.py paste claude_web      the same for one model
-    python agent.py run                   continue your unfinished repos (after pasting)
+    python agent.py run                   continue your unfinished repos
+    python agent.py paste                 optional: paste answers Gemini did not give
     python agent.py team                  who is doing what, how far the list is
     python agent.py report                combine everyone's results -> reports/study-report.xlsx (+ CSV, charts)
     python agent.py release               give your unfinished repos back to the team
@@ -67,7 +66,7 @@ def cmd_check(cfg: Config) -> None:
         p = llm.get(n)
         good, why = p.available()
         used = llm.used_today(p)
-        print(f"[{'ok' if good else 'WARN'}]   provider {n:<11} {p.model:<32} "
+        print(f"[{'ok' if good else 'WARN'}]   provider {n:<14} {p.model:<32} "
               f"{'ready' if good else why}   (used today: {used}{'/' + str(p.rpd) if p.rpd else ''})")
     print("\nTip: 'python agent.py ping' sends one tiny request to every provider to test the keys.")
     if not ok:
@@ -83,11 +82,13 @@ def cmd_ping(cfg: Config) -> None:
             print(f"[--]   {p.name:<11} copy-paste provider, nothing to test")
             continue
         try:
-            ans = llm.chat(p, [{"role": "user", "content": "Reply with the single word: pong"}], echo="pong",
+            msg = [{"role": "user", "content": "Reply with the single word: pong"}]
+            ans = llm.chat(p, msg, echo="pong",
                            by_hand=False)
-            print(f"[ok]   {p.name:<11} {ans.strip()[:40]!r}")
+            model = llm.origin(p, msg).get("model", "")
+            print(f"[ok]   {p.name:<14} {ans.strip()[:40]!r}" + (f"   (model: {model})" if model else ""))
         except (QuotaExhausted, ProviderError) as e:
-            print(f"[FAIL] {p.name:<11} {str(e)[:200]}")
+            print(f"[FAIL] {p.name:<14} {str(e)[:400]}")
 
 
 def cmd_models(cfg: Config, name: str | None) -> None:

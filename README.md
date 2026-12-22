@@ -11,7 +11,7 @@ this git repository: everyone claims the next repos from a shared list and pushe
 python agent.py check             # tools and keys
 python agent.py dryrun            # test the pipeline with no API use
 python agent.py run --n 10        # claim the next 10 repos, process, push results
-python agent.py paste             # copy-paste prompts outside a run (a run asks for them by itself)
+python agent.py paste             # optional: paste answers Gemini did not give
 python agent.py team              # team progress
 python agent.py report            # one Excel file (reports/study-report.xlsx) + CSV tables and charts
 python agent.py release           # give your unfinished repos back
@@ -22,7 +22,7 @@ python agent.py release           # give your unfinished repos back
 Layout:
 - `list/` the verified repos and contracts the agent works through
 - `agent.py` command line, `config.toml` all settings (shared by the team)
-- `gasagent/` code: `collect.py`, `filter_repos.py`, `pick.py`, `llm.py`, `paste.py`, `prompts.py`,
+- `gasagent/` code: `collect.py`, `filter_repos.py`, `pick.py`, `llm.py`, `apps.py`, `paste.py`, `prompts.py`,
   `generate.py`, `measure.py`, `queue.py`, `report.py`, `workbook.py`, `solidity.py`
 - `data/` shared: claims, per-repo and per-contract results (committed by the agent)
 - `work/` cloned repos, `cache/` LLM answers, `reports/` combined tables: local only

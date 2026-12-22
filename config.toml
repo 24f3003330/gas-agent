@@ -51,12 +51,13 @@ max_retries = 6
 # The spec writer is deliberately NOT one of the compared models, so no model gets a spec
 # written in its own words. Groq's Llama is free.
 spec_writer = "groq"
-# The five compared models: ChatGPT, Grok, Claude Sonnet 5.6 (claude_web), Claude Haiku 5.5
-# (claude_haiku_web) and Gemini. All but Gemini run through their free chat websites by copy-paste,
-# which `python agent.py run` asks for by itself. To use the paid APIs of ChatGPT or Claude
-# instead, change "chatgpt_web" to "chatgpt" or "claude_haiku_web" to "claude" (see GUIDE.md).
-generators  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
-optimizers  = ["chatgpt_web", "grok_web", "claude_web", "claude_haiku_web", "gemini"]
+# The five compared models. All run by themselves: Gemini through its free API, the others through
+# their makers' own command line apps, signed in with your own account (see GUIDE.md, step 3).
+generators  = ["chatgpt_app", "grok_app", "claude_sonnet", "claude_haiku", "gemini_lite"]
+optimizers  = ["chatgpt_app", "grok_app", "claude_sonnet", "claude_haiku", "gemini_lite"]
+# true = when a model gives no answer, `run` stops and asks you to paste it from the website.
+# false = it leaves that model for later and carries on.
+ask_to_paste = false
 # How AI-written code gets optimized:
 #   "self" = each model optimizes its own code
 #   "all"  = every optimizer optimizes every model's code (3x more calls)
@@ -65,6 +66,28 @@ optimize_ai = "self"
 
 # ---- Providers. rpm = requests per minute, rpd = requests per day (0 = no cap).
 # Model names change often. If a provider says "model not found", change "model" here.
+
+# The makers' own apps. They use the limits of the plan you are signed in with, not an API key.
+# model = "" lets the app choose; `python agent.py ping` shows which model answered.
+[providers.claude_sonnet]
+kind = "app"
+app = "claude"
+model = "claude-sonnet-5-6"
+
+[providers.claude_haiku]
+kind = "app"
+app = "claude"
+model = "claude-haiku-5-5"
+
+[providers.chatgpt_app]
+kind = "app"
+app = "codex"
+model = "gpt-6-luna"
+
+[providers.grok_app]
+kind = "app"
+app = "grok"
+model = ""
 
 # ChatGPT through the OpenAI API. NOT free: pay-as-you-go, about $1 for the whole study
 # with gpt-6-luna (more with bigger models, see GUIDE.md). https://platform.openai.com/api-keys
@@ -82,6 +105,15 @@ rpd = 0
 base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
 api_key_env = "GEMINI_API_KEY"
 model = "gemini-3.5-flash"
+rpm = 8
+rpd = 240
+
+# The same API with the smaller model. Compared instead of "gemini", whose free model often answers
+# "HTTP 503" (overloaded). It has its own name so results of the two models are never mixed.
+[providers.gemini_lite]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+model = "gemini-3.5-flash-lite"
 rpm = 8
 rpd = 240
 
