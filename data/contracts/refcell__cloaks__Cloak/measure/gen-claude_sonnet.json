@@ -1,0 +1,28 @@
+{
+  "cid": "refcell__cloaks__Cloak",
+  "repo_id": "refcell__cloaks",
+  "contract": "Cloak",
+  "variant": "gen-claude_sonnet",
+  "source": "claude_sonnet",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "fdb9119f6e1a62c7",
+  "lines": 249,
+  "measured_at": "2026-12-22 22:44:08",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 9,
+  "tests_passed": 4,
+  "fully_correct": false,
+  "test_gas": {
+    "src/test/Cloak.t.sol:CloakTest::testCommit()": 65972,
+    "src/test/Cloak.t.sol:CloakTest::testConfig()": 39536,
+    "src/test/Cloak.t.sol:CloakTest::testMultipleReveals()": 209278,
+    "src/test/Cloak.t.sol:CloakTest::testReveal(uint256)": 109184
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.5
+}

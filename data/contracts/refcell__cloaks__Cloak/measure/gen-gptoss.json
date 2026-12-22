@@ -1,0 +1,27 @@
+{
+  "cid": "refcell__cloaks__Cloak",
+  "repo_id": "refcell__cloaks",
+  "contract": "Cloak",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "23d48e4c6854aa0e",
+  "lines": 276,
+  "measured_at": "2026-12-22 22:44:11",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 9,
+  "tests_passed": 3,
+  "fully_correct": false,
+  "test_gas": {
+    "src/test/Cloak.t.sol:CloakTest::testConfig()": 39486,
+    "src/test/Cloak.t.sol:CloakTest::testMultipleReveals()": 209770,
+    "src/test/Cloak.t.sol:CloakTest::testReveal(uint256)": 111137
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.4
+}

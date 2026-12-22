@@ -1,0 +1,42 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/Cloak.t.sol:CloakTest::testCommit()": {
+      "ok": true,
+      "gas": 65972
+    },
+    "src/test/Cloak.t.sol:CloakTest::testConfig()": {
+      "ok": true,
+      "gas": 39486
+    },
+    "src/test/Cloak.t.sol:CloakTest::testForgo()": {
+      "ok": true,
+      "gas": 109301
+    },
+    "src/test/Cloak.t.sol:CloakTest::testLostReveal()": {
+      "ok": true,
+      "gas": 46776
+    },
+    "src/test/Cloak.t.sol:CloakTest::testMinting()": {
+      "ok": true,
+      "gas": 181559
+    },
+    "src/test/Cloak.t.sol:CloakTest::testMultipleForgos()": {
+      "ok": true,
+      "gas": 9214505025332440915
+    },
+    "src/test/Cloak.t.sol:CloakTest::testMultipleMints()": {
+      "ok": true,
+      "gas": 9214505025332487383
+    },
+    "src/test/Cloak.t.sol:CloakTest::testMultipleReveals()": {
+      "ok": true,
+      "gas": 211001
+    },
+    "src/test/Cloak.t.sol:CloakTest::testReveal(uint256)": {
+      "ok": true,
+      "gas": 109324
+    }
+  }
+}

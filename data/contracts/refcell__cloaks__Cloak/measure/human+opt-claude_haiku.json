@@ -1,0 +1,33 @@
+{
+  "cid": "refcell__cloaks__Cloak",
+  "repo_id": "refcell__cloaks",
+  "contract": "Cloak",
+  "variant": "human+opt-claude_haiku",
+  "source": "human",
+  "optimizer": "claude_haiku",
+  "forge": "0.3.0",
+  "code_sha": "cd7b2deed677db3f",
+  "lines": 277,
+  "measured_at": "2026-12-22 22:47:48",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 9,
+  "tests_passed": 9,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/Cloak.t.sol:CloakTest::testForgo()": 109042,
+    "src/test/Cloak.t.sol:CloakTest::testMultipleReveals()": 209171,
+    "src/test/Cloak.t.sol:CloakTest::testLostReveal()": 46800,
+    "src/test/Cloak.t.sol:CloakTest::testCommit()": 66013,
+    "src/test/Cloak.t.sol:CloakTest::testConfig()": 39486,
+    "src/test/Cloak.t.sol:CloakTest::testMultipleForgos()": 9214505025332440908,
+    "src/test/Cloak.t.sol:CloakTest::testReveal(uint256)": 109213,
+    "src/test/Cloak.t.sol:CloakTest::testMultipleMints()": 9214505025332487383,
+    "src/test/Cloak.t.sol:CloakTest::testMinting()": 181328
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.3
+}

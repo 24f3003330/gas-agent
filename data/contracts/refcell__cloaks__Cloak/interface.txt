@@ -1,0 +1,62 @@
+pragma solidity >=0.8.0;
+import {IERC20} from "./interfaces/IERC20.sol";
+import {IERC721TokenReceiver} from "./interfaces/IERC721TokenReceiver.sol";
+import {FixedPointMathLib} from "@solmate/utils/FixedPointMathLib.sol";
+
+abstract contract Cloak {
+    error NotAuthorized();
+    error WrongFrom();
+    error InvalidRecipient();
+    error UnsafeRecipient();
+    error AlreadyMinted();
+    error NotMinted();
+    error InsufficientDeposit();
+    error WrongPhase();
+    error InvalidHash();
+    error InsufficientPrice();
+    error InsufficientValue();
+    error InvalidAction();
+    event Commit(address indexed from);
+    event Reveal(address indexed from, uint256 appraisal);
+    event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+    event Approval(address indexed owner, address indexed spender, uint256 indexed tokenId);
+    event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
+    string public name;   // public state variable (getter)
+    string public symbol;   // public state variable (getter)
+    function tokenURI(uint256 id) public view virtual returns (string memory);
+    uint256 public immutable depositAmount;   // public state variable (getter)
+    uint256 public immutable minPrice;   // public state variable (getter)
+    uint256 public immutable commitStart;   // public state variable (getter)
+    uint256 public immutable revealStart;   // public state variable (getter)
+    uint256 public immutable mintStart;   // public state variable (getter)
+    address public immutable depositToken;   // public state variable (getter)
+    uint256 public immutable flex;   // public state variable (getter)
+    uint256 public constant OUTLIER_FLEX = 5;
+    uint256 public rollingVariance;   // public state variable (getter)
+    uint256 public count;   // public state variable (getter)
+    uint256 public resultPrice;   // public state variable (getter)
+    uint256 public totalSupply;   // public state variable (getter)
+    mapping(address => bytes32) public commits;   // public state variable (getter)
+    mapping(address => uint256) public reveals;   // public state variable (getter)
+    mapping(address => uint256) public balanceOf;   // public state variable (getter)
+    mapping(uint256 => address) public ownerOf;   // public state variable (getter)
+    mapping(uint256 => address) public getApproved;   // public state variable (getter)
+    mapping(address => mapping(address => bool)) public isApprovedForAll;   // public state variable (getter)
+    constructor( string memory _name, string memory _symbol, uint256 _depositAmount, uint256 _minPrice, uint256 _commitStart, uint256 _revealStart, uint256 _mintStart, address _depositToken, uint256 _flex );
+    function commit(bytes32 commitment) external payable;
+    function reveal(uint256 appraisal, bytes32 blindingFactor) external;
+    function mint() external payable;
+    function forgo() external;
+    function lostReveal() external;
+    function canMint() external view returns (bool mintable);
+    function approve(address spender, uint256 id) public virtual;
+    function setApprovalForAll(address operator, bool approved) public virtual;
+    function transferFrom( address from, address to, uint256 id ) public virtual;
+    function safeTransferFrom( address from, address to, uint256 id ) public virtual;
+    function safeTransferFrom( address from, address to, uint256 id, bytes memory data ) public virtual;
+    function supportsInterface(bytes4 interfaceId) public pure virtual returns (bool);
+    function _mint(address to, uint256 id) internal virtual;
+    function _burn(uint256 id) internal virtual;
+    function _safeMint(address to, uint256 id) internal virtual;
+    function _safeMint( address to, uint256 id, bytes memory data ) internal virtual;
+}

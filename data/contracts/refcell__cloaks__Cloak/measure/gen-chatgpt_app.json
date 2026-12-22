@@ -1,0 +1,27 @@
+{
+  "cid": "refcell__cloaks__Cloak",
+  "repo_id": "refcell__cloaks",
+  "contract": "Cloak",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "509990db2f048ded",
+  "lines": 222,
+  "measured_at": "2026-12-22 22:44:06",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 9,
+  "tests_passed": 3,
+  "fully_correct": false,
+  "test_gas": {
+    "src/test/Cloak.t.sol:CloakTest::testConfig()": 39486,
+    "src/test/Cloak.t.sol:CloakTest::testMultipleReveals()": 210551,
+    "src/test/Cloak.t.sol:CloakTest::testReveal(uint256)": 109323
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.5
+}

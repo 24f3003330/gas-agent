@@ -1,0 +1,10 @@
+{
+  "human+opt-gptoss": {
+    "problem": "gptoss: HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01kprh7fe9f8pbxvnywqhvkwg5` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9089, please reduce your message size and try again. Need more tokens? Upgrade to Dev T",
+    "time": "2026-12-22 22:45"
+  },
+  "human+opt-gemini_lite": {
+    "problem": "gemini_lite: HTTP 503, gave up",
+    "time": "2026-12-22 22:47"
+  }
+}

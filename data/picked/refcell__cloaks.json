@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "refcell__cloaks__Cloak",
+    "repo_id": "refcell__cloaks",
+    "full_name": "refcell/cloaks",
+    "commit": "eea68fb6ca211a6e9115b9e612bd46a58a1da175",
+    "contract": "Cloak",
+    "path": "src/Cloak.sol",
+    "lines": 262,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "CloakTest",
+    "baseline_tests": 9,
+    "include": "yes",
+    "list": 3
+  }
+]
