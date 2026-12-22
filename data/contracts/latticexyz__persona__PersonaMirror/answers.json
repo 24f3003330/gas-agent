@@ -1,0 +1,32 @@
+{
+  "spec": {
+    "answer_from": "API",
+    "model": "qwen/qwen3.8-27b",
+    "time": "2026-12-22 21:01:10"
+  },
+  "gen-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 21:01:41"
+  },
+  "gen-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 21:08:54"
+  },
+  "human+opt-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 21:10:47"
+  },
+  "gen-chatgpt_app+opt-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 21:11:20"
+  },
+  "human+opt-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 21:24:55"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "repo_id": "latticexyz__persona",
+  "full_name": "latticexyz/persona",
+  "url": "https://github.com/latticexyz/persona",
+  "stars": "14",
+  "commit": "6e722a9abd7ef1e52f1af8268728b44ce2ddad4b",
+  "commit_date": "2022-06-22T21:19:51-04:00",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 24,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.4,
+  "forge": "0.3.0"
+}

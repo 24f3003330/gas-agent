@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "latticexyz__persona__PersonaMirror",
+    "repo_id": "latticexyz__persona",
+    "full_name": "latticexyz/persona",
+    "commit": "6e722a9abd7ef1e52f1af8268728b44ce2ddad4b",
+    "contract": "PersonaMirror",
+    "path": "src/L2/PersonaMirror.sol",
+    "lines": 160,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "PersonaTest",
+    "baseline_tests": 24,
+    "include": "yes",
+    "list": 3
+  }
+]

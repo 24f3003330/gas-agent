@@ -1,0 +1,102 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/Persona.t.sol:PersonaTest::testAuthorizeConsumerSpecific()": {
+      "ok": true,
+      "gas": 257390
+    },
+    "src/test/Persona.t.sol:PersonaTest::testAuthorizeFunctionSpecific()": {
+      "ok": true,
+      "gas": 311143
+    },
+    "src/test/Persona.t.sol:PersonaTest::testDeauthorizeConsumerSpecific()": {
+      "ok": true,
+      "gas": 190074
+    },
+    "src/test/Persona.t.sol:PersonaTest::testDeauthorizeFunctionSpecific()": {
+      "ok": true,
+      "gas": 253172
+    },
+    "src/test/Persona.t.sol:PersonaTest::testDeauthorizeNoActiveImpersonation()": {
+      "ok": true,
+      "gas": 419286
+    },
+    "src/test/Persona.t.sol:PersonaTest::testDeimpersonation()": {
+      "ok": true,
+      "gas": 215789
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailConsumerSpecificCallAfterDeimpersonation()": {
+      "ok": true,
+      "gas": 284131
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailFunctionSpecificCallAfterDeimpersonation()": {
+      "ok": true,
+      "gas": 329492
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailImpersonationWithoutPermissions()": {
+      "ok": true,
+      "gas": 187822
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailMintAsNonMinter()": {
+      "ok": true,
+      "gas": 47008
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailMockConsumerCallDeauthorizeConsumerSpecific()": {
+      "ok": true,
+      "gas": 285018
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailMockConsumerCallDeauthorizeFunctionSpecific()": {
+      "ok": true,
+      "gas": 330529
+    },
+    "src/test/Persona.t.sol:PersonaTest::testFailSetOwnerZeroAddr()": {
+      "ok": true,
+      "gas": 14983
+    },
+    "src/test/Persona.t.sol:PersonaTest::testImpersonationAsConsumerSpecific()": {
+      "ok": true,
+      "gas": 245353
+    },
+    "src/test/Persona.t.sol:PersonaTest::testImpersonationAsFunctionSpecific()": {
+      "ok": true,
+      "gas": 290802
+    },
+    "src/test/Persona.t.sol:PersonaTest::testImpersonationAsOwner()": {
+      "ok": true,
+      "gas": 211948
+    },
+    "src/test/Persona.t.sol:PersonaTest::testMint()": {
+      "ok": true,
+      "gas": 157466
+    },
+    "src/test/Persona.t.sol:PersonaTest::testSetMinterFalse()": {
+      "ok": true,
+      "gas": 20549
+    },
+    "src/test/Persona.t.sol:PersonaTest::testSetMinterTrue()": {
+      "ok": true,
+      "gas": 40451
+    },
+    "src/test/Persona.t.sol:PersonaTest::testSetOwner()": {
+      "ok": true,
+      "gas": 21126
+    },
+    "src/test/Persona.t.sol:PersonaTest::testSetTokenURIGenerator()": {
+      "ok": true,
+      "gas": 41273
+    },
+    "src/test/Persona.t.sol:PersonaTest::testTransferOwnership()": {
+      "ok": true,
+      "gas": 184828
+    },
+    "src/test/Persona.t.sol:PersonaTest::testTransferRemovesAuthorization()": {
+      "ok": true,
+      "gas": 217687
+    },
+    "src/test/Persona.t.sol:PersonaTest::testTransferRemovesImpersonation()": {
+      "ok": true,
+      "gas": 270879
+    }
+  }
+}
