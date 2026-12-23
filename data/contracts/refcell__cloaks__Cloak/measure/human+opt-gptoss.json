@@ -1,0 +1,23 @@
+{
+  "cid": "refcell__cloaks__Cloak",
+  "repo_id": "refcell__cloaks",
+  "contract": "Cloak",
+  "variant": "human+opt-gptoss",
+  "source": "human",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "ace514dde38e7e92",
+  "lines": 228,
+  "measured_at": "2026-12-23 10:03:57",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6377): Immutable variables cannot have a non-value type. | --> src/Cloak.sol:44:5:",
+  "tests_total": 9,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}
