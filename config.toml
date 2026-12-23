@@ -51,7 +51,7 @@ max_retries = 6
 # The spec writer is deliberately NOT one of the compared models, so no model gets a spec
 # written in its own words. Groq's Llama is free.
 spec_writer = "groq"
-# The five compared models. All run by themselves: Gemini through its free API, the others through
+# The five compared models. All run by themselves: Gemini and Groq (gpt-oss) through their free APIs, the others through
 # their makers' own command line apps, signed in with your own account (see GUIDE.md, step 3).
 generators  = ["chatgpt_app", "gptoss", "claude_sonnet", "claude_haiku", "gemini_lite"]
 optimizers  = ["chatgpt_app", "gptoss", "claude_sonnet", "claude_haiku", "gemini_lite"]
@@ -72,7 +72,7 @@ optimize_ai = "self"
 [providers.claude_sonnet]
 kind = "app"
 app = "claude"
-model = "claude-sonnet-5-6"
+model = "claude-sonnet-5-5"
 
 [providers.claude_haiku]
 kind = "app"
