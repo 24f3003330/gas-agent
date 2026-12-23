@@ -1,0 +1,47 @@
+{
+  "spec": {
+    "answer_from": "API",
+    "model": "qwen/qwen3.8-27b",
+    "time": "2026-12-22 22:48:28"
+  },
+  "gen-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 22:48:57"
+  },
+  "gen-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-22 22:49:06"
+  },
+  "gen-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-22 22:50:40"
+  },
+  "gen-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-22 23:49:49"
+  },
+  "human+opt-chatgpt_app": {
+    "answer_from": "Codex",
+    "model": "gpt-6-luna",
+    "time": "2026-12-22 23:50:54"
+  },
+  "human+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-22 23:51:01"
+  },
+  "human+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-23 07:27:39"
+  },
+  "human+opt-gemini_lite": {
+    "answer_from": "API",
+    "model": "gemini-3.5-flash-lite",
+    "time": "2026-12-23 07:27:50"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cid": "lonerapier__Vikalpa__Vikalpa",
+  "repo_id": "lonerapier__Vikalpa",
+  "contract": "Vikalpa",
+  "variant": "gen-claude_sonnet",
+  "source": "claude_sonnet",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "0c9aafff2e39ccfe",
+  "lines": 240,
+  "measured_at": "2026-12-22 23:49:49",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9582): Member \"isCall\" not found or not visible after argument-dependent lookup in struct IVikalpa.Option storage pointer. | --> src/Vikalpa.sol:69:27:",
+  "tests_total": 19,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}

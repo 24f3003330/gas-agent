@@ -1,0 +1,82 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/Vikalpa.t.sol:TestVikalpa::testBuyCall()": {
+      "ok": true,
+      "gas": 523773
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testBuyMultiplePositions()": {
+      "ok": true,
+      "gas": 851403
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testBuyMultipleSameOption()": {
+      "ok": true,
+      "gas": 581753
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testBuyPartial()": {
+      "ok": true,
+      "gas": 542609
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testBuyPut()": {
+      "ok": true,
+      "gas": 502191
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testExercise()": {
+      "ok": true,
+      "gas": 499790
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testExerciseMultiple()": {
+      "ok": true,
+      "gas": 758788
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testExercisePartial()": {
+      "ok": true,
+      "gas": 540011
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testExercisePartialPut()": {
+      "ok": true,
+      "gas": 544857
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testExercisePut()": {
+      "ok": true,
+      "gas": 524696
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testLiquidate()": {
+      "ok": true,
+      "gas": 476155
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testLiquidateExercised()": {
+      "ok": true,
+      "gas": 478349
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testLiquidateMultiple()": {
+      "ok": true,
+      "gas": 688644
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testNewOption()": {
+      "ok": true,
+      "gas": 147401
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testNewOptionMultiple()": {
+      "ok": true,
+      "gas": 279231
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testWriteCallOption()": {
+      "ok": true,
+      "gas": 396689
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testWriteMultiple()": {
+      "ok": true,
+      "gas": 748987
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testWriteMultipleSameOption()": {
+      "ok": true,
+      "gas": 545880
+    },
+    "src/test/Vikalpa.t.sol:TestVikalpa::testWritePutOption()": {
+      "ok": true,
+      "gas": 395209
+    }
+  }
+}

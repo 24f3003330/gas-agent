@@ -1,0 +1,19 @@
+pragma solidity >=0.8.13;
+import {ERC20} from "@solmate/tokens/ERC20.sol";
+import {SafeTransferLib} from "@solmate/utils/SafeTransferLib.sol";
+import {ERC1155} from "./interfaces/ERC1155.sol";
+import {IVikalpa} from "./interfaces/IVikalpa.sol";
+
+contract Vikalpa is ERC1155, IVikalpa {
+    mapping(uint256 => uint256[]) public unboughtPositionByOptions;   // public state variable (getter)
+    mapping(address => uint256[]) public unexercisedPositionsByAccount;   // public state variable (getter)
+    function uri(uint256) public pure override returns (string memory);
+    function getOption(uint256 _optionId) public view returns (Option memory);
+    function getPosition(uint256 _positionId) public view returns (Position memory);
+    function getTokenInfo(uint256 _tokenId) external view returns (Info memory info);
+    function newOption(Option memory _option) external returns (uint256);
+    function write(uint256 _optionId, uint80 _amount) external returns (uint256 positionId);
+    function buy(uint256 _optionId, uint80 _amount) external;
+    function exercise(uint256 _optionId, uint80 _amount) external;
+    function liquidate(uint256 _positionId) external;
+}

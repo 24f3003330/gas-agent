@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "lonerapier__Vikalpa__Vikalpa",
+    "repo_id": "lonerapier__Vikalpa",
+    "full_name": "lonerapier/Vikalpa",
+    "commit": "18b0dde5a26050a3499d8e4fec40b50331a45b1c",
+    "contract": "Vikalpa",
+    "path": "src/Vikalpa.sol",
+    "lines": 337,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "TestVikalpa",
+    "baseline_tests": 19,
+    "include": "yes",
+    "list": 3
+  }
+]

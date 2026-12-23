@@ -1,0 +1,23 @@
+{
+  "cid": "lonerapier__Vikalpa__Vikalpa",
+  "repo_id": "lonerapier__Vikalpa",
+  "contract": "Vikalpa",
+  "variant": "gen-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "4d688cf483b9bb0d",
+  "lines": 249,
+  "measured_at": "2026-12-22 23:49:50",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6933): Expected primary expression. | --> src/Vikalpa.sol:170:9:",
+  "tests_total": 19,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.1
+}
