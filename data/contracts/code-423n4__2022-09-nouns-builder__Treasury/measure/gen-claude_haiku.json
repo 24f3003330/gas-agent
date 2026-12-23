@@ -1,0 +1,23 @@
+{
+  "cid": "code-423n4__2022-09-nouns-builder__Treasury",
+  "repo_id": "code-423n4__2022-09-nouns-builder",
+  "contract": "Treasury",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "52ca11eb8be49144",
+  "lines": 125,
+  "measured_at": "2026-12-23 09:47:57",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. Did you mean \"transferOwnership\"? | --> src/governance/treasury/Treasury.sol:27:9:",
+  "tests_total": 77,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}
