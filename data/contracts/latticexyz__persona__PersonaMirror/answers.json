@@ -28,5 +28,45 @@
     "answer_from": "API",
     "model": "gemini-3.5-flash-lite",
     "time": "2026-12-22 21:24:55"
+  },
+  "gen-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-23 10:05:39"
+  },
+  "gen-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-23 10:06:03"
+  },
+  "gen-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-23 10:06:34"
+  },
+  "human+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-23 10:08:41"
+  },
+  "gen-gptoss+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-23 10:08:46"
+  },
+  "human+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-23 10:09:16"
+  },
+  "gen-claude_sonnet+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-6",
+    "time": "2026-12-23 10:09:45"
+  },
+  "human+opt-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-23 10:10:24"
   }
 }

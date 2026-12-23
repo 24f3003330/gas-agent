@@ -1,0 +1,23 @@
+{
+  "cid": "latticexyz__persona__PersonaMirror",
+  "repo_id": "latticexyz__persona",
+  "contract": "PersonaMirror",
+  "variant": "human+opt-claude_haiku",
+  "source": "human",
+  "optimizer": "claude_haiku",
+  "forge": "0.3.0",
+  "code_sha": "536ad92af1261461",
+  "lines": 161,
+  "measured_at": "2026-12-23 10:10:50",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9767): Unary operator delete cannot be applied to type struct PersonaMirror.ActivePersona storage pointer. | --> src/L2/PersonaMirror.sol:192:9:",
+  "tests_total": 24,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 4.1
+}

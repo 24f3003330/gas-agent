@@ -1,0 +1,23 @@
+{
+  "cid": "latticexyz__persona__PersonaMirror",
+  "repo_id": "latticexyz__persona",
+  "contract": "PersonaMirror",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "060cda86a0ab1d02",
+  "lines": 156,
+  "measured_at": "2026-12-23 10:06:35",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (4247): Expression has to be an lvalue. | --> src/L2/PersonaMirror.sol:110:9:",
+  "tests_total": 24,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 25.9
+}

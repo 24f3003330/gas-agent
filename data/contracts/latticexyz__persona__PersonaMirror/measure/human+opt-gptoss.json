@@ -1,0 +1,23 @@
+{
+  "cid": "latticexyz__persona__PersonaMirror",
+  "repo_id": "latticexyz__persona",
+  "contract": "PersonaMirror",
+  "variant": "human+opt-gptoss",
+  "source": "human",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "89ceab282be84177",
+  "lines": 175,
+  "measured_at": "2026-12-23 10:11:18",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. \"getActivePersona\" is not (or not yet) visible at this point. | --> src/L2/PersonaMirror.sol:187:17:",
+  "tests_total": 24,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 7.0
+}
