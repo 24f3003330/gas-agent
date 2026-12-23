@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "devtooligan__Gobbleable__Gobbleable",
+    "repo_id": "devtooligan__Gobbleable",
+    "full_name": "devtooligan/Gobbleable",
+    "commit": "53596d5802f038808bb02b82b7fbf64bbdcd216d",
+    "contract": "Gobbleable",
+    "path": "src/Gobbleable.sol",
+    "lines": 159,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "ArtGobblersTest",
+    "baseline_tests": 5,
+    "include": "yes",
+    "list": 3
+  }
+]

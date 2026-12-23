@@ -1,0 +1,29 @@
+{
+  "cid": "devtooligan__Gobbleable__Gobbleable",
+  "repo_id": "devtooligan__Gobbleable",
+  "contract": "Gobbleable",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "ac7e5aa73ed16b6a",
+  "lines": 164,
+  "measured_at": "2026-12-23 11:54:58",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCantFeedGobblers()": 179204,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testRetrieveGoo()": 2151153,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testGooStew()": 2229572,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testMintFromGoo()": 2135385,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCanFeedGobbleables()": 2084573
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 7.8
+}

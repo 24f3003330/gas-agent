@@ -1,0 +1,29 @@
+{
+  "cid": "devtooligan__Gobbleable__Gobbleable",
+  "repo_id": "devtooligan__Gobbleable",
+  "contract": "Gobbleable",
+  "variant": "gen-gptoss+opt-gptoss",
+  "source": "gptoss",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "3601cc91c8629f32",
+  "lines": 145,
+  "measured_at": "2026-12-23 11:54:26",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCantFeedGobblers()": 179204,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testRetrieveGoo()": 2368611,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testGooStew()": 2447225,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testMintFromGoo()": 2352823,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCanFeedGobbleables()": 2302025
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 7.8
+}

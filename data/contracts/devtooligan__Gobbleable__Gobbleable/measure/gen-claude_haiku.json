@@ -1,0 +1,29 @@
+{
+  "cid": "devtooligan__Gobbleable__Gobbleable",
+  "repo_id": "devtooligan__Gobbleable",
+  "contract": "Gobbleable",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "d0aa428f726e420e",
+  "lines": 143,
+  "measured_at": "2026-12-23 11:50:05",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCantFeedGobblers()": 179204,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testRetrieveGoo()": 2180736,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testGooStew()": 2259143,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testMintFromGoo()": 2164948,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCanFeedGobbleables()": 2114144
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 8.7
+}

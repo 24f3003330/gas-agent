@@ -1,0 +1,29 @@
+{
+  "cid": "devtooligan__Gobbleable__Gobbleable",
+  "repo_id": "devtooligan__Gobbleable",
+  "contract": "Gobbleable",
+  "variant": "human+opt-chatgpt_app",
+  "source": "human",
+  "optimizer": "chatgpt_app",
+  "forge": "0.3.0",
+  "code_sha": "6d33fc698c2b4c2b",
+  "lines": 132,
+  "measured_at": "2026-12-23 11:54:34",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 5,
+  "tests_passed": 5,
+  "fully_correct": true,
+  "test_gas": {
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCantFeedGobblers()": 179204,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testRetrieveGoo()": 2166037,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testGooStew()": 2244456,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testMintFromGoo()": 2150269,
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCanFeedGobbleables()": 2099457
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 7.8
+}

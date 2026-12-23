@@ -1,0 +1,26 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCanFeedGobbleables()": {
+      "ok": true,
+      "gas": 2099057
+    },
+    "test/Gobbleable.t.sol:ArtGobblersTest::testCantFeedGobblers()": {
+      "ok": true,
+      "gas": 179204
+    },
+    "test/Gobbleable.t.sol:ArtGobblersTest::testGooStew()": {
+      "ok": true,
+      "gas": 2244056
+    },
+    "test/Gobbleable.t.sol:ArtGobblersTest::testMintFromGoo()": {
+      "ok": true,
+      "gas": 2149869
+    },
+    "test/Gobbleable.t.sol:ArtGobblersTest::testRetrieveGoo()": {
+      "ok": true,
+      "gas": 2165637
+    }
+  }
+}
