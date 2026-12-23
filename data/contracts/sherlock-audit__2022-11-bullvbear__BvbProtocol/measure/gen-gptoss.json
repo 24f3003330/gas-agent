@@ -1,0 +1,23 @@
+{
+  "cid": "sherlock-audit__2022-11-bullvbear__BvbProtocol",
+  "repo_id": "sherlock-audit__2022-11-bullvbear",
+  "contract": "BvbProtocol",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "aad59254351a685d",
+  "lines": 403,
+  "measured_at": "2026-12-23 10:27:35",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7398): Explicit type conversion not allowed from non-payable \"address\" to \"contract BvbProtocol\", which has a payable fallback function. | --> script/Cancel.s.sol:16:27:",
+  "tests_total": 103,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 3.4
+}
