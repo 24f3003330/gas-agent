@@ -1,0 +1,23 @@
+{
+  "cid": "sherlock-audit__2022-11-bullvbear__BvbProtocol",
+  "repo_id": "sherlock-audit__2022-11-bullvbear",
+  "contract": "BvbProtocol",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "596a0419e3670a04",
+  "lines": 339,
+  "measured_at": "2026-12-23 10:21:41",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (5887): \"msg.value\" and \"callvalue()\" can only be used in payable public functions. Make the function \"payable\" or use an internal function to avoid this error. | --> src/BvbProtocol.sol:362:17:",
+  "tests_total": 103,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 11.6
+}

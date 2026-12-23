@@ -1,0 +1,396 @@
+pragma solidity >=0.8.4;
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
+import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
+import {ERC721TokenReceiver} from "solmate/tokens/ERC721.sol";
+import {WETH} from "solmate/tokens/WETH.sol";
+
+contract BvbProtocol is EIP712("BullvBear", "1"), Ownable, ReentrancyGuard, ERC721TokenReceiver {
+    using SafeERC20 for IERC20;
+
+    struct Order {
+        uint premium;
+        uint collateral;
+        uint validity;
+        uint expiry;
+        uint nonce;
+        uint16 fee;
+        address maker;
+        address asset;
+        address collection;
+        bool isBull;
+    }
+
+    struct SellOrder {
+        bytes32 orderHash;
+        uint price;
+        uint start;
+        uint end;
+        uint nonce;
+        address maker;
+        address asset;
+        address[] whitelist;
+        bool isBull;
+    }
+
+    bytes32 public constant ORDER_TYPE_HASH = keccak256(
+        "Order(uint premium,uint collateral,uint validity,uint expiry,uint nonce,uint16 fee,address maker,address asset,address collection,bool isBull)"
+    );
+    bytes32 public constant SELL_ORDER_TYPE_HASH = keccak256(
+        "SellOrder(bytes32 orderHash,uint price,uint start,uint end,uint nonce,address maker,address asset,address[] whitelist,bool isBull)"
+    );
+
+    address payable public immutable weth;
+    uint16 public fee;
+    mapping(address => uint) public withdrawableFees;
+    mapping(address => bool) public allowedAsset;
+    mapping(address => bool) public allowedCollection;
+    mapping(uint => Order) public matchedOrders;
+    mapping(bytes32 => SellOrder) public boughtSellOrders;
+    mapping(uint => address) public bulls;
+    mapping(uint => address) public bears;
+    mapping(uint => bool) public settledContracts;
+    mapping(uint => bool) public reclaimedContracts;
+    mapping(bytes32 => bool) public canceledOrders;
+    mapping(bytes32 => bool) public canceledSellOrders;
+    mapping(address => mapping(uint => address)) public withdrawableCollectionTokenId;
+    mapping(address => uint) public minimumValidNonce;
+    mapping(address => uint) public minimumValidNonceSell;
+
+    event AllowCollection(address collection, bool allowed);
+    event AllowAsset(address asset, bool allowed);
+    event UpdatedFee(uint16 fee);
+    event WithdrawnFees(address asset, uint amount);
+    event UpdatedMinimumValidNonce(address indexed user, uint minimumValidNonce);
+    event UpdatedMinimumValidNonceSell(address indexed user, uint minimumValidNonceSell);
+    event MatchedOrder(bytes32 orderHash, address indexed bull, address indexed bear, Order order);
+    event SettledContract(bytes32 orderHash, uint tokenId, Order order);
+    event ReclaimedContract(bytes32 orderHash, Order order);
+    event WithdrawnToken(bytes32 orderHash, uint tokenId, address recipient);
+    event SoldPosition(bytes32 sellOrderHash, SellOrder sellOrder, bytes32 orderHash, Order order, address indexed buyer);
+    event TransferedPosition(bytes32 orderHash, bool isBull, address recipient);
+    event CanceledOrder(bytes32 orderHash, Order order);
+    event CanceledSellOrder(bytes32 sellOrderHash, SellOrder sellOrder);
+
+    constructor(uint16 _fee, address _weth) {
+        weth = payable(_weth);
+        setFee(_fee);
+    }
+
+    function matchOrder(Order calldata order, bytes calldata signature) public payable nonReentrant returns (uint) {
+        bytes32 orderHash = hashOrder(order);
+        checkIsValidOrder(order, orderHash, signature);
+        uint contractId = uint(orderHash);
+
+        uint bullFee = (order.premium * fee) / 1000;
+        uint bearFee = (order.collateral * fee) / 1000;
+        withdrawableFees[order.asset] += bullFee + bearFee;
+
+        uint makerPrice;
+        uint takerPrice;
+        if (order.isBull) {
+            bulls[contractId] = order.maker;
+            bears[contractId] = msg.sender;
+            makerPrice = order.premium + bullFee;
+            takerPrice = order.collateral + bearFee;
+        } else {
+            bulls[contractId] = msg.sender;
+            bears[contractId] = order.maker;
+            makerPrice = order.collateral + bearFee;
+            takerPrice = order.premium + bullFee;
+        }
+
+        require(msg.value == 0 || msg.value == takerPrice, "INVALID_ETH_VALUE");
+        require(msg.value == 0 || order.asset == address(weth), "INCOMPATIBLE_ASSET_ETH_VALUE");
+
+        matchedOrders[contractId] = order;
+
+        if (msg.value > 0) {
+            WETH(weth).deposit{value: msg.value}();
+        } else if (takerPrice > 0) {
+            IERC20(order.asset).safeTransferFrom(msg.sender, address(this), takerPrice);
+        }
+        if (makerPrice > 0) {
+            IERC20(order.asset).safeTransferFrom(order.maker, address(this), makerPrice);
+        }
+
+        emit MatchedOrder(orderHash, bulls[contractId], bears[contractId], order);
+        return contractId;
+    }
+
+    function settleContract(Order calldata order, uint tokenId) public nonReentrant {
+        bytes32 orderHash = hashOrder(order);
+        uint contractId = uint(orderHash);
+        require(bears[contractId] == msg.sender, "ONLY_BEAR");
+        require(block.timestamp < order.expiry, "EXPIRED_CONTRACT");
+        require(!settledContracts[contractId], "SETTLED_CONTRACT");
+
+        settledContracts[contractId] = true;
+        address bull = bulls[contractId];
+
+        try IERC721(order.collection).safeTransferFrom(msg.sender, bull, tokenId) {
+        } catch {
+            IERC721(order.collection).safeTransferFrom(msg.sender, address(this), tokenId);
+            withdrawableCollectionTokenId[order.collection][tokenId] = bull;
+        }
+
+        uint amount = order.premium + order.collateral;
+        if (amount > 0) {
+            IERC20(order.asset).safeTransfer(msg.sender, amount);
+        }
+
+        emit SettledContract(orderHash, tokenId, order);
+    }
+
+    function reclaimContract(Order calldata order) public nonReentrant {
+        bytes32 orderHash = hashOrder(order);
+        uint contractId = uint(orderHash);
+        require(block.timestamp > order.expiry, "NOT_EXPIRED_CONTRACT");
+        require(!settledContracts[contractId], "SETTLED_CONTRACT");
+        require(!reclaimedContracts[contractId], "RECLAIMED_CONTRACT");
+
+        reclaimedContracts[contractId] = true;
+
+        uint amount = order.premium + order.collateral;
+        if (amount > 0) {
+            IERC20(order.asset).safeTransfer(bulls[contractId], amount);
+        }
+
+        emit ReclaimedContract(orderHash, order);
+    }
+
+    function withdrawToken(bytes32 orderHash, uint tokenId) public {
+        address collection = matchedOrders[uint(orderHash)].collection;
+        address recipient = withdrawableCollectionTokenId[collection][tokenId];
+        require(recipient == msg.sender, "NOT_RECIPIENT");
+
+        withdrawableCollectionTokenId[collection][tokenId] = address(0);
+        IERC721(collection).safeTransferFrom(address(this), recipient, tokenId);
+
+        emit WithdrawnToken(orderHash, tokenId, recipient);
+    }
+
+    function buyPosition(SellOrder calldata sellOrder, bytes calldata signature)
+        public
+        payable
+        nonReentrant
+        returns (uint)
+    {
+        bytes32 sellOrderHash = hashSellOrder(sellOrder);
+        uint contractId = uint(sellOrder.orderHash);
+        Order memory order = matchedOrders[contractId];
+
+        checkIsValidSellOrder(sellOrder, sellOrderHash, order, sellOrder.orderHash, signature);
+
+        if (msg.value > 0) {
+            WETH(weth).deposit{value: msg.value}();
+            IERC20(address(weth)).safeTransfer(sellOrder.maker, msg.value);
+        } else if (sellOrder.price > 0) {
+            IERC20(sellOrder.asset).safeTransferFrom(msg.sender, sellOrder.maker, sellOrder.price);
+        }
+
+        if (sellOrder.isBull) {
+            bulls[contractId] = msg.sender;
+        } else {
+            bears[contractId] = msg.sender;
+        }
+
+        boughtSellOrders[sellOrderHash] = sellOrder;
+
+        emit SoldPosition(sellOrderHash, sellOrder, sellOrder.orderHash, order, msg.sender);
+        return uint(sellOrderHash);
+    }
+
+    function transferPosition(bytes32 orderHash, bool isBull, address recipient) public {
+        uint contractId = uint(orderHash);
+        if (isBull) {
+            require(bulls[contractId] == msg.sender, "SENDER_NOT_BULL");
+            bulls[contractId] = recipient;
+        } else {
+            require(bears[contractId] == msg.sender, "SENDER_NOT_BEAR");
+            bears[contractId] = recipient;
+        }
+        emit TransferedPosition(orderHash, isBull, recipient);
+    }
+
+    function batchMatchOrders(Order[] calldata orders, bytes[] calldata signatures)
+        external
+        returns (uint[] memory)
+    {
+        require(orders.length == signatures.length, "INVALID_ORDERS_COUNT");
+        uint[] memory contractIds = new uint[](orders.length);
+        for (uint i = 0; i < orders.length; i++) {
+            contractIds[i] = matchOrder(orders[i], signatures[i]);
+        }
+        return contractIds;
+    }
+
+    function batchSettleContracts(Order[] calldata orders, uint[] calldata tokenIds) external {
+        require(orders.length == tokenIds.length, "INVALID_ORDERS_COUNT");
+        for (uint i = 0; i < orders.length; i++) {
+            settleContract(orders[i], tokenIds[i]);
+        }
+    }
+
+    function batchReclaimContracts(Order[] calldata orders) external {
+        for (uint i = 0; i < orders.length; i++) {
+            reclaimContract(orders[i]);
+        }
+    }
+
+    function cancelOrder(Order memory order) external {
+        bytes32 orderHash = hashOrder(order);
+        require(order.maker == msg.sender, "NOT_SIGNER");
+        require(!canceledOrders[orderHash], "ALREADY_CANCELED");
+        require(bulls[uint(orderHash)] == address(0), "ORDER_MATCHED");
+
+        canceledOrders[orderHash] = true;
+        emit CanceledOrder(orderHash, order);
+    }
+
+    function cancelSellOrder(SellOrder memory sellOrder) external {
+        bytes32 sellOrderHash = hashSellOrder(sellOrder);
+        require(sellOrder.maker == msg.sender, "NOT_SIGNER");
+        require(!canceledSellOrders[sellOrderHash], "ALREADY_CANCELED");
+        require(boughtSellOrders[sellOrderHash].maker == address(0), "POSITION_SOLD");
+
+        canceledSellOrders[sellOrderHash] = true;
+        emit CanceledSellOrder(sellOrderHash, sellOrder);
+    }
+
+    function setMinimumValidNonce(uint _minimumValidNonce) external {
+        require(_minimumValidNonce > minimumValidNonce[msg.sender], "NONCE_TOO_LOW");
+        minimumValidNonce[msg.sender] = _minimumValidNonce;
+        emit UpdatedMinimumValidNonce(msg.sender, _minimumValidNonce);
+    }
+
+    function setMinimumValidNonceSell(uint _minimumValidNonceSell) external {
+        require(_minimumValidNonceSell > minimumValidNonceSell[msg.sender], "NONCE_TOO_LOW");
+        minimumValidNonceSell[msg.sender] = _minimumValidNonceSell;
+        emit UpdatedMinimumValidNonceSell(msg.sender, _minimumValidNonceSell);
+    }
+
+    function hashOrder(Order memory order) public view returns (bytes32) {
+        return _hashTypedDataV4(keccak256(abi.encode(ORDER_TYPE_HASH, order)));
+    }
+
+    function hashSellOrder(SellOrder memory sellOrder) public view returns (bytes32) {
+        bytes32 whitelistHash = _hashWhitelist(sellOrder.whitelist);
+        return _hashTypedDataV4(
+            keccak256(
+                bytes.concat(
+                    abi.encode(
+                        SELL_ORDER_TYPE_HASH,
+                        sellOrder.orderHash,
+                        sellOrder.price,
+                        sellOrder.start,
+                        sellOrder.end,
+                        sellOrder.nonce
+                    ),
+                    abi.encode(sellOrder.maker, sellOrder.asset, whitelistHash, sellOrder.isBull)
+                )
+            )
+        );
+    }
+
+    function isValidSignature(address signer, bytes32 orderHash, bytes calldata signature)
+        public
+        pure
+        returns (bool)
+    {
+        (address recovered, ) = ECDSA.tryRecover(orderHash, signature);
+        return recovered != address(0) && recovered == signer;
+    }
+
+    function domainSeparatorV4() public view returns (bytes32) {
+        return _domainSeparatorV4();
+    }
+
+    function isWhitelisted(address[] memory whitelist, address buyer) public pure returns (bool) {
+        for (uint i = 0; i < whitelist.length; i++) {
+            if (whitelist[i] == buyer) return true;
+        }
+        return false;
+    }
+
+    function checkIsValidOrder(Order calldata order, bytes32 orderHash, bytes calldata signature) public view {
+        require(isValidSignature(order.maker, orderHash, signature), "INVALID_SIGNATURE");
+        require(order.validity > block.timestamp, "EXPIRED_VALIDITY_TIME");
+        require(!canceledOrders[orderHash], "ORDER_CANCELED");
+        require(order.nonce >= minimumValidNonce[order.maker], "INVALID_NONCE");
+        require(order.expiry > order.validity, "INVALID_EXPIRY_TIME");
+        require(order.fee >= fee, "INVALID_FEE");
+        require(allowedAsset[order.asset], "INVALID_ASSET");
+        require(allowedCollection[order.collection], "INVALID_COLLECTION");
+        require(bulls[uint(orderHash)] == address(0), "ORDER_ALREADY_MATCHED");
+    }
+
+    function checkIsValidSellOrder(
+        SellOrder calldata sellOrder,
+        bytes32 sellOrderHash,
+        Order memory order,
+        bytes32 orderHash,
+        bytes calldata signature
+    ) public view {
+        uint contractId = uint(orderHash);
+
+        require(isValidSignature(sellOrder.maker, sellOrderHash, signature), "INVALID_SIGNATURE");
+
+        if (sellOrder.isBull) {
+            require(bulls[contractId] == sellOrder.maker, "MAKER_NOT_BULL");
+            require(!reclaimedContracts[contractId], "RECLAIMED_CONTRACT");
+        } else {
+            require(bears[contractId] == sellOrder.maker, "MAKER_NOT_BEAR");
+            require(block.timestamp < order.expiry, "CONTRACT_EXPIRED");
+        }
+
+        require(boughtSellOrders[sellOrderHash].maker == address(0), "SELL_ORDER_ALREADY_BOUGHT");
+        require(!canceledSellOrders[sellOrderHash], "SELL_ORDER_CANCELED");
+        require(block.timestamp >= sellOrder.start, "INVALID_START_TIME");
+        require(block.timestamp <= sellOrder.end, "SELL_ORDER_EXPIRED");
+        require(!settledContracts[contractId], "SETTLED_CONTRACT");
+        require(sellOrder.nonce >= minimumValidNonceSell[sellOrder.maker], "INVALID_NONCE");
+        require(allowedAsset[sellOrder.asset], "INVALID_ASSET");
+        require(
+            sellOrder.whitelist.length == 0 || isWhitelisted(sellOrder.whitelist, msg.sender),
+            "INVALID_BUYER"
+        );
+        require(msg.value == 0 || msg.value >= sellOrder.price, "INVALID_ETH_VALUE");
+        require(msg.value == 0 || sellOrder.asset == address(weth), "INCOMPATIBLE_ASSET_ETH_VALUE");
+    }
+
+    function setAllowedCollection(address collection, bool allowed) public onlyOwner {
+        allowedCollection[collection] = allowed;
+        emit AllowCollection(collection, allowed);
+    }
+
+    function setAllowedAsset(address asset, bool allowed) public onlyOwner {
+        allowedAsset[asset] = allowed;
+        emit AllowAsset(asset, allowed);
+    }
+
+    function setFee(uint16 _fee) public onlyOwner {
+        require(_fee <= 50, "INVALID_FEE_RATE");
+        fee = _fee;
+        emit UpdatedFee(_fee);
+    }
+
+    function withdrawFees(address asset, address recipient) external onlyOwner {
+        uint amount = withdrawableFees[asset];
+        withdrawableFees[asset] = 0;
+        IERC20(asset).safeTransfer(recipient, amount);
+        emit WithdrawnFees(asset, amount);
+    }
+
+    function _hashWhitelist(address[] memory whitelist) private pure returns (bytes32) {
+        bytes memory packed;
+        for (uint i = 0; i < whitelist.length; i++) {
+            packed = bytes.concat(packed, abi.encode(whitelist[i]));
+        }
+        return keccak256(packed);
+    }
+}
