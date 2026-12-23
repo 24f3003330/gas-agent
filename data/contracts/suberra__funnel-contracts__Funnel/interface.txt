@@ -1,0 +1,41 @@
+pragma solidity ^0.8.15;
+import { ERC20 } from "solmate/tokens/ERC20.sol";
+import { SafeTransferLib } from "solmate/utils/SafeTransferLib.sol";
+import { IERC20Metadata } from "openzeppelin-contracts/interfaces/IERC20Metadata.sol";
+import { Address } from "openzeppelin-contracts/utils/Address.sol";
+import { IERC1363Receiver } from "openzeppelin-contracts/interfaces/IERC1363Receiver.sol";
+import { IERC1271 } from "openzeppelin-contracts/interfaces/IERC1271.sol";
+import { Strings } from "openzeppelin-contracts/utils/Strings.sol";
+import { Initializable } from "openzeppelin-contracts/proxy/utils/Initializable.sol";
+import { IFunnel } from "./interfaces/IFunnel.sol";
+import { IERC5827 } from "./interfaces/IERC5827.sol";
+import { IERC5827Proxy } from "./interfaces/IERC5827Proxy.sol";
+import { IERC5827Spender } from "./interfaces/IERC5827Spender.sol";
+import { IERC5827Payable } from "./interfaces/IERC5827Payable.sol";
+import { MetaTxContext } from "./lib/MetaTxContext.sol";
+import { Nonces } from "./lib/Nonces.sol";
+import { EIP712 } from "./lib/EIP712.sol";
+import { NativeMetaTransaction } from "./lib/NativeMetaTransaction.sol";
+
+contract Funnel is IFunnel, NativeMetaTransaction, MetaTxContext, Initializable {
+    using SafeTransferLib for ERC20;
+    struct RenewableAllowance { uint256 maxAmount; uint256 remaining; uint192 recoveryRate; uint64 lastUpdated; }
+    function initialize(address _token) public initializer;
+    function name() public view returns (string memory);
+    function DOMAIN_SEPARATOR() public view override returns (bytes32);
+    function permit( address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s ) public virtual;
+    function permitRenewable( address owner, address spender, uint256 value, uint256 recoveryRate, uint256 deadline, uint8 v, bytes32 r, bytes32 s ) public virtual;
+    function approve(address _spender, uint256 _value) public override returns (bool success);
+    function approveRenewable( address _spender, uint256 _value, uint256 _recoveryRate ) public returns (bool success);
+    function allowance(address _owner, address _spender) public view returns (uint256 remaining);
+    function renewableAllowance(address _owner, address _spender) public view returns (uint256 amount, uint256 recoveryRate);
+    function transferFrom( address from, address to, uint256 amount ) public returns (bool);
+    function transferFromAndCall( address from, address to, uint256 value, bytes memory data ) external returns (bool);
+    function approveRenewableAndCall( address _spender, uint256 _value, uint256 _recoveryRate, bytes calldata data ) external returns (bool);
+    function baseToken() external view returns (address);
+    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool);
+    function balanceOf(address account) external view returns (uint256);
+    function totalSupply() external view returns (uint256);
+    function transfer(address to, uint256 amount) external returns (bool);
+    fallback() external;
+}

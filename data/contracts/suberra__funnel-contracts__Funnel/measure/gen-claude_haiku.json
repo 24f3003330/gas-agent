@@ -1,0 +1,23 @@
+{
+  "cid": "suberra__funnel-contracts__Funnel",
+  "repo_id": "suberra__funnel-contracts",
+  "contract": "Funnel",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "d1dabc03e826db6b",
+  "lines": 297,
+  "measured_at": "2026-12-23 09:41:38",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. Did you mean \"_nonces\" or \"Nonces\"? | --> src/Funnel.sol:266:27:",
+  "tests_total": 65,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

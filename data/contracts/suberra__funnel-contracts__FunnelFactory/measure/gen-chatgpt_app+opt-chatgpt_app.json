@@ -1,0 +1,39 @@
+{
+  "cid": "suberra__funnel-contracts__FunnelFactory",
+  "repo_id": "suberra__funnel-contracts",
+  "contract": "FunnelFactory",
+  "variant": "gen-chatgpt_app+opt-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "chatgpt_app",
+  "forge": "0.3.0",
+  "code_sha": "5634861649a6526e",
+  "lines": 38,
+  "measured_at": "2026-12-23 09:45:10",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 11,
+  "tests_passed": 11,
+  "fully_correct": true,
+  "test_gas": {
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForDeployedFunnelFromDifferentFactory()": 575859,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testGetFunnelForTokenRevertsIfNotDeployed()": 12831,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForTokenRevertsIfAlreadyDeployed()": 158429,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testTransferFromFunnel()": 290666,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelFromDifferentFactory()": 571287,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelTrueForDeployedFunnel()": 156745,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForToken()": 158499,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForDifferentTokens()": 299682,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForUndeployedFunnel()": 8322,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testNoCodeTokenReverts()": 15450,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForNonFunnel()": 10865
+  },
+  "deploy_gas": 316472,
+  "deploy_size": 1271,
+  "functions": {
+    "deployFunnelForToken(address)": 168455,
+    "getFunnelForToken(address)": 647,
+    "isFunnel(address)": 1781
+  },
+  "seconds": 1.2
+}

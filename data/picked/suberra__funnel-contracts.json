@@ -1,0 +1,32 @@
+[
+  {
+    "cid": "suberra__funnel-contracts__FunnelFactory",
+    "repo_id": "suberra__funnel-contracts",
+    "full_name": "suberra/funnel-contracts",
+    "commit": "7da24fbd1295f3c8e655e886a69a30afeb247e44",
+    "contract": "FunnelFactory",
+    "path": "src/FunnelFactory.sol",
+    "lines": 52,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "FunnelFactoryTest",
+    "baseline_tests": 11,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "suberra__funnel-contracts__Funnel",
+    "repo_id": "suberra__funnel-contracts",
+    "full_name": "suberra/funnel-contracts",
+    "commit": "7da24fbd1295f3c8e655e886a69a30afeb247e44",
+    "contract": "Funnel",
+    "path": "src/Funnel.sol",
+    "lines": 317,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "FunnelERC20Test;FunnelFactoryTest;FunnelTest",
+    "baseline_tests": 65,
+    "include": "yes",
+    "list": 3
+  }
+]

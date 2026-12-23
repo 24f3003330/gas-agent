@@ -1,0 +1,52 @@
+{
+  "cid": "suberra__funnel-contracts__FunnelFactory",
+  "repo_id": "suberra__funnel-contracts",
+  "contract": "FunnelFactory",
+  "variant": "human",
+  "source": "human",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "b9db00ab08988134",
+  "lines": 52,
+  "measured_at": "2026-12-23 09:41:31",
+  "scope": [
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForDifferentTokens()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForToken()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForTokenRevertsIfAlreadyDeployed()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelFromDifferentFactory()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testGetFunnelForTokenRevertsIfNotDeployed()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForDeployedFunnelFromDifferentFactory()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForNonFunnel()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForUndeployedFunnel()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelTrueForDeployedFunnel()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testNoCodeTokenReverts()",
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testTransferFromFunnel()"
+  ],
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 11,
+  "tests_passed": 11,
+  "fully_correct": true,
+  "test_gas": {
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForDeployedFunnelFromDifferentFactory()": 575938,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testGetFunnelForTokenRevertsIfNotDeployed()": 12815,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForTokenRevertsIfAlreadyDeployed()": 158478,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testTransferFromFunnel()": 290903,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelFromDifferentFactory()": 570804,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelTrueForDeployedFunnel()": 157084,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForToken()": 158736,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForDifferentTokens()": 299798,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForUndeployedFunnel()": 8322,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testNoCodeTokenReverts()": 15441,
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForNonFunnel()": 10865
+  },
+  "deploy_gas": 315889,
+  "deploy_size": 1269,
+  "functions": {
+    "deployFunnelForToken(address)": 168513,
+    "getFunnelForToken(address)": 826,
+    "isFunnel(address)": 2062
+  },
+  "seconds": 0.5
+}

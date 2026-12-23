@@ -1,0 +1,274 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "test/Funnel.t.sol:FunnelTest::testApprove()": {
+      "ok": true,
+      "gas": 137616
+    },
+    "test/Funnel.t.sol:FunnelTest::testApproveRenewable()": {
+      "ok": true,
+      "gas": 88902
+    },
+    "test/Funnel.t.sol:FunnelTest::testApproveRenewableAndCall()": {
+      "ok": true,
+      "gas": 92383
+    },
+    "test/Funnel.t.sol:FunnelTest::testApproveRenewableAndCallRevertNonContract()": {
+      "ok": true,
+      "gas": 84812
+    },
+    "test/Funnel.t.sol:FunnelTest::testApproveRenewableAndCallRevertNonReceiver()": {
+      "ok": true,
+      "gas": 85667
+    },
+    "test/Funnel.t.sol:FunnelTest::testBaseToken()": {
+      "ok": true,
+      "gas": 9924
+    },
+    "test/Funnel.t.sol:FunnelTest::testClearRenewableAllowanceOnNormalApprove()": {
+      "ok": true,
+      "gas": 131851
+    },
+    "test/Funnel.t.sol:FunnelTest::testExecuteMetaTransactionApproveRenewable()": {
+      "ok": true,
+      "gas": 126712
+    },
+    "test/Funnel.t.sol:FunnelTest::testExecuteMetaTransactionTransfer()": {
+      "ok": true,
+      "gas": 94675
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailExecuteMetaTransactionBadNonce()": {
+      "ok": true,
+      "gas": 47265
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailExecuteMetaTransactionReplayProtection()": {
+      "ok": true,
+      "gas": 133448
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitBadDeadline()": {
+      "ok": true,
+      "gas": 46636
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitBadNonce()": {
+      "ok": true,
+      "gas": 46672
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitPastDeadline()": {
+      "ok": true,
+      "gas": 15784
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitRenewableBadDeadline()": {
+      "ok": true,
+      "gas": 48737
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitRenewableBadNonce()": {
+      "ok": true,
+      "gas": 48709
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitRenewablePastDeadline()": {
+      "ok": true,
+      "gas": 20119
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitRenewableReplay()": {
+      "ok": true,
+      "gas": 125569
+    },
+    "test/Funnel.t.sol:FunnelTest::testFailPermitReplay()": {
+      "ok": true,
+      "gas": 123492
+    },
+    "test/Funnel.t.sol:FunnelTest::testFallbackToBaseToken()": {
+      "ok": true,
+      "gas": 25004
+    },
+    "test/Funnel.t.sol:FunnelTest::testInfiniteApproveTransferFrom()": {
+      "ok": true,
+      "gas": 125038
+    },
+    "test/Funnel.t.sol:FunnelTest::testInsufficientAllowance()": {
+      "ok": true,
+      "gas": 21134
+    },
+    "test/Funnel.t.sol:FunnelTest::testOverriddenName()": {
+      "ok": true,
+      "gas": 19714
+    },
+    "test/Funnel.t.sol:FunnelTest::testPermit()": {
+      "ok": true,
+      "gas": 120763
+    },
+    "test/Funnel.t.sol:FunnelTest::testPermitRenewable()": {
+      "ok": true,
+      "gas": 122802
+    },
+    "test/Funnel.t.sol:FunnelTest::testRecoveryRateExceeded()": {
+      "ok": true,
+      "gas": 13454
+    },
+    "test/Funnel.t.sol:FunnelTest::testRecoveryRateExceeded2()": {
+      "ok": true,
+      "gas": 13385
+    },
+    "test/Funnel.t.sol:FunnelTest::testRenewableAllowanceTransferFrom()": {
+      "ok": true,
+      "gas": 139917
+    },
+    "test/Funnel.t.sol:FunnelTest::testRenewableMaxAllowance()": {
+      "ok": true,
+      "gas": 88911
+    },
+    "test/Funnel.t.sol:FunnelTest::testSupportInterface()": {
+      "ok": true,
+      "gas": 5739
+    },
+    "test/Funnel.t.sol:FunnelTest::testSupportsInterfacePayable()": {
+      "ok": true,
+      "gas": 5809
+    },
+    "test/Funnel.t.sol:FunnelTest::testSupportsInterfaceProxy()": {
+      "ok": true,
+      "gas": 5758
+    },
+    "test/Funnel.t.sol:FunnelTest::testTransfer()": {
+      "ok": true,
+      "gas": 59976
+    },
+    "test/Funnel.t.sol:FunnelTest::testTransferFromAndCall()": {
+      "ok": true,
+      "gas": 136021
+    },
+    "test/Funnel.t.sol:FunnelTest::testTransferFromAndCallRevertNonContract()": {
+      "ok": true,
+      "gas": 110837
+    },
+    "test/Funnel.t.sol:FunnelTest::testTransferFromAndCallRevertNonReceiver()": {
+      "ok": true,
+      "gas": 109187
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testApproveFuzzing(uint256)": {
+      "ok": true,
+      "gas": 106975
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testApproveMaxWithTransfer()": {
+      "ok": true,
+      "gas": 133057
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testApproveWithTransferFuzzing(uint256,uint256)": {
+      "ok": true,
+      "gas": 143668
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testBalanceOfOnMint(uint256)": {
+      "ok": true,
+      "gas": 65862
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testBalanceOfOnMintLargeAmount()": {
+      "ok": true,
+      "gas": 65849
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testBalanceOfOnTransfer(uint256,uint256)": {
+      "ok": true,
+      "gas": 106592
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testBalanceOfOnTransferLargeAmount()": {
+      "ok": true,
+      "gas": 86538
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testBalanceOfReflectsSlot(uint256)": {
+      "ok": true,
+      "gas": 320
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testFailApproveWithTransferInsufficientApproval()": {
+      "ok": true,
+      "gas": 91019
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testFailApprovewithTransferInsufficientBalance()": {
+      "ok": true,
+      "gas": 104584
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testFailTransferExceedsBalance(uint256)": {
+      "ok": true,
+      "gas": 37965
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testInitialAllowance()": {
+      "ok": true,
+      "gas": 17061
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testTotalSupply(uint256)": {
+      "ok": true,
+      "gas": 41816
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testTransferFullBalance()": {
+      "ok": true,
+      "gas": 60292
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testTransferFuzzing(uint256)": {
+      "ok": true,
+      "gas": 67514
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testTransferHalfBalance()": {
+      "ok": true,
+      "gas": 65200
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testTransferOneToken()": {
+      "ok": true,
+      "gas": 63012
+    },
+    "test/FunnelERC20.t.sol:FunnelERC20Test::testTransferZeroTokens()": {
+      "ok": true,
+      "gas": 40333
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForDifferentTokens()": {
+      "ok": true,
+      "gas": 299798
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForToken()": {
+      "ok": true,
+      "gas": 158736
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelForTokenRevertsIfAlreadyDeployed()": {
+      "ok": true,
+      "gas": 158478
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testDeployFunnelFromDifferentFactory()": {
+      "ok": true,
+      "gas": 570804
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testGetFunnelForTokenRevertsIfNotDeployed()": {
+      "ok": true,
+      "gas": 12815
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForDeployedFunnelFromDifferentFactory()": {
+      "ok": true,
+      "gas": 575938
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForNonFunnel()": {
+      "ok": true,
+      "gas": 10865
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelFalseForUndeployedFunnel()": {
+      "ok": true,
+      "gas": 8322
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testIsFunnelTrueForDeployedFunnel()": {
+      "ok": true,
+      "gas": 157084
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testNoCodeTokenReverts()": {
+      "ok": true,
+      "gas": 15441
+    },
+    "test/FunnelFactory.t.sol:FunnelFactoryTest::testTransferFromFunnel()": {
+      "ok": true,
+      "gas": 290903
+    },
+    "test/MockSpenderReceiver.t.sol:MockSpenderReceiverTest::testSupportInterfaceReceiver()": {
+      "ok": true,
+      "gas": 5571
+    },
+    "test/MockSpenderReceiver.t.sol:MockSpenderReceiverTest::testSupportInterfaceSpender()": {
+      "ok": true,
+      "gas": 6603
+    }
+  }
+}

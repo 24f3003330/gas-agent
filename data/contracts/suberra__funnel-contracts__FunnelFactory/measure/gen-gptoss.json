@@ -1,0 +1,23 @@
+{
+  "cid": "suberra__funnel-contracts__FunnelFactory",
+  "repo_id": "suberra__funnel-contracts",
+  "contract": "FunnelFactory",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "5b3090cf81e513cb",
+  "lines": 48,
+  "measured_at": "2026-12-23 09:41:35",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6160): Wrong argument count for function call: 1 arguments given but expected 0. | --> src/FunnelFactory.sol:33:20:",
+  "tests_total": 11,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}

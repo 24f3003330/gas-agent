@@ -1,0 +1,15 @@
+pragma solidity ^0.8.15;
+import { IFunnelFactory } from "./interfaces/IFunnelFactory.sol";
+import { IERC5827 } from "./interfaces/IERC5827.sol";
+import { IERC5827Proxy } from "./interfaces/IERC5827Proxy.sol";
+import { Funnel } from "./Funnel.sol";
+import { Clones } from "openzeppelin-contracts/proxy/Clones.sol";
+
+contract FunnelFactory is IFunnelFactory {
+    using Clones for address;
+    address public funnelImplementation;   // public state variable (getter)
+    constructor(address _funnelImplementation);
+    function deployFunnelForToken(address _tokenAddress) public returns (address _funnelAddress);
+    function getFunnelForToken(address _tokenAddress) public view returns (address _funnelAddress);
+    function isFunnel(address _funnelAddress) public view returns (bool);
+}
