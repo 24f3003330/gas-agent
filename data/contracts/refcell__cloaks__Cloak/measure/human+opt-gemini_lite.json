@@ -1,0 +1,28 @@
+{
+  "cid": "refcell__cloaks__Cloak",
+  "repo_id": "refcell__cloaks",
+  "contract": "Cloak",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "4f56a4336687d059",
+  "lines": 288,
+  "measured_at": "2026-12-23 09:45:48",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 9,
+  "tests_passed": 4,
+  "fully_correct": false,
+  "test_gas": {
+    "src/test/Cloak.t.sol:CloakTest::testMultipleReveals()": 209992,
+    "src/test/Cloak.t.sol:CloakTest::testCommit()": 66008,
+    "src/test/Cloak.t.sol:CloakTest::testConfig()": 39486,
+    "src/test/Cloak.t.sol:CloakTest::testReveal(uint256)": 109275
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.6
+}
