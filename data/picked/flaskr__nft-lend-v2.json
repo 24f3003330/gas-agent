@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "flaskr__nft-lend-v2__LendWrapper",
+    "repo_id": "flaskr__nft-lend-v2",
+    "full_name": "flaskr/nft-lend-v2",
+    "commit": "efe6b9483b52bdebf00bc973a440f361748cb6d4",
+    "contract": "LendWrapper",
+    "path": "src/LendWrapper.sol",
+    "lines": 117,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "LendWrapperTest",
+    "baseline_tests": 12,
+    "include": "yes",
+    "list": 3
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testAbleToObtainVirtualOwnerOfAnotherLendWrapper()": {
+      "ok": true,
+      "gas": 1547846
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testFailCreationOfExpiredLending()": {
+      "ok": true,
+      "gas": 13097
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testFailLendingForZeroDuration()": {
+      "ok": true,
+      "gas": 8050
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testFailNonVirtualOwnerTerminateLending(uint256)": {
+      "ok": true,
+      "gas": 178520
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testFailOwnerCollectWrappedWhileLendingIsNotExpired(uint256)": {
+      "ok": true,
+      "gas": 171552
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testLendOutToken(uint256)": {
+      "ok": true,
+      "gas": 171157
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testOwnerCanCollectWrappedAfterLendingExpires(uint256,uint256)": {
+      "ok": true,
+      "gas": 158029
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testVirtualOwnerBeforeLending()": {
+      "ok": true,
+      "gas": 26092
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testVirtualOwnerCanBeTransferredWhileLendingIsActive(uint256)": {
+      "ok": true,
+      "gas": 179825
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testVirtualOwnerCanPrematurelyTerminateLending(uint256)": {
+      "ok": true,
+      "gas": 160669
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testVirtualOwnerIsOriginalOwnerAfterLendingIsExpired(uint256,uint256)": {
+      "ok": true,
+      "gas": 170931
+    },
+    "src/test/LendWrapper.t.sol:LendWrapperTest::testVirtualOwnerIsOriginalOwnerBeforeLendingIsActive(uint256)": {
+      "ok": true,
+      "gas": 167125
+    }
+  }
+}

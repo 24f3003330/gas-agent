@@ -1,0 +1,26 @@
+pragma solidity 0.8.11;
+import "solmate/tokens/ERC721.sol";
+import "./interfaces/ILendWrapper.sol";
+import "./interfaces/IERC721.sol";
+import "./interfaces/IERC721Receiver.sol";
+import "./interfaces/IERC165.sol";
+
+contract LendWrapper is ERC721, ILendWrapper, IERC721Receiver {
+    mapping(uint256 => address) public originalOwner;   // public state variable (getter)
+    mapping(uint256 => LendingDuration) public lendingDurations;   // public state variable (getter)
+    struct LendingDuration { uint256 startTime; uint256 endTime; }
+    event Lent(address indexed lender, address indexed borrower, uint256 indexed tokenId, uint256 startTime, uint256 endTime);
+    event Collected(address indexed lender, uint256 indexed tokenId);
+    event LendingTerminated(address indexed borrower, uint256 indexed tokenId);
+    constructor( address _wrappedTokenAddress, string memory _name, string memory _symbol) ERC721(_name, _symbol);
+    function underlyingToken() public view override returns (address);
+    function tokenURI(uint256 id) public view override returns (string memory);
+    function canBeCollected( uint256 _tokenId ) public view returns (bool);
+    function virtualOwnerOf(uint256 _tokenId) public view returns (address);
+    function virtualOwnerAtTime(uint256 _tokenId, uint256 _timeToCheck) public view returns (address);
+    function lendOut( uint256 _tokenId, address _borrower, uint256 _startTime, uint256 _durationInSeconds ) external;
+    function terminateLending( uint256 _tokenId ) external;
+    function collect( uint256 _tokenId ) external;
+    function onERC721Received( address operator, address from, uint256 tokenId, bytes calldata data ) external override returns (bytes4);
+    function supportsInterface(bytes4 interfaceID) public pure override returns (bool);
+}

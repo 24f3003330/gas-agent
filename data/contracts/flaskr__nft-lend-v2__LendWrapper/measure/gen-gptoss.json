@@ -1,0 +1,23 @@
+{
+  "cid": "flaskr__nft-lend-v2__LendWrapper",
+  "repo_id": "flaskr__nft-lend-v2",
+  "contract": "LendWrapper",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "0f1db787e732aecb",
+  "lines": 158,
+  "measured_at": "2026-12-23 10:45:24",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (2314): Expected ';' but got reserved keyword 'supports' | --> src/LendWrapper.sol:101:26:",
+  "tests_total": 12,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

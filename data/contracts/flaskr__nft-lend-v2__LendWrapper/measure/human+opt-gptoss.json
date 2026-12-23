@@ -1,0 +1,23 @@
+{
+  "cid": "flaskr__nft-lend-v2__LendWrapper",
+  "repo_id": "flaskr__nft-lend-v2",
+  "contract": "LendWrapper",
+  "variant": "human+opt-gptoss",
+  "source": "human",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "5d196087a4fd0d3d",
+  "lines": 117,
+  "measured_at": "2026-12-23 10:53:09",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (7576): Undeclared identifier. \"virtualOwnerOf\" is not (or not yet) visible at this point. | --> src/LendWrapper.sol:52:16:",
+  "tests_total": 12,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

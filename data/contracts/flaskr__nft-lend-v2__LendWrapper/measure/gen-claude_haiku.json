@@ -1,0 +1,23 @@
+{
+  "cid": "flaskr__nft-lend-v2__LendWrapper",
+  "repo_id": "flaskr__nft-lend-v2",
+  "contract": "LendWrapper",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "7843668959b26f07",
+  "lines": 132,
+  "measured_at": "2026-12-23 10:45:20",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (5704): Type is not callable | --> src/LendWrapper.sol:74:24:",
+  "tests_total": 12,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}
