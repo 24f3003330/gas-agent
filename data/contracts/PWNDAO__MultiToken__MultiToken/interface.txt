@@ -1,0 +1,20 @@
+pragma solidity ^0.8.0;
+import "openzeppelin-contracts/contracts/interfaces/IERC20.sol";
+import "openzeppelin-contracts/contracts/interfaces/IERC721.sol";
+import "openzeppelin-contracts/contracts/interfaces/IERC1155.sol";
+import "openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol";
+import "./interfaces/ICryptoKitties.sol";
+
+library MultiToken {
+    enum Category { ERC20, ERC721, ERC1155, CryptoKitties }
+    struct Asset { Category category; address assetAddress; uint256 id; uint256 amount; }
+    function transferAssetFrom(Asset memory asset, address source, address dest) internal;
+    function safeTransferAssetFrom(Asset memory asset, address source, address dest) internal;
+    function transferAssetFromCalldata(Asset memory asset, address source, address dest, bool fromSender) pure internal returns (bytes memory);
+    function safeTransferAssetFromCalldata(Asset memory asset, address source, address dest, bool fromSender) pure internal returns (bytes memory);
+    function permit(Asset memory asset, address owner, address spender, bytes memory permitData) internal;
+    function balanceOf(Asset memory asset, address target) internal view returns (uint256);
+    function approveAsset(Asset memory asset, address target) internal;
+    function isValid(Asset memory asset) internal pure returns (bool);
+    function isSameAs(Asset memory asset, Asset memory otherAsset) internal pure returns (bool);
+}

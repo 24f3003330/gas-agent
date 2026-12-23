@@ -1,0 +1,23 @@
+{
+  "cid": "PWNDAO__MultiToken__MultiToken",
+  "repo_id": "PWNDAO__MultiToken",
+  "contract": "MultiToken",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "948aa1f4c9a1dc77",
+  "lines": 150,
+  "measured_at": "2026-12-23 09:32:27",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6675): Member \"safeTransferFrom\" not unique after argument-dependent lookup in type(contract IERC721). | --> src/MultiToken.sol:81:42:",
+  "tests_total": 55,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.3
+}

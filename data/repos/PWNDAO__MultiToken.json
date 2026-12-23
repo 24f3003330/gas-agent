@@ -1,0 +1,15 @@
+{
+  "repo_id": "PWNDAO__MultiToken",
+  "full_name": "PWNDAO/MultiToken",
+  "url": "https://github.com/PWNDAO/MultiToken",
+  "stars": "13",
+  "commit": "92a9c2a71f874ea9c614c30f87b8efbf14eba046",
+  "commit_date": "2022-09-21T14:02:34+01:00",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 55,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.3,
+  "forge": "0.3.0"
+}
