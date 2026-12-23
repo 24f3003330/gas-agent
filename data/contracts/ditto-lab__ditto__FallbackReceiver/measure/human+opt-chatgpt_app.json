@@ -1,0 +1,28 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "human+opt-chatgpt_app",
+  "source": "human",
+  "optimizer": "chatgpt_app",
+  "forge": "0.3.0",
+  "code_sha": "f103dc8b74c8f2ca",
+  "lines": 77,
+  "measured_at": "2026-12-23 09:22:44",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell721()": 899588,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim1155()": 546444,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim721()": 560992,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell1155()": 883532
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 10.8
+}

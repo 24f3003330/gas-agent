@@ -1,0 +1,47 @@
+[
+  {
+    "cid": "ditto-lab__ditto__TimeCurve",
+    "repo_id": "ditto-lab__ditto",
+    "full_name": "ditto-lab/ditto",
+    "commit": "3ef4e7f2d7c2f83ea988b57c5c5c69c051e83676",
+    "contract": "TimeCurve",
+    "path": "src/TimeCurve.sol",
+    "lines": 263,
+    "kind": "library",
+    "internals": "yes",
+    "test_contracts": "BlockRefundTest;ContractTest;EjectorTest;FloorTest;HeatTest;TestVoucher;TimeCurveTest",
+    "baseline_tests": 32,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "ditto-lab__ditto__Oracle",
+    "repo_id": "ditto-lab__ditto",
+    "full_name": "ditto-lab/ditto",
+    "commit": "3ef4e7f2d7c2f83ea988b57c5c5c69c051e83676",
+    "contract": "Oracle",
+    "path": "src/Oracle.sol",
+    "lines": 121,
+    "kind": "abstract",
+    "internals": "yes",
+    "test_contracts": "BlockRefundTest;ContractTest;EjectorTest;FallbackReceiverTest;FloorTest;HeatTest;MultidimensionalCloneTest;NoRoyaltyTest;OracleTest;TestVoucher",
+    "baseline_tests": 49,
+    "include": "yes",
+    "list": 3
+  },
+  {
+    "cid": "ditto-lab__ditto__FallbackReceiver",
+    "repo_id": "ditto-lab__ditto",
+    "full_name": "ditto-lab/ditto",
+    "commit": "3ef4e7f2d7c2f83ea988b57c5c5c69c051e83676",
+    "contract": "FallbackReceiver",
+    "path": "src/FallbackReceiver.sol",
+    "lines": 75,
+    "kind": "contract",
+    "internals": "no",
+    "test_contracts": "FallbackReceiverTest",
+    "baseline_tests": 4,
+    "include": "yes",
+    "list": 3
+  }
+]

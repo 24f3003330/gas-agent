@@ -1,0 +1,222 @@
+{
+  "compiled": true,
+  "error": "",
+  "tests": {
+    "src/test/BlockRefund.t.sol:BlockRefundTest::testRefund()": {
+      "ok": true,
+      "gas": 1347492
+    },
+    "src/test/BlockRefund.t.sol:BlockRefundTest::testRefundFuzz(uint128,uint128)": {
+      "ok": true,
+      "gas": 474997
+    },
+    "src/test/BlockRefund.t.sol:BlockRefundTest::testRefundSelf()": {
+      "ok": true,
+      "gas": 471347
+    },
+    "src/test/BlockRefund.t.sol:BlockRefundTest::testRefundSelfFuzz(uint128)": {
+      "ok": true,
+      "gas": 466061
+    },
+    "src/test/CloneList.t.sol:CloneListTest::testListPop(uint256)": {
+      "ok": true,
+      "gas": 2282253
+    },
+    "src/test/CloneList.t.sol:CloneListTest::testListPopFuzzier(uint256[50])": {
+      "ok": true,
+      "gas": 2397653
+    },
+    "src/test/CloneList.t.sol:CloneListTest::testListPopHead()": {
+      "ok": true,
+      "gas": 1951586
+    },
+    "src/test/CloneList.t.sol:CloneListTest::testListPushTail()": {
+      "ok": true,
+      "gas": 2346301
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testDissolve()": {
+      "ok": true,
+      "gas": 809865
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testDuplicateMintClone()": {
+      "ok": true,
+      "gas": 397732
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testDuplicateMintFloor()": {
+      "ok": true,
+      "gas": 396210
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testDuplicateReverts()": {
+      "ok": true,
+      "gas": 148965
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testDuplicateTransfer()": {
+      "ok": true,
+      "gas": 556146
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testFailDuplicateForFloor(uint128)": {
+      "ok": true,
+      "gas": 39435
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testGetMinAmountForCloneTransfer()": {
+      "ok": true,
+      "gas": 8636
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testNoFallback()": {
+      "ok": true,
+      "gas": 5380
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testSellUnderlying()": {
+      "ok": true,
+      "gas": 443313
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testSellUnderlying1155()": {
+      "ok": true,
+      "gas": 427001
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testSellUnderlying1155Batch()": {
+      "ok": true,
+      "gas": 1768348
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testSellUnderlyingWithRoyalties()": {
+      "ok": true,
+      "gas": 466468
+    },
+    "src/test/DittoMachine.t.sol:ContractTest::testSendEther()": {
+      "ok": true,
+      "gas": 12375
+    },
+    "src/test/Ejector.t.sol:EjectorTest::testEjector()": {
+      "ok": true,
+      "gas": 495341
+    },
+    "src/test/Ejector.t.sol:EjectorTest::testEjectorWithOOG()": {
+      "ok": true,
+      "gas": 477950
+    },
+    "src/test/Ejector.t.sol:EjectorTest::testEjectorWithRevert()": {
+      "ok": true,
+      "gas": 474870
+    },
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim1155()": {
+      "ok": true,
+      "gas": 546444
+    },
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim721()": {
+      "ok": true,
+      "gas": 560992
+    },
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell1155()": {
+      "ok": true,
+      "gas": 883532
+    },
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell721()": {
+      "ok": true,
+      "gas": 899588
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorCloneSetsExistingClonePrice()": {
+      "ok": true,
+      "gas": 748826
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorCloneSetsNewClonePrice()": {
+      "ok": true,
+      "gas": 702724
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorSellUnderlyingForCloneWhileFloorExists()": {
+      "ok": true,
+      "gas": 659676
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorSellUnderlyingForCloneWithCheaperFloor()": {
+      "ok": true,
+      "gas": 966817
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorSellUnderlyingForFloor()": {
+      "ok": true,
+      "gas": 440989
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorSellUnderlyingForFloorWhileCloneExists()": {
+      "ok": true,
+      "gas": 661306
+    },
+    "src/test/Floor.t.sol:FloorTest::testFloorSellUnderlyingForFloorWithCheaperClone()": {
+      "ok": true,
+      "gas": 950013
+    },
+    "src/test/Heat.t.sol:HeatTest::testHeatDuplicatePrice(uint16)": {
+      "ok": true,
+      "gas": 4862523
+    },
+    "src/test/Heat.t.sol:HeatTest::testHeatIncrease()": {
+      "ok": true,
+      "gas": 7783459
+    },
+    "src/test/Heat.t.sol:HeatTest::testHeatStatic()": {
+      "ok": true,
+      "gas": 17179688
+    },
+    "src/test/MultidimentionalClone.t.sol:MultidimensionalCloneTest::testMultiCannotMintCloneAtPrevIndex()": {
+      "ok": true,
+      "gas": 1149473
+    },
+    "src/test/MultidimentionalClone.t.sol:MultidimensionalCloneTest::testMultiClones()": {
+      "ok": true,
+      "gas": 917904
+    },
+    "src/test/MultidimentionalClone.t.sol:MultidimensionalCloneTest::testMultiDissolve()": {
+      "ok": true,
+      "gas": 749164
+    },
+    "src/test/MultidimentionalClone.t.sol:MultidimensionalCloneTest::testMultiFloors()": {
+      "ok": true,
+      "gas": 904158
+    },
+    "src/test/MultidimentionalClone.t.sol:MultidimensionalCloneTest::testMultiNFTSellsAfterDissolve()": {
+      "ok": true,
+      "gas": 869471
+    },
+    "src/test/NoRoyalty.t.sol:NoRoyaltyTest::testDuplicateNoRoyaltyInterfaceRevert()": {
+      "ok": true,
+      "gas": 431658
+    },
+    "src/test/NoRoyalty.t.sol:NoRoyaltyTest::testDuplicateOnFullRoyalty()": {
+      "ok": true,
+      "gas": 431691
+    },
+    "src/test/NoRoyalty.t.sol:NoRoyaltyTest::testDuplicateOnHigherRoyalty()": {
+      "ok": true,
+      "gas": 431733
+    },
+    "src/test/NoRoyalty.t.sol:NoRoyaltyTest::testDuplicateOnNoRoyalty()": {
+      "ok": true,
+      "gas": 431016
+    },
+    "src/test/NoRoyalty.t.sol:NoRoyaltyTest::testDuplicateOnRoyaltyInfoRevert()": {
+      "ok": true,
+      "gas": 430620
+    },
+    "src/test/NoRoyalty.t.sol:NoRoyaltyTest::testDuplicateOnZeroReceiver()": {
+      "ok": true,
+      "gas": 431675
+    },
+    "src/test/Oracle.t.sol:OracleTest::testBinarySearch()": {
+      "ok": true,
+      "gas": 282336845
+    },
+    "src/test/Oracle.t.sol:OracleTest::testObserveTooOld()": {
+      "ok": true,
+      "gas": 774525
+    },
+    "src/test/Oracle.t.sol:OracleTest::testWrite()": {
+      "ok": true,
+      "gas": 143258
+    },
+    "src/test/TimeCurve.t.sol:TimeCurveTest::testTimeCurve()": {
+      "ok": true,
+      "gas": 1366444
+    },
+    "src/test/Voucher.t.sol:TestVoucher::testVoucher(uint64,uint128,uint128)": {
+      "ok": true,
+      "gas": 488704
+    }
+  }
+}

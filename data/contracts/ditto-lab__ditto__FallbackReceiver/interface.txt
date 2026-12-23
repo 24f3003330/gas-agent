@@ -1,0 +1,20 @@
+pragma solidity ^0.8.4;
+import {ERC721, ERC721TokenReceiver} from "@rari-capital/solmate/src/tokens/ERC721.sol";
+import {ERC1155, ERC1155TokenReceiver} from "@rari-capital/solmate/src/tokens/ERC1155.sol";
+import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
+import {ERC1155D} from "./ERC1155D.sol";
+import {ERC20} from "@rari-capital/solmate/src/utils/SafeTransferLib.sol";
+
+interface IDittoMachine {
+    function bumpSubsidy(address nft, uint id, address ERC20Contract, bool floor, uint128 amount) external;
+}
+contract FallbackReceiver {
+    event Received721(address nft, uint id, address owner, address token, uint index);
+    event Received1155(address nft, uint id, address owner, address token, uint index);
+    mapping(bytes32 => uint) public claimDeadline;   // public state variable (getter)
+    constructor(address _ditto);
+    function onERC721Received( address, address from, uint id, bytes calldata data ) external returns (bytes4);
+    function onERC1155Received( address, address from, uint id, uint amount, bytes calldata data ) external returns (bytes4);
+    function claim(address nft, uint id, bool isERC721, address owner, address ERC20Contract, uint index) external;
+    function sell(address nft, uint id, bool isERC721, address owner, address ERC20Contract, uint index) external;
+}

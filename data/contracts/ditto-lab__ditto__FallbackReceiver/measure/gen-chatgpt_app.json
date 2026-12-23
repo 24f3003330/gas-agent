@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "gen-chatgpt_app",
+  "source": "chatgpt_app",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "1916569d8a677b11",
+  "lines": 98,
+  "measured_at": "2026-12-23 08:04:59",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (3656): Contract \"FallbackReceiver\" should be marked as abstract. | --> src/FallbackReceiver.sol:19:1:",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.0
+}

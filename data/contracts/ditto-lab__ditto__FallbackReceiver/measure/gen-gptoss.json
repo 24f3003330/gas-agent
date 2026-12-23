@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "dd2167bd5e01c1c4",
+  "lines": 88,
+  "measured_at": "2026-12-23 09:26:11",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (2314): Expected identifier but got ',' | --> src/FallbackReceiver.sol:38:39:",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.2
+}

@@ -1,0 +1,28 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "human+opt-claude_haiku",
+  "source": "human",
+  "optimizer": "claude_haiku",
+  "forge": "0.3.0",
+  "code_sha": "2b778cf930567717",
+  "lines": 81,
+  "measured_at": "2026-12-23 09:22:55",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell721()": 899578,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim1155()": 546420,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim721()": 560968,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell1155()": 883522
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 10.1
+}

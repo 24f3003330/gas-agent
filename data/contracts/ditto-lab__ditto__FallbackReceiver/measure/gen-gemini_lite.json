@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "gen-gemini_lite",
+  "source": "gemini_lite",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "7310c417a0179535",
+  "lines": 110,
+  "measured_at": "2026-12-23 08:05:19",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 18.0
+}

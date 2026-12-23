@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__Oracle",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "Oracle",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "440587e2cdb29d07",
+  "lines": 126,
+  "measured_at": "2026-12-23 09:18:41",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6160): Wrong argument count for function call: 4 arguments given but expected 5. | --> src/test/Oracle.t.sol:56:18:",
+  "tests_total": 49,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.2
+}

@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__Oracle",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "Oracle",
+  "variant": "gen-gptoss",
+  "source": "gptoss",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "4f5de85c9da31ffb",
+  "lines": 183,
+  "measured_at": "2026-12-23 08:04:38",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (2314): Expected identifier but got reserved keyword 'after' | --> src/Oracle.sol:126:56:",
+  "tests_total": 49,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.5
+}

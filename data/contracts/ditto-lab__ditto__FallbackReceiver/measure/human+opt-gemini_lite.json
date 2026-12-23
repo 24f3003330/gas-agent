@@ -1,0 +1,28 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "1e49bd59cdb97e58",
+  "lines": 78,
+  "measured_at": "2026-12-23 09:26:11",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 4,
+  "fully_correct": true,
+  "test_gas": {
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell1155()": 883538,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim721()": 560988,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testClaim1155()": 546440,
+    "src/test/FallbackReceiver.t.sol:FallbackReceiverTest::testSell721()": 899594
+  },
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 10.1
+}

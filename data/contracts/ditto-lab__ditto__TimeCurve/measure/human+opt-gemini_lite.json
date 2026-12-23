@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__TimeCurve",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "TimeCurve",
+  "variant": "human+opt-gemini_lite",
+  "source": "human",
+  "optimizer": "gemini_lite",
+  "forge": "0.3.0",
+  "code_sha": "6b83f12dcc1148dd",
+  "lines": 65,
+  "measured_at": "2026-12-23 08:14:13",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9574): Type uint32[255] memory is not implicitly convertible to expected type uint128[256] memory. | --> src/TimeCurve.sol:51:9:",
+  "tests_total": 32,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.5
+}

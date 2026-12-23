@@ -1,0 +1,17 @@
+pragma solidity ^0.8.4;
+
+abstract contract Oracle {
+    error CardinalityNotAllowed();
+    error TimeRequestedTooOld();
+    struct Observation { uint128 timestamp; uint128 cumulativeWorth; }
+    struct ObservationIndex { uint128 cardinality; uint128 lastIndex; }
+    mapping(uint => Observation[65536]) internal observations;
+    mapping(uint => ObservationIndex) internal observationIndex;
+    function write(uint protoId, uint128 price) internal;
+    function grow(uint protoId, uint16 newCardinality) external;
+    function observe( uint protoId, uint128[] calldata secondsAgos, uint128 curWorth ) internal view returns (uint128[] memory cumulativePrices);
+    function observeSingle( uint protoId, uint128 secondsAgo, ObservationIndex memory lastIndex, uint128 curWorth ) internal view returns (uint128 cumulativePrice);
+    function getSurroundingObservations( uint protoId, uint128 targetTimestamp, ObservationIndex memory lastIndex, uint128 curWorth ) internal view returns (Observation memory beforeOrAt, Observation memory atOrAfter);
+    function binarySearch( uint protoId, uint128 targetTimestamp, ObservationIndex memory lastIndex ) internal view returns (Observation memory beforeOrAt, Observation memory atOrAfter);
+    function transform( Observation memory lastObservation, uint128 targetTimestamp, uint128 curWorth ) internal pure returns (uint128 cumulativeWorth);
+}

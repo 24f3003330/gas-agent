@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__FallbackReceiver",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "FallbackReceiver",
+  "variant": "gen-claude_sonnet",
+  "source": "claude_sonnet",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "e514738049e797d7",
+  "lines": 87,
+  "measured_at": "2026-12-23 09:26:01",
+  "status": "ok",
+  "compiled": true,
+  "error": "",
+  "tests_total": 4,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 10.5
+}

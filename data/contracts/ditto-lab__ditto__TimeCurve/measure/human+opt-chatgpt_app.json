@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__TimeCurve",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "TimeCurve",
+  "variant": "human+opt-chatgpt_app",
+  "source": "human",
+  "optimizer": "chatgpt_app",
+  "forge": "0.3.0",
+  "code_sha": "c2fa8a6d37dc4a4b",
+  "lines": 43,
+  "measured_at": "2026-12-23 08:11:28",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9574): Type uint256[255] memory is not implicitly convertible to expected type uint256[256] memory. | --> src/TimeCurve.sol:13:9:",
+  "tests_total": 32,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.7
+}

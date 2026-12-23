@@ -1,0 +1,23 @@
+{
+  "cid": "ditto-lab__ditto__Oracle",
+  "repo_id": "ditto-lab__ditto",
+  "contract": "Oracle",
+  "variant": "human+opt-claude_haiku",
+  "source": "human",
+  "optimizer": "claude_haiku",
+  "forge": "0.3.0",
+  "code_sha": "d483d9d6cb986830",
+  "lines": 134,
+  "measured_at": "2026-12-23 09:18:39",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (6777): Return arguments required. | --> src/Oracle.sol:171:17:",
+  "tests_total": 49,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.1
+}

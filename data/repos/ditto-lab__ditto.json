@@ -1,0 +1,15 @@
+{
+  "repo_id": "ditto-lab__ditto",
+  "full_name": "ditto-lab/ditto",
+  "url": "https://github.com/ditto-lab/ditto",
+  "stars": "59",
+  "commit": "3ef4e7f2d7c2f83ea988b57c5c5c69c051e83676",
+  "commit_date": "2022-11-26T18:55:18+05:30",
+  "status": "ok",
+  "reason": "",
+  "tests_passed": 54,
+  "tests_failed": 0,
+  "include": "yes",
+  "minutes": 0.8,
+  "forge": "0.3.0"
+}
