@@ -73,5 +73,20 @@
     "answer_from": "Claude Code",
     "model": "claude-haiku-5-5",
     "time": "2026-12-22 21:58:46"
+  },
+  "gen-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-23 10:12:21"
+  },
+  "human+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-23 10:12:59"
+  },
+  "gen-gptoss+opt-gptoss": {
+    "answer_from": "API",
+    "model": "openai/gpt-oss-120b",
+    "time": "2026-12-23 10:13:06"
   }
 }

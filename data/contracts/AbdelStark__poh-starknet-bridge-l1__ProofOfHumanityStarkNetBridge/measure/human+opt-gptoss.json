@@ -1,0 +1,23 @@
+{
+  "cid": "AbdelStark__poh-starknet-bridge-l1__ProofOfHumanityStarkNetBridge",
+  "repo_id": "AbdelStark__poh-starknet-bridge-l1",
+  "contract": "ProofOfHumanityStarkNetBridge",
+  "variant": "human+opt-gptoss",
+  "source": "human",
+  "optimizer": "gptoss",
+  "forge": "0.3.0",
+  "code_sha": "64c590698ad7e69f",
+  "lines": 59,
+  "measured_at": "2026-12-23 10:13:24",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9553): Invalid type for argument in function call. Invalid implicit conversion from uint256[3] memory to uint256[] memory requested. | --> src/ProofOfHumanityStarkNetBridge.sol:101:13:",
+  "tests_total": 5,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 1.4
+}
