@@ -2,9 +2,9 @@
   "repo_id": "InverterNetwork__contracts",
   "full_name": "InverterNetwork/contracts",
   "worker": "sodapop4848",
-  "status": "claimed",
+  "status": "released",
   "claimed_at": "2026-12-23T04:38:07Z",
-  "updated_at": "2026-12-23T04:38:07Z",
-  "note": "",
+  "updated_at": "2026-12-23T06:03:13Z",
+  "note": "too slow, put back for later: each test run takes about 5 minutes; most of the 4 contracts are still unmeasured",
   "list": 3
 }
