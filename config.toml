@@ -27,7 +27,7 @@ stale_hours = 72                     # a claim with no progress for this long ca
 target_repos = 120                   # only for the single-person "filter" command; "run" uses the queue
 min_passing_tests = 3                # a repo needs at least this many passing tests
 build_timeout = 900                  # seconds
-test_timeout = 900
+test_timeout = 300
 run_npm_install = true             # true = try "npm install" for repos that need node_modules
 
 [foundry]
