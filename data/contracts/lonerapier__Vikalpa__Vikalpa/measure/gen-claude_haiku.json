@@ -1,0 +1,23 @@
+{
+  "cid": "lonerapier__Vikalpa__Vikalpa",
+  "repo_id": "lonerapier__Vikalpa",
+  "contract": "Vikalpa",
+  "variant": "gen-claude_haiku",
+  "source": "claude_haiku",
+  "optimizer": "none",
+  "forge": "0.3.0",
+  "code_sha": "944e2d0738e14083",
+  "lines": 251,
+  "measured_at": "2026-12-23 09:50:08",
+  "status": "compile_error",
+  "compiled": false,
+  "error": "Error (9582): Member \"expiry\" not found or not visible after argument-dependent lookup in struct IVikalpa.Option memory. | --> src/Vikalpa.sol:40:28:",
+  "tests_total": 19,
+  "tests_passed": 0,
+  "fully_correct": false,
+  "test_gas": {},
+  "deploy_gas": null,
+  "deploy_size": null,
+  "functions": {},
+  "seconds": 0.4
+}

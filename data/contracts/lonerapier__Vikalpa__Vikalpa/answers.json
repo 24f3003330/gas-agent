@@ -43,5 +43,15 @@
     "answer_from": "API",
     "model": "gemini-3.5-flash-lite",
     "time": "2026-12-23 07:27:50"
+  },
+  "gen-claude_haiku": {
+    "answer_from": "Claude Code",
+    "model": "claude-haiku-5-5",
+    "time": "2026-12-23 09:50:07"
+  },
+  "human+opt-claude_sonnet": {
+    "answer_from": "Claude Code",
+    "model": "claude-sonnet-5-5",
+    "time": "2026-12-23 09:50:43"
   }
 }
