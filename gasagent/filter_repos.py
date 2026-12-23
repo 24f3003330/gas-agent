@@ -16,6 +16,10 @@ FIELDS = ["repo_id", "full_name", "url", "stars", "commit", "commit_date", "stat
 HTTPS = ["-c", "url.https://github.com/.insteadOf=git@github.com:",
          "-c", "url.https://github.com/.insteadOf=ssh://git@github.com/"]
 DOWNLOAD_FAILED = ("clone failed: ", "submodules failed: ", "pinned commit not found: ")
+# The repo's tests take longer than [filter] test_timeout. This says nothing about the repo itself: it is
+# put back and taken again later, after all the other repos (see queue.choose).
+TOO_SLOW = "too slow: "
+RETRY_LATER = (*DOWNLOAD_FAILED, TOO_SLOW)
 
 
 def clone(cfg: Config, url: str, dest: Path, commit: str = "") -> tuple[bool, str]:
@@ -125,7 +129,10 @@ def check_repo(cfg: Config, cand: dict) -> dict:
         return row
     res = forge_test(cfg, project)
     if not res["compiled"]:
-        row["reason"] = "tests failed to compile: " + res["error"]
+        if "TIMEOUT after" in res["error"]:
+            row["reason"] = TOO_SLOW + f"its tests took longer than {cfg['filter']['test_timeout']}s"
+        else:
+            row["reason"] = "tests failed to compile: " + res["error"]
         return row
     passed = [t for t, v in res["tests"].items() if v["ok"]]
     row["tests_passed"] = len(passed)
@@ -151,7 +158,7 @@ def filter_one(cfg: Config, c: dict, delete_failed: bool = True) -> dict:
     """Build + test one candidate (skipped if already done). Saves data/repos/<id>.json."""
     old = read_json(cfg.repo_json(c["repo_id"]))
     listed = cfg.use_list and any(r["repo_id"] == c["repo_id"] for r in cfg.list_repos())
-    if old and not old.get("reason", "").startswith(DOWNLOAD_FAILED) and not (listed and old.get("forge") != cfg.forge_version()):
+    if old and not old.get("reason", "").startswith(RETRY_LATER) and not (listed and old.get("forge") != cfg.forge_version()):
         return old
     log(f"checking {c['full_name']} @ {c.get('commit', '')[:8]} ...")
     row = check_repo(cfg, c)

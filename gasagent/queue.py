@@ -23,6 +23,9 @@ from .common import FROM_ENV_FILE, LIST_VERSION, Config, log, read_json, run, wr
 
 SHARED_REPORT = "results/study-report.xlsx"   # the team's copy of the Excel report, in the repository
 STATES = ("claimed", "done", "skipped", "released")
+# A repo that was too slow here is put back with this note. It is not a failure: it comes up again, but only
+# after every other free repo (see choose).
+DEFERRED = "too slow, put back for later: "
 
 
 class GitError(Exception):
@@ -200,14 +203,19 @@ def choose(cfg: Config, repos: list[dict], claims: dict, start: int, n: int, me:
     """The next n repos `me` can take."""
     def usable(c: dict) -> bool:
         return is_free(cfg, claims.get(c["repo_id"]), me) and not (skip_node and c.get("packages") == "yes")
+    def put_back(c: dict) -> bool:
+        return str(claims.get(c["repo_id"], {}).get("note", "")).startswith(DEFERRED)
     # 1. repos that were claimed before and are free again (given back, or no progress for days)
-    pick = [c for c in repos if c["repo_id"] in claims and usable(c)][:n]
+    pick = [c for c in repos if c["repo_id"] in claims and usable(c) and not put_back(c)][:n]
     # 2. repos nobody has had, from the pointer on; then from the top, in case the pointer was too far ahead
     for i in [*range(start, len(repos)), *range(start)]:
         if len(pick) >= n:
             break
         if repos[i]["repo_id"] not in claims and usable(repos[i]):
             pick.append(repos[i])
+    # 3. the repos that were too slow come last, only when nothing else is left
+    if len(pick) < n:
+        pick += [c for c in repos if c["repo_id"] in claims and usable(c) and put_back(c)][:n - len(pick)]
     return pick
 
 
@@ -327,7 +335,7 @@ def _summarize(missing: list[str]) -> str:
 def process_repo(cfg: Config, cand: dict) -> tuple[str, str, list]:
     """Run every stage for one repo. Returns (status, note, paths to commit)."""
     from . import generate, measure, pick
-    from .filter_repos import DOWNLOAD_FAILED, filter_one
+    from .filter_repos import DOWNLOAD_FAILED, TOO_SLOW, filter_one
     rid = cand["repo_id"]
     only = {rid}
     paths = [cfg.repo_json(rid), cfg.picked_json(rid), cfg.data / "baseline" / f"{rid}.json"]
@@ -335,6 +343,8 @@ def process_repo(cfg: Config, cand: dict) -> tuple[str, str, list]:
     if row["status"] != "ok":
         if row["reason"].startswith(DOWNLOAD_FAILED):
             return "released", "could not be downloaded, given back: " + row["reason"][:160], paths
+        if row["reason"].startswith(TOO_SLOW):
+            return "released", DEFERRED + row["reason"][:160], paths
         return "skipped", row["reason"][:200], paths
     pick.pick(cfg, only)
     rows = generate.contracts(cfg, only)
